@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="#1769E0" />
+    <item android:drawable="@color/ic_launcher_background" />
     <item>
         <bitmap
             android:src="@drawable/shopeasy_splash_logo"
@@ -8,3 +8,4 @@
             android:filter="true" />
     </item>
 </layer-list>
+

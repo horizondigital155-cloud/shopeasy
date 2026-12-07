@@ -3520,3 +3520,83 @@ body, .app {
     flex-shrink: 0;
   }
 }
+
+.product-photo-fallback {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #f3f6f2, #e8eee8);
+  color: #647568;
+}
+
+.product-photo-fallback > img,
+.product-photo-fallback > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-photo-fallback > .ph {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .75);
+}
+
+.pimg > .product-photo-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.admin-product-photo {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.mobile-product-photo {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+}
+
+.sp > .product-photo-fallback {
+  width: 100%;
+  aspect-ratio: 1.1;
+  border-radius: 6px;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #edf2ef;
+  color: #34443a;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.order-status.status-placed,
+.order-status.status-pending,
+.order-status.status-assigned,
+.order-status.status-preparing {
+  background: #fff3d6;
+  color: #805500;
+}
+
+.order-status.status-delivered,
+.order-status.status-completed {
+  background: #e6f5eb;
+  color: #176438;
+}
+
+.order-status.status-cancelled {
+  background: #fde9e7;
+  color: #9c2c22;
+}

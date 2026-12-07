@@ -287,47 +287,38 @@ const productPhotoUpload = multer({
 app.get('/api/products', async (_req, res) => {
   try {
     const pageSize = 1000;
-    let allProducts = [];
-    let from = 0;
-
-    // Fetch all product pages
-    while (true) {
-      const { data, error } = await supabase
-        .from('products')
-        .select('id,category,name,unit,price,image,created,updated,mrp')
-        .order('category', { ascending: true })
-        .order('name', { ascending: true })
-        .order('id', { ascending: true })
-        .range(from, from + pageSize - 1);
-
-      if (error) throw error;
-
-      const batch = data || [];
-      allProducts.push(...batch);
-
-      if (batch.length < pageSize) break;
-      from += pageSize;
-    }
-
-    // Fetch all custom image records
-    let allImages = [];
-    from = 0;
-
-    while (true) {
-      const { data, error } = await supabase
-        .from('product_images')
-        .select('product_id,filename')
-        .order('product_id', { ascending: true })
-        .range(from, from + pageSize - 1);
-
-      if (error) throw error;
-
-      const batch = data || [];
-      allImages.push(...batch);
-
-      if (batch.length < pageSize) break;
-      from += pageSize;
-    }
+    const [allProducts, allImages] = await Promise.all([
+      (async () => {
+        const rows = [];
+        for (let from = 0; ; from += pageSize) {
+          const { data, error } = await supabase
+            .from('products')
+            .select('id,category,name,unit,price,image,created,updated,mrp')
+            .order('category', { ascending: true })
+            .order('name', { ascending: true })
+            .order('id', { ascending: true })
+            .range(from, from + pageSize - 1);
+          if (error) throw error;
+          const batch = data || [];
+          rows.push(...batch);
+          if (batch.length < pageSize) return rows;
+        }
+      })(),
+      (async () => {
+        const rows = [];
+        for (let from = 0; ; from += pageSize) {
+          const { data, error } = await supabase
+            .from('product_images')
+            .select('product_id,filename')
+            .order('product_id', { ascending: true })
+            .range(from, from + pageSize - 1);
+          if (error) throw error;
+          const batch = data || [];
+          rows.push(...batch);
+          if (batch.length < pageSize) return rows;
+        }
+      })()
+    ]);
 
     const custom = new Map(
       allImages.map(row => {
@@ -571,6 +562,28 @@ app.get('/api/orders', needCustomerOrAdmin, async (req, res) => {
   } catch (error) {
     console.error('List orders failed:', error?.message || error);
     return res.status(503).json({ error: 'Orders load nahi ho paaye.' });
+  }
+});
+
+app.delete('/api/orders/:id', needAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Order ID invalid hai.' });
+  try {
+    const { data, error } = await supabase
+      .from('orders')
+      .delete()
+      .eq('id', id)
+      .select('id')
+      .maybeSingle();
+    if (error?.code === '23503') {
+      return res.status(409).json({ error: 'Is order se payout record linked hai, isliye ise delete nahi kiya ja sakta.' });
+    }
+    if (error) throw error;
+    if (!data) return res.status(404).json({ error: 'Order nahi mila.' });
+    return res.json({ ok: true });
+  } catch (error) {
+    console.error('Delete order failed:', error?.message || error);
+    return res.status(503).json({ error: 'Order delete nahi ho saka. Dobara try karein.' });
   }
 });
 

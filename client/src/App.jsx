@@ -46,9 +46,17 @@ export const resolveImageUrl = (url) => {
 const api = async (url, method='GET', body) => {
   const isForm = body instanceof FormData;
   const baseUrl = getApiBaseUrl();
-  const r=await fetch(baseUrl+'/api'+url,{method,credentials:'include',cache:'no-store',headers:body&&!isForm?{'Content-Type':'application/json'}:{},body:body&&(isForm?body:JSON.stringify(body))});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(d.error||'Request fail hua');return d;
+  let r;
+  try {
+    r=await fetch(baseUrl+'/api'+url,{method,credentials:'include',cache:'no-store',headers:body&&!isForm?{'Content-Type':'application/json'}:{},body:body&&(isForm?body:JSON.stringify(body))});
+  } catch (error) {
+    if (error instanceof TypeError) throw new Error('Server se connection nahi ho pa raha. Internet ya API URL check karein.');
+    throw error;
+  }
+  const d=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error(d?.error||`Request failed (${r.status})`);
+  if(d===null)throw new Error('Server ka response samajh nahi aaya. Dobara try karein.');
+  return d;
 };
 const rupee = n => String.fromCharCode(8377) + Number(n || 0).toLocaleString('en-IN');
 const lc=s=>String(s||'').trim().toLowerCase();
@@ -304,7 +312,7 @@ function ProductForm({initial,onSave,onCancel,busy}){
  <label>Product name<input value={f.name} onChange={e=>setF({...f,name:e.target.value})} required maxLength={120}/></label>
  <label>Category<input list="categories" value={f.category} onChange={e=>setF({...f,category:e.target.value})} required maxLength={80}/><datalist id="categories">{CATEGORY_NAMES.map(c=><option key={c} value={c}/>)}</datalist></label>
  <label>Unit / size<input value={f.unit||''} onChange={e=>setF({...f,unit:e.target.value})} placeholder="1 kg, 500 ml"/></label>
- <label>Price (?)<input type="number" min="1" step="1" value={f.price} onChange={e=>setF({...f,price:e.target.value})} required/></label>
+ <label>Price (&#8377;)<input type="number" min="1" step="1" value={f.price} onChange={e=>setF({...f,price:e.target.value})} required/></label>
  <label>Direct image URL
   <input type="url" value={f.image||''} onChange={e=>setF({...f,image:e.target.value})} placeholder="https://example.com/product.jpg" required/>
   <small className="hint">Direct image URL paste karein. Google Drive share link bhi supported hai, agar image public access mein hai.</small>
@@ -321,10 +329,34 @@ function ProductForm({initial,onSave,onCancel,busy}){
  <div className="form-actions"><button className="btn" disabled={busy}>{busy?'Saving...':'Save product'}</button><button type="button" className="link" onClick={onCancel}>Cancel</button></div>
  </form>;
 }
-function Orders({user,reload}){
- const [rows,setRows]=useState(null),[err,setErr]=useState('');
- const load=()=>api('/orders').then(setRows).catch(e=>setErr(e.message));
- useEffect(()=>{load()},[]);
+function ProductPhoto({product,className='',loading='lazy',style}){
+ const src=resolveImageUrl(product?.image||product?.originalImage);
+ const [failed,setFailed]=useState(!src);
+ useEffect(()=>setFailed(!src),[src]);
+ if(!src||failed){
+  const group=NAV.find(([name])=>inGroup(product,name));
+  return <div className={`product-photo-fallback ${className}`} style={style} role="img" aria-label={`${product?.name||'Product'} image`}>
+   <Pic k={group?.[1]||'basket'} icon="bag" s={32}/>
+  </div>;
+ }
+ return <img className={className} src={src} alt={product?.name||'Product'} loading={loading} decoding="async" fetchPriority={loading==='eager'?'high':'auto'} onError={()=>setFailed(true)} style={style}/>;
+}
+function Orders({user,reload,adminRows,adminLoading=false}){
+ const [customerRows,setCustomerRows]=useState(null),[err,setErr]=useState(''),[customerLoading,setCustomerLoading]=useState(true);
+ const isAdmin=user.role==='admin';
+ const rows=isAdmin?adminRows:customerRows;
+ const loading=isAdmin?adminLoading:customerLoading;
+ const load=async()=>{
+  if(isAdmin){await reload?.();return;}
+  setCustomerLoading(true);
+  setErr('');
+  try{
+   const data=await api('/orders');
+   setCustomerRows(Array.isArray(data)?data:[]);
+  }catch(e){setErr(e.message||'Orders load nahi ho paaye.');}
+  finally{setCustomerLoading(false);}
+ };
+ useEffect(()=>{if(!isAdmin)load()},[isAdmin]);
  const cancelOrder=async o=>{
   const choice=window.prompt('Cancellation reason select karein:\n1 = Ordered by mistake\n2 = Want to change the order\n3 = Other reason','1');
   if(choice===null)return;
@@ -348,17 +380,27 @@ function Orders({user,reload}){
    window.location.href='https://wa.me/'+(phone.startsWith('91')?phone:'91'+phone)+ '?text='+encodeURIComponent(message);
   }catch(e){setErr(e.message||'Order cancel nahi hua.');}
  };
- if(!rows)return <p className="empty">{err||'Loading orders...'}</p>;
- if(!rows.length)return <p className="empty">Abhi koi order nahi hai.</p>;
- return <div className="orders">{err&&<p className="error">{err}</p>}{rows.map(o=><article className="order" key={o.id}>
+ const deleteOrder=async order=>{
+  if(!window.confirm(`Order #${order.id} delete karein?`))return;
+  setErr('');
+  try{
+   await api(`/orders/${order.id}`,'DELETE');
+   if(isAdmin)await reload?.();
+   else await load();
+  }catch(e){setErr(e.message||'Order delete nahi ho saka.');}
+ };
+ if(loading&&rows===null)return <p className="empty">Orders load ho rahe hain...</p>;
+ if(rows===null)return <div className="orders"><p className="error" role="alert">{err}</p><button className="btn" onClick={load}>Retry</button></div>;
+ if(!rows.length)return <div className="orders">{err&&<p className="error" role="alert">{err}</p>}{!err&&<p className="empty">Abhi koi order nahi hai.</p>}</div>;
+ return <div className="orders">{err&&<p className="error" role="alert">{err}</p>}{rows.map(o=><article className="order" key={o.id}>
  <header><b>Order #{o.id}</b><span>{new Date(o.created).toLocaleString('en-IN')}</span></header>
  {user.role==='admin'&&<p className="meta">{o.name||o.account_name} - {o.phone}<br/>{o.address}</p>}
- <ul>{o.items.map((i,index)=><li key={`${i.id}-${index}`}><span>{i.name}{i.unit||i.product?.unit ? ` Ãƒâ€šÃ‚Â· ${i.unit||i.product?.unit}` : ""} . Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
+ <ul>{(Array.isArray(o.items)?o.items:[]).map((i,index)=><li key={`${i.id||i.name||'item'}-${index}`}><span>{i.name||i.product?.name||'Product'}{i.unit||i.product?.unit ? ` · ${i.unit||i.product?.unit}` : ''} - Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
  {user.role==='customer'&&<p className="meta">{String(o.status).toLowerCase()==='placed'?'Items are placed. Your order has been placed. Please wait for confirmation.':String(o.status).toLowerCase()==='assigned'?'Your order is confirmed. Please keep your phone available.':String(o.status).toLowerCase()==='picked_up'?'Your order is on the way. Please keep your phone available.':String(o.status).toLowerCase()==='delivered'?'Order delivered successfully. Thank you for shopping with ShopEasy!':String(o.status).toLowerCase()==='cancelled'?`Order cancelled. Reason: ${o.cancellation_reason||'Not specified'}`:'Order status: '+o.status}</p>}
- <footer><span>{o.payment} - {o.payment_status} - {o.status}</span><b>{rupee(o.total)}</b>
+ <footer><span>{o.payment||'COD'} - {o.payment_status||'pending'} - <strong className={`order-status status-${String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}`}>{String(o.status||'placed').replace(/_/g,' ')}</strong></span><b>{rupee(o.total)}</b>
  {user.role==='customer'&&['placed','assigned'].includes(String(o.status).toLowerCase())&&<button className="link danger" onClick={()=>cancelOrder(o)}>Cancel Order</button>}
  {String(o.status).toLowerCase()==='cancelled'&&<span className="meta">Cancelled {o.cancelled_at?new Date(o.cancelled_at).toLocaleString('en-IN'):''}</span>}
- {user.role==='admin'&&<button className="link danger" onClick={async()=>{if(confirm('Order delete karein?')){await api('/orders/'+o.id,'DELETE');load();reload?.()}}}>Delete</button>}
+ {user.role==='admin'&&<button className="link danger" onClick={()=>deleteOrder(o)}>Delete</button>}
  </footer></article>)}</div>;
 }
 
@@ -411,7 +453,7 @@ function Admin({products,onRefresh}){
    </div>
    <div className="dashboard-grid">
     <section className="dashboard-card dashboard-chart"><div className="dashboard-card-head"><div><h3>Sales & Orders</h3><p>Last 7 days - based on order creation date</p></div><button className="link" onClick={()=>{setTab('orders');loadOrders()}}>View orders &rarr;</button></div>
-     <div className="dashboard-bars">{lastSeven.map(d=><div className="dashboard-bar-col" key={d.label} title={`${d.label}: ${rupee(d.sales)} - ${d.orders} orders`}><span className="dashboard-bar-value">{d.sales?rupee(d.sales):'?0'}</span><div className="dashboard-bar-track"><div className="dashboard-bar" style={{height:`${Math.max(d.sales?5:0,(d.sales/maxSales)*100)}%`}}/></div><b>{d.label}</b><small>{d.orders} orders</small></div>)}</div>
+     <div className="dashboard-bars">{lastSeven.map(d=><div className="dashboard-bar-col" key={d.label} title={`${d.label}: ${rupee(d.sales)} - ${d.orders} orders`}><span className="dashboard-bar-value">{rupee(d.sales)}</span><div className="dashboard-bar-track"><div className="dashboard-bar" style={{height:`${Math.max(d.sales?5:0,(d.sales/maxSales)*100)}%`}}/></div><b>{d.label}</b><small>{d.orders} orders</small></div>)}</div>
     </section>
     <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Best-selling products</h3><p>Ranked by units in recorded orders</p></div></div>
      {bestSellers.length?<div className="dashboard-best-list">{bestSellers.map((p,i)=><div className="dashboard-best-item" key={p.name+'-'+i}><span className="dashboard-rank">{i+1}</span><div><b>{p.name}</b><small>{p.qty} units sold</small></div><strong>{rupee(p.revenue)}</strong></div>)}</div>:<p className="dashboard-empty">Orders aane ke baad best-selling products yahan dikhenge.</p>}
@@ -419,7 +461,7 @@ function Admin({products,onRefresh}){
    </div>
    <div className="dashboard-grid dashboard-grid-bottom">
     <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Recent orders</h3><p>Latest orders from your store</p></div><button className="link" onClick={()=>{setTab('orders');loadOrders()}}>All orders &rarr;</button></div>
-     {orders.length?<div className="dashboard-recent">{[...orders].sort((a,b)=>Number(b.created||0)-Number(a.created||0)).slice(0,5).map(o=><div className="dashboard-recent-row" key={o.id}><div><b>Order #{o.id}</b><small>{o.name||o.phone||'Customer'} - {o.created?new Date(Number(o.created)).toLocaleDateString('en-IN'):'Date unavailable'}</small></div><span className={'dashboard-status status-'+String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}>{o.status||'placed'}</span><strong>{rupee(o.total)}</strong></div>)}</div>:<p className="dashboard-empty">{ordersBusy?'Orders are loading...':'Abhi koi order nahi hai.'}</p>}
+     {orders.length?<div className="dashboard-recent">{[...orders].sort((a,b)=>Number(b.created||0)-Number(a.created||0)).slice(0,5).map(o=><div className="dashboard-recent-row" key={o.id}><div><b>Order #{o.id}</b><small>{o.name||o.phone||'Customer'} - {o.created?new Date(Number(o.created)).toLocaleDateString('en-IN'):'Date unavailable'}</small></div><span className={'dashboard-status status-'+String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}>{String(o.status||'placed').replace(/_/g,' ')}</span><strong>{rupee(o.total)}</strong></div>)}</div>:<p className="dashboard-empty">{ordersBusy?'Orders are loading...':'Abhi koi order nahi hai.'}</p>}
     </section>
     <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Quick actions</h3><p>Common store management tasks</p></div></div>
      <div className="dashboard-quick-actions"><button onClick={()=>{setEdit({});setTab('products')}}><span>+</span><div><b>Add product</b><small>Catalogue mein naya product add karein</small></div></button><button onClick={()=>setTab('finance')}><span>&#8377;</span><div><b>Record expense</b><small>Store expense aur profit dekhein</small></div></button><button onClick={()=>setTab('upi')}><span>QR</span><div><b>UPI QR settings</b><small>Payment QR generate karein</small></div></button></div>
@@ -429,10 +471,10 @@ function Admin({products,onRefresh}){
   </div>}
 
   {tab==='products'&&<><div className="sechead"><h2>Manage products</h2><button className="btn" onClick={()=>setEdit({})}>+ Add product</button></div>{edit&&<ProductForm initial={edit.id?edit:null} onSave={save} onCancel={()=>setEdit(null)} busy={busy}/>}
-   <div className="admin-products">{products.map(p=><article className="admin-product" key={p.id}><img src={p.image||p.originalImage} alt={p.name}/><div className="admin-product-info"><b>{p.name}</b><span>{p.category} - {rupee(p.price)}</span><div className="admin-actions"><button className="link" onClick={()=>setEdit({...p,image:p.originalImage||p.image})}>Edit</button><label className="link upload-label">Photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>photo(p,e.target.files?.[0])} hidden/></label>{p.hasCustomImage&&<button className="link" onClick={()=>resetPhoto(p)}>Original</button>}<button className="link danger" onClick={async()=>{if(confirm(`Delete ${p.name}?`)){try{await api('/admin/products/'+p.id,'DELETE');await onRefresh()}catch(e){setErr(e.message)}}}}>Delete</button></div>{photoBusy===p.id&&<small>Uploading photo...</small>}</div></article>)}</div>
+   <div className="admin-products">{products.map(p=><article className="admin-product" key={p.id}><ProductPhoto product={p} className="admin-product-photo"/><div className="admin-product-info"><b>{p.name}</b><span>{p.category} - {rupee(p.price)}</span><div className="admin-actions"><button className="link" onClick={()=>setEdit({...p,image:p.originalImage||p.image})}>Edit</button><label className="link upload-label">Photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>photo(p,e.target.files?.[0])} hidden/></label>{p.hasCustomImage&&<button className="link" onClick={()=>resetPhoto(p)}>Original</button>}<button className="link danger" onClick={async()=>{if(confirm(`Delete ${p.name}?`)){try{await api('/admin/products/'+p.id,'DELETE');await onRefresh()}catch(e){setErr(e.message)}}}}>Delete</button></div>{photoBusy===p.id&&<small>Uploading photo...</small>}</div></article>)}</div>
   </>}
 
-  {tab==='orders'&&<><div className="sechead"><h2>Order management</h2><button className="btn" onClick={loadOrders} disabled={ordersBusy}>{ordersBusy?'Loading...':'Refresh orders'}</button></div>{ordersBusy&&!orders.length?<p className="empty">Orders are loading...</p>:<Orders user={{role:'admin'}} reload={()=>{onRefresh();loadOrders()}}/>}</>}
+  {tab==='orders'&&<><div className="sechead"><h2>Order management</h2><button className="btn" onClick={loadOrders} disabled={ordersBusy}>{ordersBusy?'Loading...':'Refresh orders'}</button></div>{ordersBusy&&!orders.length?<p className="empty">Orders are loading...</p>:<Orders user={{role:'admin'}} adminRows={orders} adminLoading={ordersBusy} reload={loadOrders}/>}</>}
 
 
   {tab==='finance'&&<div className="admin-finance"><div className="sechead"><div><h2>Income & Expense</h2><p className="admin-subtitle">Delivered order value minus manually recorded expenses.</p></div></div>
@@ -492,7 +534,7 @@ function MobileApp(P){
  const dealsAll=useMemo(()=>products.filter(p=>offPct(p)>0),[products]);
 
  const card=p=>{const off=offPct(p),n=cart[p.id]||0;return <article className="mpc" key={p.id}>
-  <div className="mpc-img"><img src={resolveImageUrl(p.image||p.originalImage)} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>
+  <div className="mpc-img"><ProductPhoto product={p} className="mobile-product-photo"/>
    {n?<div className="mstep"><button aria-label="Decrease" onClick={()=>add(p.id,-1)}>-</button><span>{n}</span><button aria-label="Increase" onClick={()=>add(p.id,1)}>+</button></div>
    :<button className="madd" aria-label={'Add '+p.name} onClick={()=>add(p.id,1)}><Ic n="plus" s={18}/></button>}
   </div>
@@ -953,7 +995,7 @@ const results=useMemo(()=>{
       .finally(()=>{if(active)setQuoteLoading(false)});
     return ()=>{active=false};
   },[user?.phone,cartKey,addr]);
- const card=p=>{const off=offPct(p);return <article className="pcard" key={p.id}>{off>0&&<span className="off">{off}% OFF</span>}<div className="pimg"><img src={resolveImageUrl(p.image||p.originalImage)} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/></div><h3>{p.name}</h3><p className="unit">{p.unit||p.category}</p><div className="price"><b>{rupee(p.price)}</b>{off>0&&<s>{rupee(p.mrp)}</s>}</div>{cart[p.id]?<div className="stepper"><button onClick={()=>add(p.id,-1)} aria-label="Decrease">-</button><span>{cart[p.id]}</span><button onClick={()=>add(p.id,1)} aria-label="Increase">+</button></div>:<button className="add" onClick={()=>add(p.id,1)}>Add</button>}</article>};
+ const card=p=>{const off=offPct(p);return <article className="pcard" key={p.id}>{off>0&&<span className="off">{off}% OFF</span>}<div className="pimg"><ProductPhoto product={p}/></div><h3>{p.name}</h3><p className="unit">{p.unit||p.category}</p><div className="price"><b>{rupee(p.price)}</b>{off>0&&<s>{rupee(p.mrp)}</s>}</div>{cart[p.id]?<div className="stepper"><button onClick={()=>add(p.id,-1)} aria-label="Decrease">-</button><span>{cart[p.id]}</span><button onClick={()=>add(p.id,1)} aria-label="Increase">+</button></div>:<button className="add" onClick={()=>add(p.id,1)}>Add</button>}</article>};
  const place=async()=>{
    if(!user){setAuth(true);return}
    if(paymentMethod==='online'){toast('Online payment gateway abhi setup nahi hai. COD select karein.');return}
@@ -1068,7 +1110,7 @@ const results=useMemo(()=>{
   <section className="hero-row">
    <div className="hero-main slider" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} aria-roledescription="carousel">
     {SLIDES.map((s,i)=>{const prods=s.serviceKind?[]:products.filter(p=>inGroup(p,s.g)).slice(0,3);return <div key={s.title} className={'slide '+s.cls+(i===si?' on':'')} aria-hidden={i!==si}>
-     {s.serviceKind?<button type="button" className="service-promo-slide" style={{position:"absolute",inset:0,width:"100%",height:"100%",padding:0,border:0,background:"transparent",cursor:"pointer",overflow:"hidden"}} tabIndex={i===si?0:-1} onClick={()=>openService(s.serviceKind)} aria-label={'Open '+s.title+' booking'}><img src={s.image} alt={s.title} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/></button>:<>{prods.length?<div className="slide-prods">{prods.map(p=>{const off=offPct(p);return <button key={p.id} className="sp" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}><img src={p.image||p.originalImage} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/><b>{p.name}</b><span>{rupee(p.price)}{off>0&&<s>{rupee(p.mrp)}</s>}</span>{off>0&&<em>{off}% OFF</em>}</button>})}</div>:<Pic className="slide-photo" f={s.f} k={s.k} x={gi(s.g)}/>}
+     {s.serviceKind?<button type="button" className="service-promo-slide" style={{position:"absolute",inset:0,width:"100%",height:"100%",padding:0,border:0,background:"transparent",cursor:"pointer",overflow:"hidden"}} tabIndex={i===si?0:-1} onClick={()=>openService(s.serviceKind)} aria-label={'Open '+s.title+' booking'}><img src={s.image} alt={s.title} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/></button>:<>{prods.length?<div className="slide-prods">{prods.map(p=>{const off=offPct(p);return <button key={p.id} className="sp" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}><ProductPhoto product={p}/><b>{p.name}</b><span>{rupee(p.price)}{off>0&&<s>{rupee(p.mrp)}</s>}</span>{off>0&&<em>{off}% OFF</em>}</button>})}</div>:<Pic className="slide-photo" f={s.f} k={s.k} x={gi(s.g)}/>}
      <span className="eyebrow">{s.eyebrow}</span><h1>{s.title}</h1><strong>{s.off}</strong><p>{s.sub}</p><button className="shop-white" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}>Shop Now -&gt;</button></>}
     </div>})}
     <button className="sl-arrow l" aria-label="Previous poster" onClick={()=>setTick(t=>t+SLIDES.length-1)}><Ic n="chevL" s={16}/></button>
@@ -1129,9 +1171,7 @@ const results=useMemo(()=>{
       : [...products].filter(p=>Number(p.price)<=100).sort((a,b)=>Number(a.price)-Number(b.price)).slice(0,6)
     ).map(p=>
       <article key={p.id} style={{border:"1px solid #e2e8f0",borderRadius:10,padding:9,minWidth:0}}>
-        <img src={p.image||p.originalImage} alt={p.name} loading="lazy"
-          onError={e=>{e.currentTarget.style.visibility="hidden"}}
-          style={{width:"100%",height:85,objectFit:"contain",borderRadius:6}}/>
+        <ProductPhoto product={p} style={{width:"100%",height:85,objectFit:"contain",borderRadius:6}}/>
         <div style={{fontSize:13,fontWeight:600,marginTop:6,overflowWrap:"anywhere"}}>{p.name}</div>
         <div style={{fontSize:14,fontWeight:700,margin:"6px 0"}}>{rupee(p.price)}</div>
         <button type="button" onClick={()=>add(p.id,1)}
@@ -1216,7 +1256,7 @@ const results=useMemo(()=>{
   )}
 </section>
 <p className="hint">First order par free delivery. Baad mein weight ke hisaab se charge.</p>
-<button className="btn" disabled={placing||!addr.trim()} onClick={place}>{placing?'Placing?':'Place Order'}</button></>}</aside></div>}
+<button className="btn" disabled={placing||!addr.trim()} onClick={place}>{placing?'Placing...':'Place Order'}</button></>}</aside></div>}
  {auth&&<Auth onClose={()=>{setAuth(false);setPendingServiceKind('')}} onDone={u=>{setUser(u);setAuth(false);setView(u?.role==='admin'?'admin':pendingServiceKind?'services':'shop');if(u?.role==='customer'&&pendingServiceKind)setServiceKind(pendingServiceKind);setPendingServiceKind('');toast('Welcome '+u.name)}}/>}
  {msg&&<div className="toast" role="status">{msg}</div>}
  </>;
@@ -1229,7 +1269,7 @@ const results=useMemo(()=>{
   <input className="search" type="search" value={q} onChange={onSearch} placeholder="Search for products, brands and more..." aria-label="Search products" autoComplete="off"/>
   <nav>
    <button className="nav-item" onClick={()=>go('Festive & Gifts')}><span className="ni"><Ic n="crown"/></span><span className="nl">Offers</span></button>
-   <button className="nav-item" onClick={()=>{const subject=encodeURIComponent("ShopEasy Support - Order/Payment Issue");const body=encodeURIComponent("Hello ShopEasy Support,\n\nIssue type: \nOrder ID: \nPayment amount: ?\nPayment date: \nTransaction ID (if available): \n\nPlease help me resolve this issue.\n\nThank you.");window.location.href="mailto:horizondigital155@gmail.com?subject="+subject+"&body="+body;}}><span className="ni"><Ic n="help"/></span><span className="nl">Help</span></button>
+   <button className="nav-item" onClick={()=>{const subject=encodeURIComponent("ShopEasy Support - Order/Payment Issue");const body=encodeURIComponent(   "Hello ShopEasy Support,\n\nIssue type: \nOrder ID: \nPayment amount (Rs.): \nPayment date: \nTransaction ID (if available): \n\nPlease help me resolve this issue.\n\nThank you.");window.location.href="mailto:horizondigital155@gmail.com?subject="+subject+"&body="+body;}}><span className="ni"><Ic n="help"/></span><span className="nl">Help</span></button>
    {user?.role==='customer'?<><button className="nav-item" onClick={()=>setView('orders')}><span className="ni"><Ic n="box"/></span><span className="nl">My orders</span></button><button className="nav-item" onClick={()=>setView('services')}><span className="ni"><Ic n="gift"/></span><span className="nl">Train / Gas</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
    :user?.role==='admin'?<><button className="nav-item" onClick={()=>setView('admin')}><span className="ni"><Ic n="gear"/></span><span className="nl">Admin</span></button><button className="nav-item" onClick={()=>setView('serviceAdmin')}><span className="ni"><Ic n="box"/></span><span className="nl">Services</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
    :<button className="nav-item" onClick={()=>setAuth(true)}><span className="ni"><Ic n="user"/></span><span className="nl">Login</span></button>}
@@ -1273,4 +1313,3 @@ const results=useMemo(()=>{
  {overlays}
 </div>;</>
 }
-

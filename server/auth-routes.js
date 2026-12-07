@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 
@@ -104,18 +104,24 @@ export function createAuthRouter({
 
       const otp = String(crypto.randomInt(100000, 1000000));
       const now = Date.now();
-      await sendOtpEmail({
-        to: email,
-        subject: purpose === 'register' ? 'ShopEasy signup verification code' : 'ShopEasy password reset code',
-        text: `Your ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'} code is ${otp}. It expires in 5 minutes. Do not share it.`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px"><h2>ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'}</h2><p>Your one-time code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;padding:16px;background:#f2f7f3;border-radius:8px">${otp}</div><p>This code expires in 5 minutes. Do not share it with anyone.</p></div>`
-      });
       const { error: saveError } = await supabase.from('email_otps').upsert({
         email, otp_hash: otpHash(email, otp), purpose, phone,
         name: purpose === 'register' ? name : null,
         expires: now + 5 * 60 * 1000, attempts: 0, last_sent: now
       }, { onConflict: 'email' });
       if (saveError) throw saveError;
+
+      try {
+        await sendOtpEmail({
+          to: email,
+          subject: purpose === 'register' ? 'ShopEasy signup verification code' : 'ShopEasy password reset code',
+          text: `Your ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'} code is ${otp}. It expires in 5 minutes. Do not share it.`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px"><h2>ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'}</h2><p>Your one-time code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;padding:16px;background:#f2f7f3;border-radius:8px">${otp}</div><p>This code expires in 5 minutes. Do not share it with anyone.</p></div>`
+        });
+      } catch (mailError) {
+        await supabase.from('email_otps').delete().eq('email', email);
+        throw mailError;
+      }
       return res.json({ ok: true, message: purpose === 'register'
         ? 'OTP aapke registered email par bhej diya gaya hai.'
         : 'Agar is number par account registered hai, to uske email par OTP bhej diya gaya hai.' });
@@ -283,4 +289,6 @@ export function createAuthRouter({
 
   return router;
 }
+
+
 

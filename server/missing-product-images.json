@@ -1,0 +1,7666 @@
+[
+  {
+    "id": "54e2fda7-40a7-4c43-ae85-6d290bfe9d28",
+    "name": "Ceramide Moisturizer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 565,
+    "image": ""
+  },
+  {
+    "id": "6cc094d0-b9fa-4d36-9adf-df88911ed532",
+    "name": "Shea Butter Body Lotion",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "8459f018-e05d-4717-b23b-556ff7bf833b",
+    "name": "Cocoa Butter Lotion",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "65d0a8c8-40c3-4d85-a4fa-a7fb9f7dbc44",
+    "name": "Light Gel Moisturizer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "51093409-b27e-434d-8557-e57dd6ce8a86",
+    "name": "Daily Hydrating Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "7a038d37-b536-4d9e-9ccd-1b319c1096fd",
+    "name": "Neem Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "51bff450-2a50-458d-b826-593e66ccb1b2",
+    "name": "Vitamin C Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "bfc2600f-860a-4026-a7a0-6b65b3c2286c",
+    "name": "Aloe Vera Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "bda1d40f-fd41-44bd-9aaf-94950ceb2be0",
+    "name": "Charcoal Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "3824c1ad-a237-49cc-bf4a-1b2c3089d918",
+    "name": "Salicylic Acid Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "6317830a-2737-4249-8158-350ee9e2d059",
+    "name": "Rose Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "e49e0833-9c65-4613-a43d-11e2c6483fa5",
+    "name": "Tea Tree Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "81bed6f3-625c-4cb9-8ae0-a8aa6a42daed",
+    "name": "Gentle Foaming Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "d6efec8d-8fa0-4152-964d-c3d295963251",
+    "name": "Hydrating Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "27f31b55-8fed-4329-8f0f-46c3b013d286",
+    "name": "Oil Control Face Wash",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 420,
+    "image": ""
+  },
+  {
+    "id": "f2875d12-19c2-487d-850a-872df7716849",
+    "name": "Aloe Vera Moisturizer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 455,
+    "image": ""
+  },
+  {
+    "id": "d57cd67e-35bd-470b-9595-732f77ffbfea",
+    "name": "Vitamin E Moisturizer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 495,
+    "image": ""
+  },
+  {
+    "id": "0aef82da-7854-4a81-8dbb-20285956180e",
+    "name": "Oil-Free Face Moisturizer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 530,
+    "image": ""
+  },
+  {
+    "id": "6303edc7-4b90-44df-a4f1-afd4485dd1df",
+    "name": "Night Repair Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "4149e2f5-21e9-43ba-93fb-dffebaa24e69",
+    "name": "Matte Lipstick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "d2decdd3-ca21-4041-85bf-566ae6533c03",
+    "name": "Liquid Foundation",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "4db9ed01-0d9c-48a8-bddf-7914576e7386",
+    "name": "Compact Face Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "d1934dd5-a2ca-4bf0-8f45-cb5fe5aabee2",
+    "name": "Waterproof Mascara",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "fae75214-27b2-4cd5-96ef-dad6d3525743",
+    "name": "Liquid Eyeliner",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 425,
+    "image": ""
+  },
+  {
+    "id": "6379e4ac-8720-4e25-9492-051b8b8a3e71",
+    "name": "Kajal Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 460,
+    "image": ""
+  },
+  {
+    "id": "da5e424a-350a-456f-8860-bdc0c906bc21",
+    "name": "Makeup Primer",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 495,
+    "image": ""
+  },
+  {
+    "id": "b8105c66-745f-46db-ac2e-3bd2ebbadca6",
+    "name": "Blush Palette",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 535,
+    "image": ""
+  },
+  {
+    "id": "9e2cd3ba-f11e-447a-80e3-fb6dbb607ae4",
+    "name": "Concealer Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 570,
+    "image": ""
+  },
+  {
+    "id": "e2d746ba-b64a-4239-b33b-ae53dd8118e8",
+    "name": "Setting Spray",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "944150c2-16aa-4617-a224-900a42eaf65b",
+    "name": "Argan Hair Serum",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "e0028032-cea5-4064-b6cc-7357e2a02889",
+    "name": "Anti-Dandruff Shampoo",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "5ce7e571-55d0-47c6-a023-081221547b59",
+    "name": "Coconut Hair Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "090252e4-8770-4877-80d0-b2b2bb6b252b",
+    "name": "Onion Hair Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "567cac45-032d-4884-a790-ff0ca9a74f97",
+    "name": "Keratin Conditioner",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "9d9f94c8-3e9e-47b7-92d9-ca139435c840",
+    "name": "Hair Mask",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "2a43d135-9acd-4242-ac3a-1f31ca1e8599",
+    "name": "Heat Protection Spray",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "48065ffa-8065-46c8-9cf0-edc279bb0f3b",
+    "name": "Dry Shampoo",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "a26795b1-4b7a-42b3-bf12-ca3c22e735bb",
+    "name": "Hair Styling Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 425,
+    "image": ""
+  },
+  {
+    "id": "ec05a2de-5083-4adf-9fe2-ca35a65c9a10",
+    "name": "Rose Water Toner",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 465,
+    "image": ""
+  },
+  {
+    "id": "955e03df-161b-4ee7-a7eb-6d4e2036bdad",
+    "name": "Micellar Cleansing Water",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 500,
+    "image": ""
+  },
+  {
+    "id": "29ed7948-c570-408c-96c1-81fd44a23b32",
+    "name": "Clay Face Mask",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 540,
+    "image": ""
+  },
+  {
+    "id": "69516704-54dd-4557-9e2f-c57c75038f45",
+    "name": "Vitamin C Serum",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 575,
+    "image": ""
+  },
+  {
+    "id": "380284dc-3868-4551-ba48-27f15a0c7f98",
+    "name": "Niacinamide Serum",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "c576f5c2-0d03-4d80-a132-2f05ac809a8f",
+    "name": "Retinol Night Serum",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "3b5c4eb8-dbf2-4fe3-a213-a89f26050475",
+    "name": "Lip Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "e91ba50f-67b3-49af-af9e-99513f8c4906",
+    "name": "Under-Eye Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "dd21daae-b609-4fcd-873d-5ff5e5a56a1f",
+    "name": "Exfoliating Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "2746e6eb-afc9-4915-b506-40400caa55f2",
+    "name": "Sheet Face Mask",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "efb31744-4e5a-4a7c-b401-dd6d3bd09b3a",
+    "name": "Besan Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "1ab26ac0-3239-42da-ac2e-a67827887083",
+    "name": "Maida Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "3292d709-91af-4180-9f31-f4a23b5a7a08",
+    "name": "Jowar Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "18eed132-d21a-43f2-8470-a81ee6736ef5",
+    "name": "Bajra Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "5923fbe7-c987-4dfb-a4f8-04606b27a72d",
+    "name": "Ragi Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "0ee410da-8fb4-42b2-ac04-53a536ecf0d2",
+    "name": "Poha Flattened Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "8ec20eb0-724e-4c75-87fa-5494d9b2594c",
+    "name": "Sabudana Pearls",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "054dcb49-588d-4387-b8eb-75613d4b3a2b",
+    "name": "Sona Masoori Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "a0e55e79-9f29-4fb2-a45e-a08bcb1a76a5",
+    "name": "Jasmine Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "c14d66ae-8928-42ae-b70c-763ccd4cfd50",
+    "name": "Idli Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "3855c503-667b-441d-9719-29d2b38d8fa7",
+    "name": "Quinoa Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 215,
+    "image": ""
+  },
+  {
+    "id": "7a8ce467-3859-4cc8-ae63-1001832e4197",
+    "name": "Rolled Oats",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "88e5bb79-5567-458f-a22b-d7ecaf25ffdc",
+    "name": "Dalia Broken Wheat",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "24c0f47d-7a6a-44ce-bb70-4a490afffcfb",
+    "name": "Semolina Suji",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "1ad437ff-2ffc-4458-b322-f3e3e5d47eec",
+    "name": "Puffed Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 365,
+    "image": ""
+  },
+  {
+    "id": "62636f50-dbca-4eb8-9aaf-95ec12930e60",
+    "name": "Rajma Red Kidney Beans",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "e27679ab-a7e9-48dd-a626-54d883507183",
+    "name": "Lobia Black-Eyed Peas",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 325,
+    "image": ""
+  },
+  {
+    "id": "ea237f59-8a37-44c5-8f75-e90476d9160d",
+    "name": "Green Moong Whole",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "6c611d5b-4e86-43d8-afd8-f4acfd896577",
+    "name": "Moth Beans",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "7f35e358-fe85-47f3-b6d8-5c4b23ac1d89",
+    "name": "Soybean Whole",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "77e51127-30bf-4868-ad34-cbdf0a4dc223",
+    "name": "Horse Gram",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "5f57f287-9f9b-4471-a3de-d90a62618982",
+    "name": "Mixed Dal",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "00ca5076-fe55-4af1-ba0d-21ba7dc809e9",
+    "name": "Refined Sunflower Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "aae1abca-efe9-4b73-9ca0-3385c442c90c",
+    "name": "Groundnut Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "9c2e4f70-1813-4371-8e47-913d77689296",
+    "name": "Olive Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "be1b83ca-21aa-46bd-8476-e77717afd340",
+    "name": "Desi Ghee",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "33daf943-06f9-4902-ba1d-c0a6d45b53a6",
+    "name": "White Sugar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "7a573a37-e853-4893-b776-72df56ccdf3d",
+    "name": "Jaggery Powder",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "c7f921ee-9687-491b-9654-ca475ce27d7a",
+    "name": "Rock Salt",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "dcd29875-f4f2-45c2-86e0-8bed1d7e1ce2",
+    "name": "Iodized Salt",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "98641481-9b66-4e19-9edb-c1f9bfd0d09c",
+    "name": "Brown Sugar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "c3ab6b53-30b9-422c-bd3b-a95b6c3bcff9",
+    "name": "White Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "f53d175c-6396-4f0c-8cfa-ded35ae28ed2",
+    "name": "Apple Cider Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "f0075fac-49d8-4a80-9163-889b536dc74e",
+    "name": "Baking Soda",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "f6b2905a-9e76-4baf-a061-00d746a71d25",
+    "name": "Baking Powder",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "4c1e74d3-76d4-4152-b68f-fee54d43b61f",
+    "name": "Cornstarch",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "870cbef4-de65-401d-acfe-9166087a076e",
+    "name": "Coconut Milk",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "ea8ca223-dcf5-4d14-b0eb-b64b67a9e149",
+    "name": "Tomato Puree",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "778ea36b-6923-4bfd-a4e1-095253a51ad4",
+    "name": "Coconut Oil Cooking",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "1b3a82ad-f4f1-4c7f-8215-1f5a3763a6c4",
+    "name": "Peanut Butter",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "13ef3788-beb8-46b6-8d51-019160e89260",
+    "name": "Fresh Toned Milk",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "571ca8a9-14c1-403e-add9-9af76ea0d23f",
+    "name": "Mozzarella Cheese",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "63f4363c-897a-4cd9-b50a-7696a7eb1e05",
+    "name": "Salted Butter",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "b6fc750d-8dfe-4f46-b067-673cfc73a3d8",
+    "name": "Plain Curd",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "7b8deffe-48ae-4bb2-ab3d-2707f3f1223f",
+    "name": "Greek Yogurt",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "08bc2f0f-9cf1-4e5d-9dcc-26944e015aff",
+    "name": "Fresh Cream",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "d8df3a55-5c7a-4308-886f-a93be0b4496f",
+    "name": "Pav Bread",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "66022d86-c605-48c5-9a90-8f3e04d943b8",
+    "name": "Pizza Base",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "d242fa97-83da-48a3-9858-64cec24b8dde",
+    "name": "Rusk Toast",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "41d64919-3bf2-4869-a3b6-d1f876226e85",
+    "name": "Plain Khakhra",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "6881a7e4-d690-4019-b9af-e3bc0a19940c",
+    "name": "Cheese Slices",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "37287a5f-69a0-4a0e-bc6f-2e145ff922d1",
+    "name": "Flavoured Yogurt",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "1539f27f-dfd0-4d2c-8c38-674372fae883",
+    "name": "Condensed Milk",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "015d2afd-0003-4c3c-9b10-1416a95983c8",
+    "name": "Milk Powder",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "0aa4dd28-30a5-4478-ae10-f6531198cd44",
+    "name": "Cumin Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "2a650843-2cce-433d-be3f-e3ff718dd469",
+    "name": "Black Mustard Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "0603db0b-25c7-4d20-ac1d-0bad76709f79",
+    "name": "Green Cardamom",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "9b619fb1-e5c7-45a5-b375-898a42a67aee",
+    "name": "Black Cardamom",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "3e8f7e11-1b09-466e-9826-188fd76b1ede",
+    "name": "Cinnamon Sticks",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "0c24a2ca-0ecb-42cf-80a4-9ef20e54a4a3",
+    "name": "Black Peppercorns",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "a9cc258a-c252-4523-8be1-4b4bf55030a9",
+    "name": "Fennel Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "c38db14c-f1ec-4a45-af87-5093abd054c9",
+    "name": "Fenugreek Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "48df9a4b-ce68-4546-b911-88d40351bd8d",
+    "name": "Ajwain Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "05f99955-b84f-402b-8b75-c742e5ab18f0",
+    "name": "Coriander Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "9f49246c-46d5-4f5f-9816-4c5305de8910",
+    "name": "Dry Red Chillies",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "075b7471-ca58-4a0c-9dc3-116ccafc165a",
+    "name": "Star Anise",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "0f1af64e-7f85-4a26-941b-304f6dd36670",
+    "name": "Bay Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "38f63988-daaa-4482-b4b9-c3114b59cc48",
+    "name": "Mace Spice",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "a9392843-7a1a-4b30-97c6-88e6b80e6954",
+    "name": "Nutmeg Whole",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "00448419-152e-4195-9bab-581721ee683a",
+    "name": "Poppy Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "67cf81a2-8050-4c8f-b0c7-3dd9822ac955",
+    "name": "Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "6b277628-25bb-4158-b001-3473d55f30a2",
+    "name": "Nigella Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "bd2c504f-a64b-4809-93a0-a13e7f5cd42b",
+    "name": "Dried Kasuri Methi",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "09a02ff1-5fd2-4f60-b74f-c9615429b947",
+    "name": "Kashmiri Chilli Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "fbfafe65-e622-4015-955b-6580b0505ecb",
+    "name": "Coriander Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "dde923d5-e75d-4b56-9db6-a258586aa5c5",
+    "name": "Cumin Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "0f39d60d-3282-43f0-97e9-e6b7a478ede4",
+    "name": "Black Pepper Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "759dab82-7e1e-49cf-9480-73d88a5797f5",
+    "name": "Dry Ginger Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "67048fb1-300d-4aa3-9b30-a4d6a2c2161f",
+    "name": "Garlic Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "4484ed5b-4969-4b98-b924-31316e1087dd",
+    "name": "Onion Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "b16a1aaf-9d35-4f86-b8d2-93386a73cbde",
+    "name": "Amchur Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "62bd5751-cbce-4b8d-9daa-ff2095ab5f16",
+    "name": "Hing Asafoetida",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "4518c3d0-d58f-4dc1-ab4d-6431d1963611",
+    "name": "Fennel Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "2201f428-3e1c-4efb-bcf8-460671136275",
+    "name": "Fenugreek Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "afe0f37b-2321-4265-8b4d-f2fb023fd1bd",
+    "name": "Mustard Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "08e52cce-c41a-48b9-82aa-24bb41f0ba58",
+    "name": "White Pepper Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "ce8d6bc3-dcc3-4df0-b34e-03149ca5d901",
+    "name": "Garam Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "89a0a9c7-aba9-4499-9911-d6b897dd2bea",
+    "name": "Chole Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "64bb1a36-c35b-46ea-83c4-ef57d1bfe030",
+    "name": "Pav Bhaji Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "6eb77532-98eb-496f-bc3a-5c86c8b1d213",
+    "name": "Sambar Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "1681ab7d-359b-4958-a88d-ea6a1e1d5316",
+    "name": "Rasam Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "650dbafa-2f71-4b47-8b77-d0c028657476",
+    "name": "Tandoori Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "72228488-211b-4f30-b87c-16c5957be10e",
+    "name": "Chicken Curry Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "a4c57409-158f-44fb-880a-890a3398881f",
+    "name": "Meat Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "8540fff0-2e23-407d-9479-8fe210c76a5e",
+    "name": "Fish Curry Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "0f673ed0-2834-468e-93ef-c6998e711523",
+    "name": "Rajma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "44bf17cf-4311-4407-88bb-f93db9fb6ade",
+    "name": "Pani Puri Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "4c285b52-1547-460d-932a-8bc4503e1b44",
+    "name": "Tea Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "e0fb4287-c7ba-45eb-8b21-db253f756abe",
+    "name": "Classic Salted Potato Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "1515d4e0-e592-444b-9e46-182f530bb8c0",
+    "name": "Masala Potato Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "93096264-ee94-4165-9bfd-21e67230b9bc",
+    "name": "Cream & Onion Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "82afc58e-44fb-49ef-a11f-9ae41c12b623",
+    "name": "Tomato Ketchup Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "93b130f1-b0a2-4bbb-99af-ef67db2c4d86",
+    "name": "Banana Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "796edd4d-8b4e-4fc2-af03-bae303214441",
+    "name": "Masala Peanuts",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "d1cba7d3-8eea-40b5-9113-34357772f665",
+    "name": "Roasted Chana",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "3784dcfc-b036-4deb-84fc-c9c33e42571f",
+    "name": "Salted Cashews",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "98fbe220-2ed4-4e39-80f1-cf064d860c03",
+    "name": "Almonds Roasted",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "f7f159ca-0566-4581-9414-16078e884d20",
+    "name": "Trail Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "359fad3e-9056-46d1-b2cc-32217d556fe8",
+    "name": "Cheese Crackers",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "0b6c33e2-5a30-4459-a0b9-14c71ef2fd12",
+    "name": "Salted Pretzels",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "02c23e44-4b66-43ad-a7ce-4d0a21416958",
+    "name": "Butter Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "1040ddf9-0f35-44a7-9b79-7cc2e15368ae",
+    "name": "Chocolate Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "f43ef414-dac4-4a6c-a075-ff392f364b3a",
+    "name": "Digestive Biscuits",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "7ff27051-2b74-41ab-9916-0ae3d0b49556",
+    "name": "Cream Sandwich Biscuits",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "fd1b66c1-4f71-4589-b537-e1725fdf0b40",
+    "name": "Jeera Biscuits",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "9798efb0-44d5-4d15-94d0-b2e3b214a8d9",
+    "name": "Khari Puff Pastry",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "b112609e-5ff0-41e1-95d3-5844a632d97e",
+    "name": "Namkeen Bhujia",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "67eb68ec-b682-4013-95ee-4e9470ae324d",
+    "name": "Aloo Bhujia",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "0d8bd9e5-668b-4e6a-b36f-b2e94b2911d4",
+    "name": "Moong Dal Namkeen",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "65a4313e-f3a2-47cf-8863-a6beb9a81b2a",
+    "name": "Sev Mamra",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "9fa3828a-1eb1-4156-a249-ed0c0659254f",
+    "name": "Masala Makhana",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "2ff66e3d-c190-4525-a35a-72f458b60d9d",
+    "name": "Roasted Fox Nuts",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "19cf1c20-1315-4a83-8d27-45ac912d830a",
+    "name": "Popcorn Kernels",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "129786a6-cf8b-4463-bef0-c57be7f456cb",
+    "name": "Ready Popcorn",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "9ffe37e0-8324-44ad-af54-b8eed843ef55",
+    "name": "Nacho Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "78a4f9ef-fe92-4e3f-8964-2708e8f0377d",
+    "name": "Salsa Dip",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "12f24f23-5441-4b0c-b3a5-13c2f6883825",
+    "name": "Cup Noodles",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "e88b3706-c5c4-43df-acc8-84f0aefb99dd",
+    "name": "Black Tea Leaves",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "5bc119f0-a5bc-43a2-867b-9c869e1c38ef",
+    "name": "Green Tea Bags",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "1e0fb45d-4f09-43f6-a964-db43daec22a3",
+    "name": "Masala Chai Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "ac50ecfe-c621-4ff2-9657-b73fd68940ac",
+    "name": "Hot Chocolate Powder",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "37114c5a-a5a3-4a0f-9c00-40f60a2fceeb",
+    "name": "Mango Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "74e5e99b-a9f3-461e-a9f5-f351fdc03ee4",
+    "name": "Apple Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "939c1814-f5c1-436b-b20c-93cb6b27b84d",
+    "name": "Coconut Water",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "ff3c2db2-2cc1-43be-b9bc-cf3690cc8417",
+    "name": "Lemon Soda",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "93785037-657f-4aa1-8f60-30357ea41f52",
+    "name": "Ginger Ale",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "3b000a53-4e15-4ba5-9db4-d269ca3a113d",
+    "name": "Packaged Drinking Water",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "49a5ea6c-0b64-413e-b034-05cf9b63508a",
+    "name": "Sparkling Water",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "1100feb8-b061-4f33-80c1-fde99dc54b2a",
+    "name": "Rose Sharbat",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "9d4982a3-37ac-4c71-b1c7-54aa398dbcec",
+    "name": "Badam Drink Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "09c399e3-e3c8-40dd-98c6-0ad3f823b884",
+    "name": "Malted Health Drink",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "2fac3aa5-13ad-4962-983c-8d2bd0526dd7",
+    "name": "Iced Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "d205e5c9-43f8-43dc-bc6b-56450d4c8e65",
+    "name": "Veg Burger Patty",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 365,
+    "image": ""
+  },
+  {
+    "id": "4d2bf43c-c85b-4327-9402-2bf3791c506c",
+    "name": "Chicken Burger Patty",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "aa3d62fa-0496-4f89-a05a-e9972bf6cd5f",
+    "name": "Frozen French Fries",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "4a884a45-5f86-461d-9566-a2ff901078c4",
+    "name": "Veg Spring Rolls",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "3b065549-ea26-4bd3-8700-b3c2911b0f56",
+    "name": "Chicken Nuggets",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "5eb3d24b-f3d6-4ecc-b670-d75d2b3c26ea",
+    "name": "Veg Momos",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "2d08b12c-9c05-4d3c-bdfe-abc79e4d1700",
+    "name": "Chicken Momos",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "79a33c2f-d1f5-4cf0-9408-d16690f9581c",
+    "name": "Paneer Tikka",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "d3c89d03-09ec-43b3-8313-a3414e9c4e3c",
+    "name": "Veg Seekh Kebab",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "58d9e467-c986-480e-9261-aac2fabb979e",
+    "name": "Chicken Seekh Kebab",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "95fe335f-b237-4d51-b36a-3e6ff6c2167a",
+    "name": "Premium Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "c6a574da-d571-4d5a-bbd6-a8b5a01f1fd8",
+    "name": "Classic Coconut Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "ef1465cf-8ff3-4e7d-a837-1cf6c694fa78",
+    "name": "Classic Alfredo Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "8970f3c4-41b9-40c1-add7-2f2dea086c75",
+    "name": "Classic Paper Napkins",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "7cc32e94-0b45-42ef-86a5-5079332c1a59",
+    "name": "Classic Aloe Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 410,
+    "image": ""
+  },
+  {
+    "id": "f0b36d48-8897-48ef-97bf-04e4f60f5318",
+    "name": "Classic Pearl Barley",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "935e1b99-aa97-4b71-bf36-8d498ade93de",
+    "name": "Premium Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "f8a5244a-8ad5-4122-ac09-b342781d5dd4",
+    "name": "Classic Besan Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "cadd0f88-1c1a-4bc0-a35d-20ae0d684f97",
+    "name": "Classic Taco Seasoning",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "a86d0187-9f7a-4e99-969f-1bae6875b91d",
+    "name": "Classic Kitchen Towels",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 495,
+    "image": ""
+  },
+  {
+    "id": "73269209-64f0-4b96-a9b1-119046f3c62c",
+    "name": "Classic After-Sun Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "e1517370-2592-4636-8b3f-7b4149f8bb36",
+    "name": "Classic Millet Mix",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "dcbdd632-a506-4e00-a124-d0edbb6378d2",
+    "name": "Premium Rosemary Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "50ce7ec9-bc50-498c-8605-00fdf9350c22",
+    "name": "Classic Soan Papdi",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "a6b4658a-4343-4808-a339-0905d5f0e14e",
+    "name": "Classic Taco Shells",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "042f1b88-340d-4ddc-8256-5adad206ab15",
+    "name": "Classic Aluminium Foil",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "11afdf66-6ef0-4508-80a7-c5e242e86127",
+    "name": "Classic Hair Color Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "2dcd6ada-ae71-4e9e-963a-72fa2a66fa13",
+    "name": "Classic Flax Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "63d66df1-6868-42b5-8367-e45b99532ceb",
+    "name": "Premium Thyme Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "50cf0f47-31cc-44dd-8101-3823f897e2d9",
+    "name": "Classic Gajak Sesame Brittle",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "f7871507-7fac-49d0-b48f-1aa948ff1867",
+    "name": "Classic Burrito Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "19e41ab3-97c3-4a4d-9eab-2ee5c097da13",
+    "name": "Classic Cling Film",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 460,
+    "image": ""
+  },
+  {
+    "id": "0d4c17d3-b666-4207-8326-b786e29f001f",
+    "name": "Classic Hair Wax",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 525,
+    "image": ""
+  },
+  {
+    "id": "36491d04-4c16-479a-b2be-b68a852f40ef",
+    "name": "Classic Chia Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "f349b5bc-89f0-4d3a-92e8-e242e546ed1e",
+    "name": "Premium Dill Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "282f8419-510a-40ab-ac5c-993bf68df1c5",
+    "name": "Classic Til Laddu",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "fa7d791e-6173-4d27-896e-c72f93c7a183",
+    "name": "Classic Quesadilla Wrap",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "6991009b-72da-4477-a5bd-a2dc68a78e06",
+    "name": "Classic Baking Parchment",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "1bba6350-f803-4218-b7d9-c5b1dc02840e",
+    "name": "Classic Anti-Frizz Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "d99360da-5ae1-44b1-a415-e2d7c1a7e57e",
+    "name": "Classic Pumpkin Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "a48e8a35-0665-4018-a48a-85f28f6e7117",
+    "name": "Premium Carom Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "b2c6ce5e-f2c5-4292-a84e-e4a7fffc095d",
+    "name": "Classic Fruit Jelly Cups",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "0cf825b2-79c7-407e-b062-e475e7e2e9cf",
+    "name": "Instant Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "6443eb8a-c12b-4f39-9f85-a8ad807d17de",
+    "name": "Margherita Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "acdeceda-dff0-48ed-b99c-7dd35f9af57e",
+    "name": "Cheese Garlic Bread",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "0623d240-838f-46f8-94bb-84f2adac678f",
+    "name": "Veg Cutlet",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "14bab6da-a272-4399-bf37-f802f3866c6e",
+    "name": "Hash Brown Patties",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "1725f76f-5bd5-4011-bad0-f597e047e817",
+    "name": "Frozen Samosa",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "245782ad-1670-4fe0-ae3b-ec5589bf2081",
+    "name": "Frozen Kachori",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "9e64f3c6-d914-4d2b-921d-222808e8770e",
+    "name": "Falafel Balls",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "2c327e65-ba17-4dde-8790-f46ddcbe6c5b",
+    "name": "Ready-to-Eat Dal Makhani",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "b2697cba-3f24-42b2-8345-4439718128ec",
+    "name": "Ready-to-Eat Chole",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "a7610eba-386e-4b16-ad8a-512c09143fd5",
+    "name": "Tomato Ketchup",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "1ba725d2-56eb-48ee-bb6b-e407ad3dadce",
+    "name": "Green Chilli Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "94449fc0-6a17-4d6a-a1fe-8e7fcbcd125e",
+    "name": "Red Chilli Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "ef4fafb7-e098-475b-83f1-7844bb21afe9",
+    "name": "Schezwan Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "dc285d31-b07c-4379-aa42-5f6ba8077dca",
+    "name": "Eggless Mayonnaise",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "3a99ff50-5aef-49b6-a1d5-3eca7c3b6cfa",
+    "name": "Mustard Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "155559ca-b9d3-4263-89e0-24c0e074ee40",
+    "name": "Barbecue Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "946446ae-731b-48c5-a41d-110cc38575c6",
+    "name": "Pizza Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "a91d22cf-5eca-4f32-82bc-fae879a2541c",
+    "name": "Soy Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "b33fc2b3-fae9-45cc-ae1f-3d7b1db53074",
+    "name": "Hot Garlic Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "61a1d916-b8ea-4cdd-88ea-998766945d4e",
+    "name": "Peri Peri Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "060ee77d-5447-4eab-b69d-9146dbed564d",
+    "name": "Cheese Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "f4bd649f-577d-4a35-b307-d54db5ff9731",
+    "name": "Mint Chutney",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "76b6321c-a6ac-46ed-a3eb-3fa3574b9cda",
+    "name": "Tamarind Chutney",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "c0ca8183-af9f-49d4-af6a-88143facf9ae",
+    "name": "Instant Pasta",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "15dc2909-c5d8-4b57-a4c9-fa72b4aa4dee",
+    "name": "Macaroni Pasta",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "d8c83ef7-83a7-4529-9045-07839d2f5ea0",
+    "name": "Penne Pasta",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "ccdf529d-991c-4b81-aef3-fa96c9cc96b0",
+    "name": "Spaghetti Pasta",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "54a4237b-4bcd-4a2d-8c0a-2d80277883e2",
+    "name": "Instant Upma Mix",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "cdc88d3a-d1ca-4fdc-8837-08c7265e11cc",
+    "name": "Instant Poha Mix",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "403ed9da-6735-43de-b171-d5db1cff1f1f",
+    "name": "Pancake Mix",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "17c9a199-5840-4ab7-aae8-73c14ed72e8f",
+    "name": "Waffle Mix",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "891aacf5-a0cb-4fd8-ab95-084f05fd5f49",
+    "name": "Chocolate Syrup",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "00de0b4c-456f-4ee5-985d-82310b7ae1e8",
+    "name": "Maple-Flavoured Syrup",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "c96c69f7-83f8-4dba-b56b-48ae0335dffb",
+    "name": "Herbal Toothpaste",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 445,
+    "image": ""
+  },
+  {
+    "id": "859b2322-30f5-45a8-95b7-0584e9da6c5f",
+    "name": "Sensitive Toothpaste",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 485,
+    "image": ""
+  },
+  {
+    "id": "a82e174c-122d-41d1-852b-f4664724c494",
+    "name": "Mint Mouthwash",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "64615e7e-4df8-415f-a4dd-2a021803178c",
+    "name": "Soft Toothbrush",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "768d4198-91a3-42c9-bce8-533924856fc3",
+    "name": "Dental Floss",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "a5ea98e9-2eb7-4f4c-86eb-361ccc07d025",
+    "name": "Bathing Soap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "d06c3266-b0d1-4649-88ea-a444134f81aa",
+    "name": "Body Wash",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "54b79354-a06b-4064-a641-ede5196fdfe8",
+    "name": "Deodorant Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "905f0fce-91d8-41e5-b060-5ce4ffe8aabb",
+    "name": "Roll-On Deodorant",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "0557fbb2-7680-475c-b802-b4b9cbd6d3db",
+    "name": "Shaving Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "236fa2a1-7c00-4352-b5da-b702df839549",
+    "name": "Disposable Razors",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "893d3b44-c9d1-45af-b8ad-86d9ba8748e9",
+    "name": "Cotton Swabs",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 450,
+    "image": ""
+  },
+  {
+    "id": "5c43ba3c-2a5e-469a-a122-3c7a0b7f50d7",
+    "name": "Talcum Powder",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 485,
+    "image": ""
+  },
+  {
+    "id": "9e458aac-cbec-4907-ba45-a54a2d4c4713",
+    "name": "Hand Sanitizer",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "486cffe0-23e6-4641-bdbe-4739fd4d9d04",
+    "name": "Wet Wipes",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "222e5035-7be0-431d-b9e8-8e81c3698ee2",
+    "name": "Tissue Paper",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "f287e3bd-6356-4b0e-8ef3-d071964fe967",
+    "name": "Classic Frozen Paratha",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 365,
+    "image": ""
+  },
+  {
+    "id": "ab8beed4-7659-4869-9501-14486bc85a66",
+    "name": "Classic Cotton Balls",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "835396f7-efec-4eef-94b7-f0770adac131",
+    "name": "Toilet Paper",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "82026687-fd0e-4f06-a009-5147573d0e46",
+    "name": "Nail Polish Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "6457002f-cacc-41bf-91de-0c6b5263a236",
+    "name": "Dishwashing Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "059d14ae-efda-4a8b-bf79-3b21e66ee527",
+    "name": "Liquid Laundry Detergent",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "50e2d7d7-3e53-42cf-a350-8d813c104449",
+    "name": "Fabric Softener",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "7810c6b2-92bb-4357-b42c-02819e6dfa17",
+    "name": "Floor Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 410,
+    "image": ""
+  },
+  {
+    "id": "b5be0d67-7735-40e5-acab-13c66b926cb2",
+    "name": "Glass Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 485,
+    "image": ""
+  },
+  {
+    "id": "1a2288c1-9953-4d54-82b7-9be781ec1d00",
+    "name": "Kitchen Degreaser",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "7adf3665-71bf-450b-bece-5be9701d8a8c",
+    "name": "Room Freshener",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "8f0f4acb-edb9-463a-92fe-d69d865cca64",
+    "name": "Garbage Bags",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "88592d35-9903-414e-96f1-81f8225fe34b",
+    "name": "Scrub Sponge",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "252be6a4-dee5-428c-a749-52e9bcda9858",
+    "name": "Microfiber Cleaning Cloth",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "9f9059ec-2330-479c-9c69-93cfdc675a84",
+    "name": "Air Freshener Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "856eba54-913c-44bd-aeb4-e53492e637e8",
+    "name": "Classic Laundry Stain Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "6882d0d5-67df-405e-983e-06b1abf6a095",
+    "name": "Classic CC Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "3b5c0aa2-5eb9-45fe-8eab-a40f707849ae",
+    "name": "Herbal Pomegranate Molasses",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "2b13be39-934e-44bb-854e-bfc0626a80d0",
+    "name": "Classic Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "cfc9d000-f0ac-402b-b42f-9c9d6b4f68b7",
+    "name": "Herbal Pineapple Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "0347e988-08c2-4356-b0d5-d2d92b5110b9",
+    "name": "Classic Farmhouse Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "01395d4d-bbd3-43be-8ff3-5ac784231ca0",
+    "name": "Classic Bleach Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "e277eaaa-b6f9-4d1e-a59a-724e8cbbc3d8",
+    "name": "Classic Makeup Remover Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "58a55102-d16c-4988-9706-bda783a39591",
+    "name": "Herbal Maple Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 395,
+    "image": ""
+  },
+  {
+    "id": "699deb96-2d91-4db0-98e1-fe1a7870d173",
+    "name": "Classic Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "ff946197-ebd9-483d-a851-543109d67ebe",
+    "name": "Herbal Guava Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "4136e210-8bd3-49e9-bc28-7da5278b8ac2",
+    "name": "Classic Veg Hakka Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "74789c1b-e541-487b-b854-7bdb21bf4d60",
+    "name": "Classic Wood Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "8c1578c9-e6f8-49c3-a19e-125472fc0664",
+    "name": "Classic Waterproof Brow Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "acfe331a-2fc6-4415-acf0-bf07f8623f82",
+    "name": "Herbal Date Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "3a99a0f6-0e23-4810-8808-596d48edc3a7",
+    "name": "Classic Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "bdd6e384-4452-4d84-90e7-3bf058f79ebe",
+    "name": "Herbal Mixed Fruit Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "d75b1615-79e6-48c5-b649-064b8194ae93",
+    "name": "Classic Chilli Garlic Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "e444bfc5-77f0-40f2-b3a2-6f23de77ddfb",
+    "name": "Classic Leather Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 490,
+    "image": ""
+  },
+  {
+    "id": "6473bf23-90c4-4519-a435-1724ed53cab4",
+    "name": "Classic Eyebrow Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 505,
+    "image": ""
+  },
+  {
+    "id": "d982641f-5eea-4ed9-9091-38f4cd727384",
+    "name": "Herbal Balsamic Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "5e9eb99b-5212-4122-a0a3-73b2b2a8c784",
+    "name": "Classic Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "bf669f19-9026-43a1-9236-ff2153469186",
+    "name": "Herbal Cold Coffee",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "d964e04a-3beb-4af2-9fde-5c78e6fe3c42",
+    "name": "Classic Instant Ramen",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "7450d8e8-da42-4654-856d-beb814cf898f",
+    "name": "Classic Carpet Shampoo",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "a6d7db5f-a67d-47ab-be12-5d193874e4e1",
+    "name": "Classic Lip Gloss",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "09b394d2-c5d2-4cbf-b482-87760b59ed33",
+    "name": "Herbal Rice Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "b17fe18a-9358-424f-be99-64c7faf6ee6b",
+    "name": "Classic Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "4c422976-bc5c-480d-bbbb-1143b995c143",
+    "name": "Herbal Espresso Capsules",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "1b1b959e-601c-4309-9818-9e637f96ca93",
+    "name": "Classic Rice Vermicelli",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "70dd4cfa-38cf-43f6-bacb-d032824cbdd3",
+    "name": "Classic Drain Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 450,
+    "image": ""
+  },
+  {
+    "id": "044a4c09-ccf2-40a5-8ca9-81ef5c3fe7b9",
+    "name": "Classic Lip Tint",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 395,
+    "image": ""
+  },
+  {
+    "id": "b839a809-a9d5-47cc-b273-a93535c3e535",
+    "name": "Herbal Sesame Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "0f49fa13-b960-492f-b3e0-ef76b839d0e4",
+    "name": "Classic Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "2179ed05-20f7-4e83-8a07-36b4df449ed4",
+    "name": "Herbal Herbal Infusion Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "9a50a156-6acd-4bba-b4d5-cc53fbaadda1",
+    "name": "Classic Tortilla Wraps",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "068ebb19-e78c-4901-bffc-0101d2d46fcd",
+    "name": "Classic Descaler Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "9c9d38aa-4910-4905-a1ab-891d27f117a4",
+    "name": "Premium Lip Liner Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "44fbb48e-84ff-4b0f-aceb-53de600fab5d",
+    "name": "Classic Lip Liner Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "7b79b16e-69ed-41a3-9740-9208af69e9d1",
+    "name": "Herbal Avocado Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "5154435b-c56a-4ad8-aabb-4f65b9acf787",
+    "name": "Classic Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "f014ed47-931b-4e02-b01f-51f489a77e6c",
+    "name": "Herbal Chamomile Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "6bdc6c96-6580-4cca-817a-f3b6d87eaac7",
+    "name": "Classic Burger Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "02ced469-a1fc-4808-9698-9ffec0829fab",
+    "name": "Classic Washing Machine Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 415,
+    "image": ""
+  },
+  {
+    "id": "709f9cf4-218c-4d31-97d3-70d65ded2b50",
+    "name": "Classic Contour Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "2fdec947-159f-47cc-96d7-5dc9e4275e13",
+    "name": "Herbal Canola Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "22d3bfd3-eebf-4474-8516-743ed5ec5211",
+    "name": "Classic Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "94a8a1e5-f548-4e8d-952a-56356db48610",
+    "name": "Herbal Peppermint Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "482b2f67-dc0f-4ba4-b214-16b1e23c128d",
+    "name": "Classic Honey Mustard Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "a17300ee-13af-42f5-aa4f-cca8f61f81b0",
+    "name": "Classic Dishwasher Tablets",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "1d8f4952-78f7-495d-be37-306b487e49ee",
+    "name": "Classic Highlighter Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 510,
+    "image": ""
+  },
+  {
+    "id": "c3dc06f7-c463-40d1-9b17-839606b4d419",
+    "name": "Herbal Ghee Residue Crumbles",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "ea4bdff3-e967-4495-8360-dd898e7d6e57",
+    "name": "Classic Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "45ebcc3f-23aa-4f11-b4fc-ba107fb8808c",
+    "name": "Herbal Kombucha Drink",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "bce97df6-a0a8-477c-a081-1ce89d79284d",
+    "name": "Classic Ranch Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "481cd756-3a84-4f2d-b647-54159b03d8f6",
+    "name": "Classic Dishwasher Rinse Aid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "c0214dbc-80fb-4c6e-a685-a84a79fb6cba",
+    "name": "Classic Body Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "61f9392b-1869-4dff-bda1-c9f61dd8e275",
+    "name": "Classic Chickpea Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "818b840f-2a15-424a-a4d6-37242b39a46f",
+    "name": "Premium White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "c491d808-37e9-4050-a03b-b6f357c16436",
+    "name": "Classic Dark Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "ecccdc6c-fc22-4efc-b53c-aa026fa841de",
+    "name": "Classic Thousand Island Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "42884c81-a626-4d94-84f2-62ca96832310",
+    "name": "Classic Shoe Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "82f34597-94a5-43e0-aa75-0d012573c497",
+    "name": "Classic Foot Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 405,
+    "image": ""
+  },
+  {
+    "id": "86b2cd8e-d885-4cda-971b-ddc08010f6df",
+    "name": "Classic Amaranth Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "885682de-3a0a-4913-9db3-515f51ecb78b",
+    "name": "Premium Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "68ac6fef-ab3d-4c98-b7cc-de5680d65ba6",
+    "name": "Classic Milk Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 20,
+    "image": ""
+  },
+  {
+    "id": "e1ef707b-2c45-42af-92d6-44438591b47e",
+    "name": "Classic Hummus Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "2222b615-20a6-49c0-99e5-1baf7828c35a",
+    "name": "Classic Shoe Cleaner Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "823605dc-aca7-4f7c-bc70-f4c15ce223ca",
+    "name": "Classic Hand Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "bdf989f5-accb-4628-ba33-e78bc243568c",
+    "name": "Classic Buckwheat Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 365,
+    "image": ""
+  },
+  {
+    "id": "f67452a1-3a42-41b7-87ce-7c7fe6e43548",
+    "name": "Premium Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "722bbca0-41e8-49d1-ac4c-9f76f1b0ce7d",
+    "name": "Classic White Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "d00fb802-053d-495f-81e1-8f1d5836f895",
+    "name": "Classic Guacamole Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "ab0a1b08-9e21-442f-8d6f-03cab4a11f73",
+    "name": "Classic Insect Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "2373a161-09b4-447c-a7be-1687fec14cf6",
+    "name": "Classic Cuticle Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "0cbd00fe-82b1-483c-b90d-3a17c5bcd98e",
+    "name": "Classic Red Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "cb15db87-594e-4eaa-809f-f1ab6a6e5603",
+    "name": "Premium Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "ec44975b-1412-4f83-8c41-f0a78e49d017",
+    "name": "Classic Peanut Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "ff99c7a2-0e46-45a0-82d1-f2221b2f82fc",
+    "name": "Classic Pesto Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "fa73c58d-8338-49ee-83ca-5f8779213c45",
+    "name": "Classic Ant Repellent Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "7bfce785-8a3a-47bc-aef6-2eb446d3c17b",
+    "name": "Classic Acne Spot Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 520,
+    "image": ""
+  },
+  {
+    "id": "e4039926-d0e6-4c09-a63d-6b3f1736c03b",
+    "name": "Classic Black Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "f3ffce3f-adfd-4562-b199-8be743979e88",
+    "name": "Premium Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "d94c5cf9-47e0-4307-a0ce-f6b2abc9dcf7",
+    "name": "Classic Sesame Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "e6c31417-a6b4-4460-8e74-c52b6a5ab4b0",
+    "name": "Classic Arrabbiata Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "2d93d833-2308-48ff-95ff-b4eaf293872d",
+    "name": "Classic Rat Glue Trap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "6acab4b0-d9e9-4628-8fdc-a8f98ed5fa31",
+    "name": "Classic Pimple Patches",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "3c346c25-43cc-4f2d-9a72-728bb1a9f3c1",
+    "name": "Classic Wild Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "2588e93f-7129-4460-b05f-bacbd19c9910",
+    "name": "Natural Carom Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "0e15eeeb-0bc0-4817-8314-5654b5425041",
+    "name": "Classic Falafel Wrap Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "78ef9ddd-9287-4a43-a1c4-7122a4549de7",
+    "name": "Classic Storage Zip Bags",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 420,
+    "image": ""
+  },
+  {
+    "id": "c23cab42-ebac-455e-87f0-fbb6626c8c87",
+    "name": "Classic Scalp Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 420,
+    "image": ""
+  },
+  {
+    "id": "861fc1d9-e214-4311-a613-29de8a639f1d",
+    "name": "Classic Sunflower Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "73717c24-3d26-40b2-ac6c-dd950fd4796d",
+    "name": "Premium Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "c6a6c1a9-2c02-436b-93ef-c3d5ffaa0c66",
+    "name": "Classic Pudding Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "192a7e43-f11f-449f-9310-2d21b0c654d9",
+    "name": "Classic Pita Bread",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "076c6ddf-fcae-4bca-a5db-4ee9785b8117",
+    "name": "Classic Reusable Food Wrap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "7915e5c6-e9eb-44eb-8652-bdedd7497732",
+    "name": "Classic Curl Defining Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "aac99303-be7b-4e77-b449-0a8110c56847",
+    "name": "Classic Dried Cranberries",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "e17a60bd-7410-40fa-a1e6-69e7a93bcea8",
+    "name": "Premium Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "e10266ec-769e-40ea-b7ea-2bff5fb4cf86",
+    "name": "Classic Protein Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "eb2c4b28-f769-4989-be7c-986ef05641bf",
+    "name": "Classic Garlic Naan",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "b887b346-fea8-465e-b035-9e263904b429",
+    "name": "Classic Toothpick Pack",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "78bc59da-9a30-442a-8b33-e81bce8272a3",
+    "name": "Classic Beard Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "bdb74508-24e8-48aa-aae0-6e7049f3ddfb",
+    "name": "Classic Raisins",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "a751e556-aa0a-47dd-8e14-9e708017ba97",
+    "name": "Premium Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "74d1968a-1bd4-4268-956d-c77e3cb8738b",
+    "name": "Classic Granola Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "602856bc-7e80-4a95-bed2-bae445084544",
+    "name": "Premium Frozen Paratha",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "6c9cc432-45e1-49b6-bd4e-a1ff9a3c104d",
+    "name": "Premium Cotton Balls",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 400,
+    "image": ""
+  },
+  {
+    "id": "2a64fa06-3b4c-4a28-8fe9-edae1d73087b",
+    "name": "Premium Beard Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 575,
+    "image": ""
+  },
+  {
+    "id": "f1316278-ba2c-4529-96ac-689ca84fdecd",
+    "name": "Premium Chia Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 325,
+    "image": ""
+  },
+  {
+    "id": "c4876411-7aaf-4b32-bf9e-bec65b00d4d3",
+    "name": "Natural Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "d87a8e34-98c1-4d59-84b1-56bc83f69d23",
+    "name": "Premium Til Laddu",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "650abd3a-ab9f-439c-a7dc-437a0dcf38f6",
+    "name": "Premium Frozen Aloo Tikki",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "73336e1f-74d4-4024-abd3-b3d4948b4522",
+    "name": "Premium Bath Sponge",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "60026577-4da6-4761-91b9-82166fe9903e",
+    "name": "Natural BB Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "fa4ae94f-7061-40fe-9b3f-86671bb70ed1",
+    "name": "Premium Pumpkin Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "018229be-79f9-4d87-b2ae-e86b5ef40a69",
+    "name": "Traditional White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "dc096574-0425-4d1c-8d50-c1f8fa8d4bbb",
+    "name": "Premium Fruit Jelly Cups",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "b4131152-73e4-4bd6-be1e-d51d66421bb6",
+    "name": "Natural Cheese Burst Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "4a7fdee1-e0aa-4466-9a4f-1a49f89daaa7",
+    "name": "Natural Laundry Stain Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "01fb7177-21e7-4d2d-b54a-7a3133b05e0e",
+    "name": "Natural CC Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 470,
+    "image": ""
+  },
+  {
+    "id": "0ef0b1fa-72ba-416c-97f2-094f2bbeef0e",
+    "name": "Premium Sunflower Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 395,
+    "image": ""
+  },
+  {
+    "id": "89a5211a-575f-4c55-86e3-9d6cedf746f2",
+    "name": "Traditional Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "ebcae32d-5c41-4200-9db3-3a7ea3f7f903",
+    "name": "Premium Pudding Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 20,
+    "image": ""
+  },
+  {
+    "id": "dc71c359-0295-4db5-8ad2-4c3905f1bc34",
+    "name": "Natural Farmhouse Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "c4e163a0-2470-4327-b015-0113d908915a",
+    "name": "Natural Bleach Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "3182c94a-31da-4981-b472-a906c169ed6c",
+    "name": "Natural Makeup Remover Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "76535944-cff4-4902-8d82-62642fcced9f",
+    "name": "Premium Dried Cranberries",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "a259b30f-1449-41d3-8d94-7337e3056f28",
+    "name": "Traditional Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "30141d9c-42e9-4361-a74e-e9922cace8ca",
+    "name": "Premium Protein Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "5b0f5cb7-82b1-41fe-bbc5-dc54a88ecd9a",
+    "name": "Natural Veg Hakka Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "c5389f3a-a3df-4b30-b298-99456a7093f1",
+    "name": "Natural Wood Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 325,
+    "image": ""
+  },
+  {
+    "id": "701b4f6f-5159-4496-8cec-dec7a9c9bdec",
+    "name": "Natural Waterproof Brow Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "e681cade-dff1-43ca-bdc9-4b45cfa05be5",
+    "name": "Premium Raisins",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "e341a5b9-8f9c-4794-85f3-8bff2ac8e1e9",
+    "name": "Traditional Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "699bc015-4332-4be5-b35e-fac590cffe14",
+    "name": "Premium Granola Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "2524be1e-8b18-484f-8a32-1921484a39ab",
+    "name": "Natural Chilli Garlic Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "bc011f02-596b-4299-b8c1-45aa9ae145e7",
+    "name": "Natural Leather Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "838a4afa-5fad-4966-9a62-46b43d2a1bfa",
+    "name": "Natural Eyebrow Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 585,
+    "image": ""
+  },
+  {
+    "id": "e72e79f5-8914-4109-8b13-78ace2848540",
+    "name": "Classic Beard Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 535,
+    "image": ""
+  },
+  {
+    "id": "04c6bafc-424b-4f9c-ad2b-527cde4bb872",
+    "name": "Classic Dates",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "1daea13f-f39b-491c-b0c0-5af784c7ffa5",
+    "name": "Premium Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "f67fe78b-2c38-465a-8379-f9b75666959f",
+    "name": "Classic Oatmeal Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "ff15daeb-5191-444d-b2bc-a820d699a3cd",
+    "name": "Classic Frozen Aloo Tikki",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "6ec20adb-f497-4108-89fa-ef9b265ae78e",
+    "name": "Classic Bath Sponge",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "a8d3f9c0-0e77-4a10-b389-768a79b7f53f",
+    "name": "Premium BB Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "b834266b-da61-4f65-bd4f-a2264c8c1dd9",
+    "name": "Classic Dried Figs",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "7e2e9ad0-41eb-4196-b86d-4e49e0efd54b",
+    "name": "Premium Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "a3b4707c-44c6-4246-8112-67700e6a4472",
+    "name": "Classic Rice Cakes",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "afa02550-648b-4fc1-b1de-94a4378c84be",
+    "name": "Premium Cheese Burst Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "2d28f6dc-c164-41fe-9bf7-c61a69848c7b",
+    "name": "Premium Laundry Stain Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "fe0c0278-d731-48f4-86f1-9619f719f125",
+    "name": "Premium CC Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 430,
+    "image": ""
+  },
+  {
+    "id": "b38d69f3-2006-44cc-84f6-c84d8162585f",
+    "name": "Classic Prunes",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "52b752c4-6a3d-4122-9414-2963c383197a",
+    "name": "Premium Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "de963d90-dd0e-4baa-9be9-f12c6a1e3ce5",
+    "name": "Classic Multigrain Crackers",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "68effb11-0d24-4dac-8990-bed06b7c9568",
+    "name": "Premium Farmhouse Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "9cd8772e-6fae-4518-b1b4-a3c111a26889",
+    "name": "Premium Bleach Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "8f2545e2-50fd-4ab1-ae10-396ba05951fd",
+    "name": "Premium Makeup Remover Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "5582890d-751f-44c6-af89-df2a9ce57387",
+    "name": "Classic Walnuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "93c305e1-e7d2-4f5c-9fd6-f081e984b541",
+    "name": "Premium Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "370e29d8-a349-4f6f-b6af-29eebbee968d",
+    "name": "Classic Cheese Puffs",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "409723c0-8e78-43e9-afe2-ca25967754e4",
+    "name": "Premium Veg Hakka Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "44976d81-fed0-4e74-a480-ffece9201e2f",
+    "name": "Premium Wood Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "8d025921-3e8e-4698-af60-27d2c9d30c7d",
+    "name": "Premium Waterproof Brow Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "fe42ebd7-3957-4db8-9549-9a946b967f1a",
+    "name": "Classic Pistachios",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "0ed06026-6422-4236-872f-636591b3d6b4",
+    "name": "Premium Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "f3839ff8-c31d-4066-8bd9-344a6142a224",
+    "name": "Classic Tortilla Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "135c8cfd-7b77-45b9-beae-843a50050e00",
+    "name": "Premium Chilli Garlic Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "a50b3fd7-a8dc-4eb7-bf42-3e49e74eb025",
+    "name": "Premium Leather Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "0ba92b09-7cfb-4189-9214-2e96c36a7a0d",
+    "name": "Premium Eyebrow Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 545,
+    "image": ""
+  },
+  {
+    "id": "796c694d-bf4f-4e3b-9714-fe89e4d204a1",
+    "name": "Classic Pine Nuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "1575754d-fca5-4320-a673-ae8cd21da163",
+    "name": "Premium Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "aaa31e4e-51b4-4035-a3ff-eba40cc635c1",
+    "name": "Classic Roasted Soy Nuts",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "1a7688dc-3ec0-458e-8bc4-903e56e99183",
+    "name": "Premium Instant Ramen",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "2d43e4d6-8184-4145-a8b6-6653a65c88de",
+    "name": "Premium Carpet Shampoo",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 20,
+    "image": ""
+  },
+  {
+    "id": "aeb90287-9b99-4c3d-86e7-cbf29dd05883",
+    "name": "Premium Lip Gloss",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 215,
+    "image": ""
+  },
+  {
+    "id": "eb6ddd79-4b1d-45b4-b334-ee31a066ce49",
+    "name": "Classic Tamarind Paste",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "00958fce-0bb3-48de-92c5-9feab6b7e53c",
+    "name": "Natural White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "e79b6eca-08e6-411d-a103-3b81b2ee0b14",
+    "name": "Classic Litchi Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "1c0852bc-504a-42c5-a341-e54e40b5156f",
+    "name": "Premium Rice Vermicelli",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "2f48789a-240d-4890-ab15-ebe979d97cee",
+    "name": "Premium Drain Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "e5badb78-15cf-421a-a5be-6cdd78a36b1b",
+    "name": "Premium Lip Tint",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 435,
+    "image": ""
+  },
+  {
+    "id": "f568549e-1f67-47a2-bf0f-662fc5cf6941",
+    "name": "Classic Pomegranate Molasses",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "d76aacee-cfcb-41c2-862a-08b321a03100",
+    "name": "Natural Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "7325dbb4-da4b-44c6-8e1f-636f3601be83",
+    "name": "Classic Pineapple Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "404538fa-bca2-4c2a-b73d-49a3d275d46c",
+    "name": "Premium Tortilla Wraps",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "1645e8db-6671-4553-bd51-81567d22dbd7",
+    "name": "Premium Descaler Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 465,
+    "image": ""
+  },
+  {
+    "id": "995c857f-8818-4d84-b315-1d800545d51c",
+    "name": "Natural Lip Liner Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "4e6ce184-e414-432e-a756-c825ea4e65ff",
+    "name": "Premium Walnuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "96ab0c73-0bd5-4bd4-a943-b9c4f1f8c43a",
+    "name": "Traditional Rosemary Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "2ae6145e-e4ca-466e-9393-4a3b5a442101",
+    "name": "Classic Maple Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "4c1ce013-624a-48e0-8f20-b994cbdbfd29",
+    "name": "Natural Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "01e5f597-8c15-4e7a-b6dc-9b1c7d7f5f31",
+    "name": "Classic Guava Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "57ed43c8-f344-4d7c-9df5-31474757963f",
+    "name": "Premium Burger Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "d4e4d182-4c17-49e0-9bd9-1c1c888b55d3",
+    "name": "Premium Washing Machine Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "a814a3ea-541e-44e4-b0fa-42083c696f33",
+    "name": "Premium Contour Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "d4d15254-0fe6-4618-aec3-095fdcb2098c",
+    "name": "Classic Date Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "61856e72-13b8-4dd5-8767-efbd248eb99e",
+    "name": "Natural Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "52b73356-c9d1-4083-95a8-9196dcd722b5",
+    "name": "Classic Mixed Fruit Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "570fe9e8-eb0a-4790-a3ec-3a93e4e9e3c5",
+    "name": "Premium Honey Mustard Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 395,
+    "image": ""
+  },
+  {
+    "id": "a9fcf945-3d38-49fe-bbb1-6e644e799026",
+    "name": "Premium Dishwasher Tablets",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 430,
+    "image": ""
+  },
+  {
+    "id": "029248fc-c96b-40ad-8e32-a2db115aff1c",
+    "name": "Premium Highlighter Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 550,
+    "image": ""
+  },
+  {
+    "id": "750f6e4d-2385-432f-951c-be06c8ce1ca5",
+    "name": "Classic Balsamic Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "147376a3-4dcb-4d30-aa97-994149eaf4dd",
+    "name": "Natural Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "77cf6c93-2636-4346-ad77-083d1c92df3b",
+    "name": "Classic Cold Coffee",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "193d9a42-490c-47ff-81fb-39f6d3bf5b03",
+    "name": "Premium Ranch Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "80eab94f-eb66-4e05-a680-54c9ca0b9da8",
+    "name": "Premium Dishwasher Rinse Aid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "929dc6e3-8801-4b47-9598-01375a625a8e",
+    "name": "Premium Body Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "a1fab780-7034-450c-b19e-27e7d3b8884f",
+    "name": "Classic Rice Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "bfc349cd-4a8a-4c45-ad47-6e2e6deef3aa",
+    "name": "Natural Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "41bb8f8c-992e-40e3-9d5f-78ed36ef9e7f",
+    "name": "Classic Espresso Capsules",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "71c35d08-cf21-4819-858d-89602b99c630",
+    "name": "Premium Thousand Island Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "ce9b1af8-4f66-4c81-b0ab-fe8636b86ba3",
+    "name": "Premium Shoe Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "e70aa8d1-3f7b-4f92-bd4d-c87e8ca47f6c",
+    "name": "Premium Foot Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 445,
+    "image": ""
+  },
+  {
+    "id": "c503bd0d-9da7-46a4-af95-557591650de9",
+    "name": "Classic Sesame Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "31dfcaa3-66af-4201-a145-1657b4aff61a",
+    "name": "Natural Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "00c93033-f907-4ec2-ad1d-29866c48e4c5",
+    "name": "Classic Herbal Infusion Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "94a6fefc-db20-4352-88fc-0ba58a77f57a",
+    "name": "Premium Hummus Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "3b52f8e1-211b-4e04-9f82-4b9360eafddd",
+    "name": "Premium Shoe Cleaner Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "eaecf271-85a4-4cf9-8f38-c5133b479db0",
+    "name": "Premium Hand Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "df55a719-111d-47f8-a6d6-ad89d617b823",
+    "name": "Classic Avocado Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "58022629-9da8-40bd-ac6c-665b95821699",
+    "name": "Natural Rosemary Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "a9390298-364b-4893-95d5-f593686772a6",
+    "name": "Classic Chamomile Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "10321059-f8ac-40b4-8e8b-406b7a3d4dad",
+    "name": "Premium Guacamole Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "4de718b5-a326-4784-a79d-c765d7077f8e",
+    "name": "Premium Insect Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "1194db65-0ed1-43b3-86e5-65fe3b99e449",
+    "name": "Premium Cuticle Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "6780c08b-68d7-4ce9-8361-4110d814492e",
+    "name": "Classic Canola Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "ac4d7b38-8f96-4556-9e57-b55dc22b43ad",
+    "name": "Natural Thyme Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "581245bc-0963-4af9-a80d-2408a804a5fc",
+    "name": "Classic Peppermint Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 15,
+    "image": ""
+  },
+  {
+    "id": "1900bffb-b556-496e-b1c8-f5a191e7a176",
+    "name": "Premium Pesto Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "b200552a-9fdb-4d19-a244-4b824d7d4671",
+    "name": "Premium Ant Repellent Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "7a62a8d4-4059-454a-90b3-cdc087548f4c",
+    "name": "Premium Acne Spot Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 560,
+    "image": ""
+  },
+  {
+    "id": "7a7cae0a-44e8-4436-bbd8-9639b4c3a5e5",
+    "name": "Classic Ghee Residue Crumbles",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "a404f29a-46ce-4d14-8ba1-5804d684aa7c",
+    "name": "Natural Dill Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "c640010e-a64f-4f4f-9c14-f87795a62e33",
+    "name": "Classic Kombucha Drink",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "d02712f0-564c-4250-aadd-5d488ae0790a",
+    "name": "Premium Arrabbiata Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "092fce18-5b83-48e0-8ffb-e9d6da7073ca",
+    "name": "Premium Rat Glue Trap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "36ea8e1d-5441-42e6-8785-498944f7cdd5",
+    "name": "Premium Pimple Patches",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "596a25ac-d09d-41cc-a8c1-be495a1a3fc3",
+    "name": "Premium Chickpea Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "ac02ad76-b201-41dc-ac4f-4b20910c9096",
+    "name": "Traditional Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "44727c5b-5e7d-47c1-8a00-525064e7efee",
+    "name": "Premium Espresso Capsules",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "d6973e0a-2443-4e89-b62c-1796e11a4796",
+    "name": "Premium Dark Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "059a7f57-6b15-4a95-b3b2-8700d2fe3e11",
+    "name": "Premium Alfredo Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "687a7111-a8db-425c-8330-47e7996dc1d8",
+    "name": "Premium Paper Napkins",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "f99dc983-6550-4bc8-b032-d29f179f3dac",
+    "name": "Premium Aloe Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 450,
+    "image": ""
+  },
+  {
+    "id": "b193163d-069c-47a7-a8ef-631f0c50bd65",
+    "name": "Premium Amaranth Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "e89fae2b-8949-4dd3-8eb6-b5adf93e710e",
+    "name": "Natural Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "40d2655d-c6a0-49e8-b3ea-20393dae7758",
+    "name": "Premium Milk Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "19d55258-051d-4cf5-a385-b3c36b3ac0be",
+    "name": "Premium Taco Seasoning",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "40a50865-ceab-4bcf-877c-ea8adb84d3d3",
+    "name": "Premium Kitchen Towels",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "619010f8-5946-4c7e-a6a6-18e9f0943880",
+    "name": "Premium After-Sun Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "38d4c39b-52d4-4ae5-bcfe-5fc9748c5b13",
+    "name": "Premium Buckwheat Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "0d32c25f-1fb4-4b13-9611-bcdf17df1038",
+    "name": "Natural Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "f1bf7c68-3f9a-469c-b9ee-d85186ba1669",
+    "name": "Premium White Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "2fdef8dd-5e57-4f0a-8da0-72a34b6c2005",
+    "name": "Premium Taco Shells",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "cd29c108-a065-45af-83d2-9362a4ced6ec",
+    "name": "Premium Aluminium Foil",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "3671625e-4c76-4430-b726-a4ddb0f56317",
+    "name": "Premium Hair Color Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "14ad05cd-272c-4da8-a7b5-f7112649d713",
+    "name": "Premium Red Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "a4329f2a-4352-4712-9d30-e6249446fe2f",
+    "name": "Natural Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "be8fba31-01b8-4b87-85bf-4f105e90121d",
+    "name": "Premium Peanut Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "6fe6ddfa-4c02-4f0c-8d55-f71b4d2013ab",
+    "name": "Premium Burrito Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "9251d3ef-f0d2-4ac6-91dd-aea10332faab",
+    "name": "Premium Cling Film",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "90da570d-afc8-4c20-be58-607a4a238aa5",
+    "name": "Premium Hair Wax",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 565,
+    "image": ""
+  },
+  {
+    "id": "092cc06b-d664-40ba-b088-f51b08cbaeb0",
+    "name": "Premium Black Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "e35cfc13-14bf-46eb-b9b9-8e1f8aadefd1",
+    "name": "Natural Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "d67f3630-4435-406b-b055-e9c56100d4bf",
+    "name": "Premium Sesame Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "7f20deaa-8bc2-4d27-9b3f-79b14b91a78c",
+    "name": "Premium Quesadilla Wrap",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "53c7f829-bb0e-4817-8f6d-1680e25a4dfd",
+    "name": "Premium Baking Parchment",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 470,
+    "image": ""
+  },
+  {
+    "id": "f6917fbd-21fb-49c5-b0a0-b65e6f6df991",
+    "name": "Premium Anti-Frizz Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "e069961d-53a1-4b59-934b-c3e6eaa670bb",
+    "name": "Premium Wild Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "e4306212-4e63-41ba-8744-f4e04ebf7673",
+    "name": "Natural Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "15f8f0be-c801-4da2-ab7a-32b91c68e645",
+    "name": "Premium Coconut Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "2fa33fe0-0fef-4513-a3a7-0eba074327db",
+    "name": "Premium Falafel Wrap Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "470601f9-7301-4fc1-9012-1d8614c33414",
+    "name": "Premium Storage Zip Bags",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "760d94c0-49f6-4f57-a20c-67437e538a21",
+    "name": "Premium Scalp Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 460,
+    "image": ""
+  },
+  {
+    "id": "8dbf06d3-6a81-4e81-9f04-8d4ab4ddeceb",
+    "name": "Premium Pearl Barley",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "ef0557b3-c1bd-4be6-be6a-3d0dc48bc869",
+    "name": "Natural Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "4141a181-911d-4ec5-b229-0d30fae03f99",
+    "name": "Premium Besan Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "8e748201-5f60-426c-bb94-511bddace93d",
+    "name": "Premium Pita Bread",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "4e095b78-7feb-4ec4-bdef-1fe5a551d103",
+    "name": "Premium Reusable Food Wrap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 435,
+    "image": ""
+  },
+  {
+    "id": "0ad3c6ce-2cf8-42d4-92af-cb8cacb9565b",
+    "name": "Premium Curl Defining Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "df7c7525-454c-49f5-b295-bfac4b0b8871",
+    "name": "Premium Millet Mix",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "75d352e4-acd9-48b7-bd42-34dd9a059ffa",
+    "name": "Natural Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "82ed51f3-7293-4f0e-a98d-6d18ed8090a8",
+    "name": "Premium Soan Papdi",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "39dad214-1e84-41e2-8b7c-ad9c8de58851",
+    "name": "Premium Garlic Naan",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "4c3696f9-23fb-4ffa-a850-865d48168f13",
+    "name": "Premium Toothpick Pack",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "072c042e-8b26-4eea-a307-56ab0e07e8d6",
+    "name": "Premium Beard Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "88b9e026-593d-4af4-b781-02e27dc25c5a",
+    "name": "Premium Flax Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "366f8d6c-a2ca-40fd-a92f-40742d794b97",
+    "name": "Natural Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "ef33c441-9d26-40d2-89c9-c3617f8ea984",
+    "name": "Premium Gajak Sesame Brittle",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "689f2432-f53e-4bed-b48f-29c856f71888",
+    "name": "Natural Frozen Paratha",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "40a307cd-e902-4dc8-aa1e-124b086582fb",
+    "name": "Natural Cotton Balls",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "dd2960dd-63d6-482c-a000-a6b29ab68e21",
+    "name": "Premium Dates",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "1315c28e-d4e2-46ba-a7ab-437b4756fa5d",
+    "name": "Traditional Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "fb758e7b-46e1-447e-9db5-7725c1308b93",
+    "name": "Premium Oatmeal Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "7f82ba76-b9cc-4814-a52f-470d20ca4152",
+    "name": "Natural Instant Ramen",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "97d60e61-f195-47ea-a40e-0a548137ded3",
+    "name": "Natural Carpet Shampoo",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "30b45204-680b-4daf-95b6-77fb75ef10cf",
+    "name": "Natural Lip Gloss",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "b6d3fd28-1151-4cc1-b5f2-432ba40ea2ee",
+    "name": "Premium Dried Figs",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "7d517fed-5ca1-4ff4-b1fe-046933ba5840",
+    "name": "Traditional Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "bf701c8a-0ab3-4dd9-8af6-c0cbe6d5fbbe",
+    "name": "Premium Rice Cakes",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "6fb14bff-be77-4036-ac07-ca962a7f3b16",
+    "name": "Natural Rice Vermicelli",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "9d8047e1-4e86-4b5d-8b12-e98f95da95b3",
+    "name": "Natural Drain Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "de8e3b2f-81b8-4038-92e8-8615b8daa726",
+    "name": "Natural Lip Tint",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 475,
+    "image": ""
+  },
+  {
+    "id": "a0ac8d93-895e-47af-84f4-478175d0efa9",
+    "name": "Premium Prunes",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "e3d1379d-e102-4a87-877b-6d0078b3ed65",
+    "name": "Traditional Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "450b6a7b-25d7-408a-8fa0-94350fa37307",
+    "name": "Premium Multigrain Crackers",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "6d58094c-f33d-49f9-bf98-3b78234135d7",
+    "name": "Natural Tortilla Wraps",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "4109578d-4e59-4992-8c90-a73d0387e90c",
+    "name": "Natural Descaler Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "cbcf58a3-76e7-4129-9ecc-ffc67e989344",
+    "name": "Traditional Lip Liner Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "202e8315-b78f-4f8e-a0e5-975ea9a66a7f",
+    "name": "Natural Dried Cranberries",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "1d70eb76-8826-473e-8c6e-03643e7fa294",
+    "name": "Daily Use Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "e0e31937-2fc6-406a-829b-d25a02746789",
+    "name": "Natural Protein Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "0204e051-a651-4629-b7d2-e0f5be3312fc",
+    "name": "Traditional Burger Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 325,
+    "image": ""
+  },
+  {
+    "id": "9e49e18d-d798-478b-aeb0-94502574dfce",
+    "name": "Traditional Washing Machine Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "65f1d00e-acf9-4742-ab1a-2417e2b0f71a",
+    "name": "Traditional Contour Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 410,
+    "image": ""
+  },
+  {
+    "id": "8a29507e-4102-49a3-97ee-07d10e751963",
+    "name": "Natural Raisins",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "4c3118fd-d3d0-404f-80a3-b9bffb9d11e6",
+    "name": "Daily Use Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "0f2de4a9-a075-4048-bf7f-f369914ecf4b",
+    "name": "Natural Granola Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "2323e814-5f30-4506-95ab-4a2ebbf77f87",
+    "name": "Traditional Honey Mustard Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "db2f3ff5-5c09-4153-8c08-82a4e6374ec1",
+    "name": "Traditional Dishwasher Tablets",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 490,
+    "image": ""
+  },
+  {
+    "id": "9006a705-032d-435e-b708-7c105bd139a4",
+    "name": "Traditional Highlighter Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "449ceeb8-33da-4216-8f5a-c694a1102808",
+    "name": "Natural Dates",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "022b84bb-6106-4f01-8ed2-d6ab2d984bf2",
+    "name": "Daily Use Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "2f8297b6-0cd1-483b-a984-cff08ad7814e",
+    "name": "Natural Oatmeal Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "93edeed1-cae0-4d20-89a9-7906e913af18",
+    "name": "Traditional Ranch Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "cd45eec8-6a2b-4ad7-a272-23cf5bc7139c",
+    "name": "Traditional Dishwasher Rinse Aid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "86cb755e-863e-4e70-a567-9643f848b2a2",
+    "name": "Traditional Body Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "d6b91b50-749e-4b28-a4dd-448fe0828c8e",
+    "name": "Natural Dried Figs",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "6c571e6a-9fa6-4b83-ac82-77a06cd43b93",
+    "name": "Daily Use Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "ebcbfca7-e754-4ccf-90c5-4cce7413524d",
+    "name": "Natural Rice Cakes",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "294204d3-9bc9-41e7-857f-6ba000d2d05d",
+    "name": "Traditional Thousand Island Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "38775780-33ab-4436-a1d1-8f923a7c4868",
+    "name": "Traditional Shoe Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 450,
+    "image": ""
+  },
+  {
+    "id": "f8b0e216-8ac9-4f58-bb7b-f49ec2d3573c",
+    "name": "Traditional Foot Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 525,
+    "image": ""
+  },
+  {
+    "id": "dfaba34b-7811-40de-a647-d40fce5eadee",
+    "name": "Natural Prunes",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "8f368d6d-f709-4c7a-af5e-69aebfd96b75",
+    "name": "Daily Use Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "dd03dba3-80bd-4f35-95a9-319fc1b36626",
+    "name": "Natural Multigrain Crackers",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "081fe386-90ef-475b-938f-28e5b9443ba5",
+    "name": "Traditional Hummus Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "4d11a030-4b0e-426c-8272-0d5d2e7f34bb",
+    "name": "Traditional Shoe Cleaner Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "58ed6baa-f29f-46b7-93c0-b017181b26d0",
+    "name": "Traditional Hand Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "164202af-45a8-48ba-9c75-3f9763183547",
+    "name": "Natural Walnuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "8714e0d7-4595-434a-9f66-4ea0878a4729",
+    "name": "Daily Use Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "344491fa-e17d-4627-b5a0-3129c0361574",
+    "name": "Natural Cheese Puffs",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "1912d3c6-6e7a-4631-9e51-fb9149f2bc86",
+    "name": "Premium Cheese Puffs",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "1c4acdaa-8257-495d-853f-61df44f5446f",
+    "name": "Natural Burger Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "af187b06-2c40-4616-a0f5-c1e8cbb51b2a",
+    "name": "Natural Washing Machine Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 475,
+    "image": ""
+  },
+  {
+    "id": "2230b782-75c2-45ed-8d1a-8e65206e4e90",
+    "name": "Natural Contour Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "dfa940fa-43e6-4ce1-a0de-fd5dc814b5ab",
+    "name": "Premium Pistachios",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "dbeab0b1-ddb7-49dd-8b87-8989fb9b02ea",
+    "name": "Traditional Thyme Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "b3c1d886-d698-4313-9873-0bd741afbbb6",
+    "name": "Premium Tortilla Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "3b1a0e97-c1c6-4873-8475-97d18a9f8ec8",
+    "name": "Natural Honey Mustard Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "0f2c0c1d-7db1-4bf2-9969-5196d7af1c7d",
+    "name": "Natural Dishwasher Tablets",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "01c895ea-d179-4a10-af7d-bb8d996ae076",
+    "name": "Natural Highlighter Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 590,
+    "image": ""
+  },
+  {
+    "id": "f7402402-fbc3-43c4-813a-61a1bcce9014",
+    "name": "Premium Pine Nuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "f598a817-55ac-4d62-94f3-2c00582552dc",
+    "name": "Traditional Dill Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "42a9ad4d-af57-4bc2-8e58-38d2533b22ee",
+    "name": "Premium Roasted Soy Nuts",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "c9a520e7-a567-44c5-8390-4f8ca707fae8",
+    "name": "Natural Ranch Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "8c1d6a60-a569-4aad-a100-c17e2a7598c1",
+    "name": "Natural Dishwasher Rinse Aid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 440,
+    "image": ""
+  },
+  {
+    "id": "14d70d50-cfa0-46d6-abf4-bd0d12fb59d9",
+    "name": "Natural Body Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "aae9f7cd-b632-4a96-abbb-3f9de2a921ec",
+    "name": "Premium Tamarind Paste",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "c4344056-767d-466c-84a6-b7b0cc64adae",
+    "name": "Traditional Carom Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "86e69c20-2f0f-4a86-9eea-c25466ed18aa",
+    "name": "Premium Litchi Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "aac9af81-9e54-43a1-9cc3-5d2978fd31c0",
+    "name": "Natural Thousand Island Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "08cb8eef-f031-4cd4-ab44-d83021f997f7",
+    "name": "Natural Shoe Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "9a33149d-fe68-46c1-a846-619fed03dcf2",
+    "name": "Natural Foot Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 485,
+    "image": ""
+  },
+  {
+    "id": "3199fb57-2394-48a9-be2f-e4235643541a",
+    "name": "Premium Pomegranate Molasses",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 365,
+    "image": ""
+  },
+  {
+    "id": "19e359eb-b1c3-43ca-a497-54db9c25980b",
+    "name": "Traditional Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "5eeb63de-2e54-4390-80b6-948ff0a5de93",
+    "name": "Premium Pineapple Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "c9369f9b-474a-47f7-9239-15c770fa5677",
+    "name": "Natural Hummus Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "609e1bf2-1e1e-476b-91c8-ade489dfbe16",
+    "name": "Natural Shoe Cleaner Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 405,
+    "image": ""
+  },
+  {
+    "id": "eabe7b40-4e67-4d5d-92fe-1a8181a9ca0b",
+    "name": "Natural Hand Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "7cff72ff-a177-4cb9-b093-68d12eb90fef",
+    "name": "Premium Maple Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 215,
+    "image": ""
+  },
+  {
+    "id": "347a0fec-435c-48e3-bc41-a3ae498dfa56",
+    "name": "Traditional Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "63d1ec29-d0d3-4167-ba6c-ef4f7d83c009",
+    "name": "Premium Guava Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "fe8a4816-0bcf-4d6b-a24e-795d5f90f356",
+    "name": "Natural Guacamole Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "be64768c-f939-46e4-93d9-57f5981d064e",
+    "name": "Natural Insect Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "801703b1-fde9-4d66-a53c-c0e0bf2866c3",
+    "name": "Natural Cuticle Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "9ce4e6b9-2063-46c9-a922-b28a1f64fba0",
+    "name": "Premium Date Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "54a10d5f-6dae-40b1-86db-3357697219fc",
+    "name": "Traditional Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "5f6eb511-506f-4967-8e4d-6f7ce8975bcb",
+    "name": "Premium Mixed Fruit Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "526f8452-8187-448a-af8a-77e4a47d46d8",
+    "name": "Natural Pesto Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "2706864f-8d16-41ce-aea7-3d3c70330e9e",
+    "name": "Natural Ant Repellent Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "a918079f-5d1c-4c31-b0f1-f2b8e10e7e0c",
+    "name": "Natural Acne Spot Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 600,
+    "image": ""
+  },
+  {
+    "id": "9952357e-3b76-4074-a142-e0b0b0e1f4fc",
+    "name": "Premium Balsamic Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "6a2ef2f6-38c6-4ecf-b2a9-0fa14caf5ed2",
+    "name": "Traditional Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "80862742-3414-437c-a7b5-f97c457d8c1b",
+    "name": "Premium Cold Coffee",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "d733fbe0-0796-4150-b822-dec2a54f3bfc",
+    "name": "Natural Arrabbiata Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "00073b3e-f9a0-4494-bf0c-ec8086c604bb",
+    "name": "Natural Rat Glue Trap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "fe09b97b-66af-41a8-bebc-cf4ff6437290",
+    "name": "Natural Pimple Patches",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "3720ff7e-f2bb-403d-8f6a-afa0fdba7efb",
+    "name": "Premium Rice Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "b3a017c3-9d01-4daa-98f4-c7eb8a80782f",
+    "name": "Unscented White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "101bec53-d0f9-4200-b547-67b5a1916bdb",
+    "name": "Natural Litchi Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "a1e08e68-171b-4c9a-8228-040f4ee1c2ab",
+    "name": "Traditional Alfredo Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "40250f29-0f20-4e69-aba4-82789a3c76e7",
+    "name": "Traditional Paper Napkins",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "a30b668a-4412-4311-abdc-971738a51d0e",
+    "name": "Natural Alfredo Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "4acf1970-681b-4ba1-9e74-c4385f05563e",
+    "name": "Natural Paper Napkins",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "34b609c4-8e76-469e-8214-669697899bf8",
+    "name": "Natural Aloe Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 490,
+    "image": ""
+  },
+  {
+    "id": "5dbd04d3-8a28-43a8-9dca-2b4b543e880c",
+    "name": "Premium Sesame Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "bec59834-1fd7-4ae0-b899-372b00969733",
+    "name": "Traditional Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "ef2be020-8107-4241-ae58-bcb3f31be7d9",
+    "name": "Premium Herbal Infusion Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "ce87ea29-34c2-40db-80c8-b57ebd8ce27a",
+    "name": "Natural Taco Seasoning",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "3f0fb95f-1336-4357-a380-5fbe6d51fc11",
+    "name": "Natural Kitchen Towels",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "9bbb1a4d-aa7c-4a84-abc4-875889aa07da",
+    "name": "Natural After-Sun Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "c36720dd-c8cd-4858-8154-26b8a35f4586",
+    "name": "Premium Avocado Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "f1e80c68-3b9d-400d-856c-0916599ba252",
+    "name": "Traditional Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "ef052741-1673-4623-9f6a-185877ec467d",
+    "name": "Premium Chamomile Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "ebf5d615-df6f-4bd6-9d86-6de621182246",
+    "name": "Natural Taco Shells",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "aeb9dbc8-338e-4aff-8333-40dd4a9c6cf2",
+    "name": "Natural Aluminium Foil",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "46605ef6-b1cc-432a-b7d4-cde94bdaf3d2",
+    "name": "Natural Hair Color Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "04e002bd-9730-4001-b519-4692d0a68b64",
+    "name": "Premium Canola Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "2f68f6ed-c6ce-4b48-aba3-84862b651fb5",
+    "name": "Traditional Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "72123ae9-eada-4455-be50-ec725831ddf0",
+    "name": "Premium Peppermint Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "25ed9f82-f247-43ea-995c-6fe6e7ef1288",
+    "name": "Natural Burrito Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "46608448-aa2c-4c7d-bcdd-debcbb324824",
+    "name": "Natural Cling Film",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "81b7dd2f-17c9-4757-a2c8-f280bc3893d7",
+    "name": "Natural Hair Wax",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "b198bdf3-f424-4ef0-a5ec-3867001238c5",
+    "name": "Premium Ghee Residue Crumbles",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 265,
+    "image": ""
+  },
+  {
+    "id": "27c84d39-5bad-42d6-80c6-d2fc86294fd0",
+    "name": "Traditional Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "778bca4f-1c75-4ba8-af19-5202e67fc284",
+    "name": "Premium Kombucha Drink",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "5391419b-c865-45de-bce5-119d60401432",
+    "name": "Natural Quesadilla Wrap",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "12b44834-d8f5-410b-ab0f-dabaa72ded44",
+    "name": "Natural Baking Parchment",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "208d8a8c-3ee9-4d25-8197-23a89f438b2e",
+    "name": "Natural Anti-Frizz Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "ff796f1b-fb1a-44dc-ad6c-e344b2f7a5d2",
+    "name": "Natural Chickpea Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "64e9579d-2b20-47a0-83fc-4064bb902d82",
+    "name": "Daily Use White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "37423269-6064-45f4-9056-4622403e3b04",
+    "name": "Natural Dark Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "5eb4221b-f8e2-4ad5-88dc-3eeea731dacd",
+    "name": "Natural Falafel Wrap Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 215,
+    "image": ""
+  },
+  {
+    "id": "b786e09d-ce85-4479-b7dc-8560f009fb71",
+    "name": "Natural Storage Zip Bags",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 480,
+    "image": ""
+  },
+  {
+    "id": "ac2f78ab-4816-45dc-af3e-235ae291dd8a",
+    "name": "Natural Scalp Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 500,
+    "image": ""
+  },
+  {
+    "id": "9d05d319-9b39-4da3-86a7-7deb7b719b75",
+    "name": "Natural Amaranth Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "2832c1a0-5e8c-4152-89d5-628db2f35db4",
+    "name": "Daily Use Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "3c46f1c8-9fa2-4525-9003-4dca99e6287a",
+    "name": "Natural Milk Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "766e3b09-0abd-4688-ac16-6ea00caef55b",
+    "name": "Natural Pita Bread",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "ddab3add-a213-4f48-bed2-f03dc81d242c",
+    "name": "Natural Reusable Food Wrap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "74096480-7f6c-4db0-9065-7cde103e0482",
+    "name": "Natural Curl Defining Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "138cfe20-be6a-4115-b77d-2a4a422ce0be",
+    "name": "Natural Buckwheat Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "0812d904-435c-460e-a32e-eef2ac21db95",
+    "name": "Daily Use Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "4eed038f-7fa4-4657-bd2a-56a656809e30",
+    "name": "Natural White Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "2e30d883-62d8-48ec-a575-0512608220a7",
+    "name": "Natural Garlic Naan",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "366770ff-a1d6-4f74-9f20-e4daf6aae309",
+    "name": "Natural Toothpick Pack",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 445,
+    "image": ""
+  },
+  {
+    "id": "c001dcbb-aedc-44c4-8627-86507925f14a",
+    "name": "Natural Beard Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 395,
+    "image": ""
+  },
+  {
+    "id": "aa2a4d79-6279-4453-a301-6b83f0276348",
+    "name": "Natural Red Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "753bdbe2-0895-4c49-a87d-0b2540039d0b",
+    "name": "Daily Use Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "67505b63-3e19-4fac-bcaf-dc079a777494",
+    "name": "Natural Peanut Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "4cdb3a98-429d-455a-a136-2fa13f838cad",
+    "name": "Traditional Frozen Paratha",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "8c80fa8a-fb6d-4d94-9b23-9daf40a1b118",
+    "name": "Traditional Cotton Balls",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 460,
+    "image": ""
+  },
+  {
+    "id": "f23ce2bf-960c-411e-be0b-a87b8b48b53e",
+    "name": "Traditional Beard Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "cc14d702-facc-4307-99ab-893e6cad08d8",
+    "name": "Natural Beard Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "b3b2aef0-9eb0-4245-aa71-cadad6634560",
+    "name": "Natural Black Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "3a19bbe9-5a92-4852-8365-5fbd500336df",
+    "name": "Daily Use Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "93e55825-6dad-4b1c-b8d8-b950b8b2fdad",
+    "name": "Natural Sesame Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "e2edad0a-531b-4113-83ff-15062093d1b8",
+    "name": "Natural Frozen Aloo Tikki",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "a822c90f-1475-47e6-a239-7446ca3697f1",
+    "name": "Natural Bath Sponge",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 410,
+    "image": ""
+  },
+  {
+    "id": "256a1386-4404-4b1d-8400-030b8a5d8245",
+    "name": "Traditional BB Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "5cfd5071-e453-4621-b4c4-60854323a3ae",
+    "name": "Natural Wild Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "2e5d3c2d-1f82-4f38-add2-b831cafe2378",
+    "name": "Daily Use Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "2d602476-a3bf-40d5-a91f-b4153b679e85",
+    "name": "Natural Coconut Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "d8ef9fd4-55ca-4466-a659-082728fd247d",
+    "name": "Traditional Cheese Burst Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "34fd2e9a-26db-4687-802b-c6d10cb754fe",
+    "name": "Traditional Laundry Stain Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "a90ff4a0-907c-4df4-8933-e6d868387fd7",
+    "name": "Traditional CC Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 510,
+    "image": ""
+  },
+  {
+    "id": "15b510bf-affb-4f46-8ba4-a62318b383b7",
+    "name": "Natural Pearl Barley",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "f5769f0c-3e82-4341-945e-3bdbe4329411",
+    "name": "Daily Use Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "24d7a9d0-4e8b-4f1a-ae90-677af405dac7",
+    "name": "Natural Besan Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "04f6c029-4558-40e0-87b9-ae7eb0ea9c7e",
+    "name": "Traditional Farmhouse Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "d95c4440-cc27-4596-82a5-d6d19e03f825",
+    "name": "Traditional Bleach Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 375,
+    "image": ""
+  },
+  {
+    "id": "09e25719-df36-44b2-b1c8-df2da9dabba5",
+    "name": "Traditional Makeup Remover Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "ace0862f-c6cf-4c05-ae2c-4a88a2bd0354",
+    "name": "Natural Millet Mix",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "f3f083c5-25f1-416f-a037-14616d70a445",
+    "name": "Daily Use Rosemary Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "82b04da5-1b73-4c22-a80c-7ca7caeac047",
+    "name": "Natural Soan Papdi",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "607d26db-e129-4f0f-99db-de679f3e76a3",
+    "name": "Traditional Veg Hakka Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "278ea449-3742-4337-b689-41cc9fcd68a2",
+    "name": "Traditional Wood Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "c74f03f7-060d-4c3e-a0b4-2e183d1a13fa",
+    "name": "Traditional Waterproof Brow Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 400,
+    "image": ""
+  },
+  {
+    "id": "6ac231fb-f395-4e99-8c5f-12483d8c5f0d",
+    "name": "Natural Flax Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "1d33d991-5fb0-45aa-aa9c-899812daadb3",
+    "name": "Daily Use Thyme Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "699fcb54-0703-48b0-94e2-f949de571edb",
+    "name": "Natural Gajak Sesame Brittle",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 15,
+    "image": ""
+  },
+  {
+    "id": "5ab257f3-6643-4564-8b61-847af9e440ea",
+    "name": "Traditional Chilli Garlic Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "7f0302e4-d590-4265-8dfa-40eb43fc7607",
+    "name": "Traditional Leather Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "93d32926-77c5-4e62-86f9-10c88f33521a",
+    "name": "Traditional Eyebrow Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "45a9f794-3974-4528-a941-a111a485ce46",
+    "name": "Natural Chia Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "5cc62b20-a568-4206-bfe8-2255311be313",
+    "name": "Daily Use Dill Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "453b5569-6065-4965-9569-24da95d05acd",
+    "name": "Natural Til Laddu",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "ba821277-94c0-4586-ba8f-4d507bc0308b",
+    "name": "Traditional Instant Ramen",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "1df31409-4a30-4273-81b4-9869bb59e160",
+    "name": "Traditional Carpet Shampoo",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "39baa5c3-4ec4-440f-8838-b149fedf1f1f",
+    "name": "Traditional Lip Gloss",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 295,
+    "image": ""
+  },
+  {
+    "id": "b42baf16-0ae9-4743-83e0-b1b4fec63e6c",
+    "name": "Natural Pumpkin Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "c99b3b55-1a02-4cc7-9401-525e6f3cec0f",
+    "name": "Daily Use Carom Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "b303aa78-8f32-43a4-97db-8be194a14797",
+    "name": "Natural Fruit Jelly Cups",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "ac11b814-0ea7-4e90-8acd-b8993d52e433",
+    "name": "Traditional Rice Vermicelli",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "4584c953-8fa6-490c-a0c1-297a13ae1e64",
+    "name": "Traditional Drain Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "ab8268fc-f063-42e6-89cf-3de81b7a8da7",
+    "name": "Traditional Lip Tint",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 515,
+    "image": ""
+  },
+  {
+    "id": "1814b77f-5437-42fa-8511-f1074d7d979d",
+    "name": "Natural Sunflower Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "f77a4a81-eb25-42ce-a83b-fcbb8c87d49b",
+    "name": "Daily Use Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "53ad5679-fb25-46fa-922a-aec533a1f6e5",
+    "name": "Natural Pudding Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "829b7837-31a0-4f24-b011-401e21947c20",
+    "name": "Traditional Tortilla Wraps",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "0d99b4fe-4043-498d-aa67-d30a2a5d58b8",
+    "name": "Traditional Descaler Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "9521025b-be92-4ceb-9748-e1851783a672",
+    "name": "Daily Use Lip Liner Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "eca6f5bd-93e0-4541-8be9-159670735024",
+    "name": "Traditional Millet Mix",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "5ed05e48-3480-41f3-b4e3-bb6c96943de5",
+    "name": "Traditional Guacamole Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "8b7a05e4-2924-46bb-926b-4394bdaa7f22",
+    "name": "Traditional Insect Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 415,
+    "image": ""
+  },
+  {
+    "id": "8e9d96fb-ff30-4a1d-9916-38c5283bb26f",
+    "name": "Traditional Cuticle Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 415,
+    "image": ""
+  },
+  {
+    "id": "e7a5aa4e-825d-458b-bd41-c66a413dfd5d",
+    "name": "Natural Pistachios",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 360,
+    "image": ""
+  },
+  {
+    "id": "16a6335c-19e4-4a08-9b9f-3d59590d37d3",
+    "name": "Daily Use Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "018995d0-6ed7-421c-b37f-674d2c3c06c4",
+    "name": "Natural Tortilla Chips",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "67411ad5-3ec8-469b-88fe-109ac679e106",
+    "name": "Traditional Pesto Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "5eeae33b-148f-439d-9248-46cb2450e342",
+    "name": "Traditional Ant Repellent Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "327492e7-1d3d-41eb-b38a-2100e5531f36",
+    "name": "Traditional Acne Spot Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "08374d24-f464-492d-97f1-6fb41df05751",
+    "name": "Natural Pine Nuts",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "7888216b-be15-48e8-854e-c674a86fa929",
+    "name": "Daily Use Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 30,
+    "image": ""
+  },
+  {
+    "id": "b6c11ce4-277c-485b-a0aa-3fcb4aa8a20a",
+    "name": "Natural Roasted Soy Nuts",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "50f27691-4897-4a88-a02c-41d6c4fc2568",
+    "name": "Traditional Arrabbiata Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "38864c55-52d5-49ec-a9e1-41f990c73af6",
+    "name": "Traditional Rat Glue Trap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 380,
+    "image": ""
+  },
+  {
+    "id": "756a5f01-b9c8-4a30-b667-94647d941b1d",
+    "name": "Traditional Pimple Patches",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "2bdd9a47-242e-4ad1-80dc-2a3207aece6e",
+    "name": "Natural Tamarind Paste",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "e493e9e0-9fdc-4e7c-8b24-135fd7e2056e",
+    "name": "Flavoured Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "db38f473-e9e7-477f-91c6-75e7ab19640b",
+    "name": "Traditional Rice Cakes",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "9217e758-d992-49dd-b0bf-8a3d806e0478",
+    "name": "Daily Use Alfredo Pasta Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "b768809f-d6dd-4714-8517-2f2eb8b93976",
+    "name": "Daily Use Paper Napkins",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 390,
+    "image": ""
+  },
+  {
+    "id": "014141a1-c918-46cc-a160-b436ff94a65a",
+    "name": "Daily Use Aloe Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 570,
+    "image": ""
+  },
+  {
+    "id": "678d4bb5-000c-472b-b736-ccf3f52349e7",
+    "name": "Traditional Prunes",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "ed91c19a-ad6b-4dc9-92e5-4bd82a87b943",
+    "name": "Flavoured Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "310f77a7-54cb-4b48-a2ae-f9b1cd856d4d",
+    "name": "Traditional Multigrain Crackers",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "1de3b3bd-37e4-40fe-94d6-f8c4e9c6d960",
+    "name": "Traditional Aloe Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 530,
+    "image": ""
+  },
+  {
+    "id": "2de12f7a-f83b-47bd-91c5-720bd0ace8ce",
+    "name": "Natural Pomegranate Molasses",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 275,
+    "image": ""
+  },
+  {
+    "id": "bace12d1-52af-4a7a-9590-d9a348b6c78f",
+    "name": "Unscented Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "36ad3cd2-cee4-44df-a904-208491d1446a",
+    "name": "Natural Pineapple Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 20,
+    "image": ""
+  },
+  {
+    "id": "cfd42382-a2e0-4fa6-8c51-ff687b8e7a43",
+    "name": "Traditional Taco Seasoning",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "6b9131cd-ca6d-4dc0-b104-d99bf106a97a",
+    "name": "Traditional Kitchen Towels",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "cd213a81-eba1-4f0a-a05a-6e2c5cde6c1f",
+    "name": "Traditional After-Sun Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "7640fb22-0d83-4d83-b0f3-287d1c7af465",
+    "name": "Natural Maple Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 125,
+    "image": ""
+  },
+  {
+    "id": "122b8188-5528-48f2-acb3-a1c454ba9601",
+    "name": "Unscented Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 155,
+    "image": ""
+  },
+  {
+    "id": "b3d292bd-76a0-49c4-b081-1b3a32c2ea31",
+    "name": "Natural Guava Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "3b8f3ba3-fac8-453d-afd2-94fe0cf6efb3",
+    "name": "Traditional Taco Shells",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  },
+  {
+    "id": "8deb6c81-7e1f-460d-8f40-893123f01e67",
+    "name": "Traditional Aluminium Foil",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "9655be51-34f1-4b3f-b6ab-d9694331751d",
+    "name": "Traditional Hair Color Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 425,
+    "image": ""
+  },
+  {
+    "id": "ae32e0be-5bca-47f4-89ef-fa6f5cb3b4c2",
+    "name": "Natural Date Syrup",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 345,
+    "image": ""
+  },
+  {
+    "id": "c168615c-d979-400a-9311-4d1b78c8b0c8",
+    "name": "Unscented Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "5ded585b-b1db-4f72-84b4-38fc5d16a4cb",
+    "name": "Natural Mixed Fruit Juice",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 225,
+    "image": ""
+  },
+  {
+    "id": "7b28cf19-e50a-47a1-9cf4-c2772f2a5c87",
+    "name": "Traditional Burrito Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "d1a4c310-9416-4d87-a665-961ffc42eafa",
+    "name": "Traditional Cling Film",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 310,
+    "image": ""
+  },
+  {
+    "id": "ef008a83-1e14-4e99-b085-34d0a64fbe8a",
+    "name": "Traditional Hair Wax",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "694694f1-dc1c-423e-ba0d-556b9cc3ae1a",
+    "name": "Natural Balsamic Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "381da548-ed83-4977-b2d2-17b39ce1660d",
+    "name": "Unscented Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "53c5b79e-5dbc-4d02-8dc6-c9d4a71a5bde",
+    "name": "Natural Cold Coffee",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "b74ad36e-ce7c-40af-a601-9fa32ba9ea7c",
+    "name": "Traditional Quesadilla Wrap",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 70,
+    "image": ""
+  },
+  {
+    "id": "dae55427-9dd0-4843-8a3f-50f8001d7e1b",
+    "name": "Traditional Baking Parchment",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "dec2bd33-6bec-4b53-89ed-233cc10b1ace",
+    "name": "Traditional Anti-Frizz Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "0682438d-4530-4b4e-beb0-06a5d7459727",
+    "name": "Natural Rice Vinegar",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 40,
+    "image": ""
+  },
+  {
+    "id": "baa751ba-95a0-44ae-b18d-e34497b08b53",
+    "name": "Unscented Oregano Leaves",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "665b6541-f219-478b-8510-895f99794d04",
+    "name": "Natural Espresso Capsules",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "a67b22d3-89c7-4ad6-9298-2bb8978396a6",
+    "name": "Traditional Falafel Wrap Kit",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 290,
+    "image": ""
+  },
+  {
+    "id": "47231ba1-be6a-4393-83e3-48a0d611f0f8",
+    "name": "Traditional Storage Zip Bags",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "8c96af39-a1fc-4e87-bf97-4a8694acf694",
+    "name": "Traditional Scalp Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 540,
+    "image": ""
+  },
+  {
+    "id": "44ae3c67-9c0d-4fbf-b661-5224c5cc4371",
+    "name": "Natural Sesame Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 260,
+    "image": ""
+  },
+  {
+    "id": "cb76b133-6e01-401f-80ec-97109213f77b",
+    "name": "Unscented Basil Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "6d09185c-2493-4676-911b-a160aa07c22e",
+    "name": "Natural Herbal Infusion Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "ef4e41f9-8aea-4ee8-b188-2227d8f3f1ec",
+    "name": "Traditional Pita Bread",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "ad9920ff-81ab-4c5b-8ac1-8155d79bd642",
+    "name": "Traditional Reusable Food Wrap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 495,
+    "image": ""
+  },
+  {
+    "id": "3fb7ef74-a795-4129-a5ea-84f78d64bbc5",
+    "name": "Traditional Curl Defining Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "ff201992-59dc-4b1c-a4bc-a7e206140e6a",
+    "name": "Natural Avocado Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "9b1e508e-ed7a-42f2-8272-d8423376fcc2",
+    "name": "Unscented Rosemary Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 185,
+    "image": ""
+  },
+  {
+    "id": "14795f03-d663-4a9b-9f9c-2d9ac87d91d3",
+    "name": "Natural Chamomile Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "28128c2f-3cfa-47b0-b95c-9b5e24ac2210",
+    "name": "Traditional Garlic Naan",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "1d1df1ae-4aaa-4d93-a3db-acbbff8eb849",
+    "name": "Traditional Toothpick Pack",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "091e7225-049a-464b-9e26-eb9c80155525",
+    "name": "Traditional Beard Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 435,
+    "image": ""
+  },
+  {
+    "id": "b4314228-2cac-4812-9fad-b7a52e8bdffe",
+    "name": "Natural Canola Oil",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 330,
+    "image": ""
+  },
+  {
+    "id": "57b9a37b-5c45-4ea7-a5b6-7e20f872d828",
+    "name": "Unscented Thyme Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "012dfaa5-19d5-4d5c-b0e9-cc368a628501",
+    "name": "Natural Peppermint Tea",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "062f6e44-163b-4fbe-84d9-af8149d686f6",
+    "name": "Natural Ghee Residue Crumbles",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "89452df6-62e1-41c6-a6d1-fc41507dd801",
+    "name": "Unscented Dill Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "a80269ba-e67f-4ab1-a96c-601bb2a1c739",
+    "name": "Natural Kombucha Drink",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "33ddc511-4afa-4dc0-a497-6d8b047ba533",
+    "name": "Traditional Frozen Aloo Tikki",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "4c6025d2-a58f-49a1-8f0f-af252c942368",
+    "name": "Traditional Bath Sponge",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 200,
+    "image": ""
+  },
+  {
+    "id": "01d8b05c-fcaa-4acb-990b-fd531af2d417",
+    "name": "Daily Use BB Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 325,
+    "image": ""
+  },
+  {
+    "id": "f0ec4022-07a1-4a01-91c5-09604580323e",
+    "name": "Traditional Chickpea Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 400,
+    "image": ""
+  },
+  {
+    "id": "27b02872-8513-46e4-808d-bfdb019ccfe4",
+    "name": "Unscented Carom Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "ccf34591-6036-4917-b994-352fdd337d30",
+    "name": "Traditional Dark Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "8307bc31-29b9-48fe-94f5-165415df7208",
+    "name": "Daily Use Cheese Burst Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 305,
+    "image": ""
+  },
+  {
+    "id": "3f9efc57-1ca3-4cc5-9283-c22674955302",
+    "name": "Daily Use Laundry Stain Remover",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 420,
+    "image": ""
+  },
+  {
+    "id": "5a0f8ab8-cae9-4937-8833-7bf16703e95d",
+    "name": "Daily Use CC Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 550,
+    "image": ""
+  },
+  {
+    "id": "0d3e494d-cbc3-4045-9eb3-399bf9770aef",
+    "name": "Traditional Amaranth Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 245,
+    "image": ""
+  },
+  {
+    "id": "c6193842-7cad-4b88-81a8-8e74acfc4c36",
+    "name": "Unscented Curry Leaves Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "bb2b315d-ce82-4768-b3da-7d71fe4fca0a",
+    "name": "Traditional Milk Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 80,
+    "image": ""
+  },
+  {
+    "id": "8df67a7a-828b-4fad-9c5a-7ec72b95b378",
+    "name": "Daily Use Farmhouse Pizza",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "0d05a52a-f3d4-42b5-9491-9799dc323b87",
+    "name": "Daily Use Bleach Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 165,
+    "image": ""
+  },
+  {
+    "id": "9da681d9-67d4-481d-a9a5-8a5772582026",
+    "name": "Daily Use Makeup Remover Balm",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 220,
+    "image": ""
+  },
+  {
+    "id": "5d6e2054-d83a-47a5-938b-f5cbf829e8bc",
+    "name": "Traditional Buckwheat Flour",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "677dde95-7f45-4f1b-96d9-f1821b80bd94",
+    "name": "Unscented Lemongrass Dried",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 35,
+    "image": ""
+  },
+  {
+    "id": "d3c32c81-ea3a-460a-8f39-c95ba9e54591",
+    "name": "Traditional White Chocolate Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 60,
+    "image": ""
+  },
+  {
+    "id": "f755baf3-e861-4918-a527-cc3d7cda8a02",
+    "name": "Daily Use Veg Hakka Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "4696248d-7d5a-4fba-8bc4-62dec7adcbb8",
+    "name": "Daily Use Wood Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "1469eb9f-d37f-489c-aacf-d697c1f1db2b",
+    "name": "Daily Use Waterproof Brow Pencil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 440,
+    "image": ""
+  },
+  {
+    "id": "171df843-3dd4-477b-8d06-67e65f8a9dd3",
+    "name": "Traditional Red Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "f4397d08-bff6-4ab1-b169-76f6a4284066",
+    "name": "Unscented Saffron Threads",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 75,
+    "image": ""
+  },
+  {
+    "id": "48ee054e-051b-4b70-84d5-f8ad7cad9a65",
+    "name": "Traditional Peanut Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 45,
+    "image": ""
+  },
+  {
+    "id": "94f14a0c-5706-4cb3-89b6-24b45b3ac880",
+    "name": "Daily Use Chilli Garlic Noodles",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "95c6a0ac-3253-4c85-8377-459738c5c86e",
+    "name": "Daily Use Leather Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "d0ffd94f-c308-4708-afdb-8aebdd356472",
+    "name": "Daily Use Eyebrow Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 110,
+    "image": ""
+  },
+  {
+    "id": "dd6e9b32-e96f-4b18-af58-5017d81af744",
+    "name": "Traditional Black Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "7c5c4b82-6df5-4a63-b9fe-3932686ed24a",
+    "name": "Unscented Vanilla Beans",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "f8bf7edb-f234-44a7-a739-5a2582468549",
+    "name": "Traditional Sesame Chikki",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "bda8b10b-4b80-495f-803e-aea27e0e16aa",
+    "name": "Daily Use Instant Ramen",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 100,
+    "image": ""
+  },
+  {
+    "id": "1646e91b-3318-4bdf-a343-7afddb8347d7",
+    "name": "Daily Use Carpet Shampoo",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "fe891c14-ff45-43c4-9b82-5714d97eb2f3",
+    "name": "Daily Use Lip Gloss",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "a723b222-914a-4818-bb21-2eda2ca4e30a",
+    "name": "Traditional Wild Rice",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 385,
+    "image": ""
+  },
+  {
+    "id": "ca167ffa-3b93-4999-af4e-e72059c30b15",
+    "name": "Unscented Cacao Powder",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "b48f175e-7622-4610-9cb0-4ea0e37ee1ac",
+    "name": "Traditional Coconut Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 250,
+    "image": ""
+  },
+  {
+    "id": "dbe72f17-a338-4c56-a3b8-786027f58a03",
+    "name": "Daily Use Rice Vermicelli",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 320,
+    "image": ""
+  },
+  {
+    "id": "6dcfb92f-25d8-42a6-8e6a-284e6f8f322b",
+    "name": "Daily Use Drain Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 90,
+    "image": ""
+  },
+  {
+    "id": "801f4544-6cdf-4773-a8e7-bc89aa2f10e3",
+    "name": "Daily Use Lip Tint",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 555,
+    "image": ""
+  },
+  {
+    "id": "d2885977-ffcb-4c12-b3d3-3c826dcdf7cf",
+    "name": "Traditional Pearl Barley",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "909f1e8c-c0fa-4432-815f-338628a30a4e",
+    "name": "Unscented Chaat Masala Seasoning",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 25,
+    "image": ""
+  },
+  {
+    "id": "36797c38-3f12-42f8-bae1-ba771dc055f5",
+    "name": "Traditional Besan Ladoo",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 230,
+    "image": ""
+  },
+  {
+    "id": "1dbc71fe-b966-4600-ad81-1a29e4a7826c",
+    "name": "Daily Use Tortilla Wraps",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "7f80b493-2d61-47fd-adf6-2a6ee2414c8d",
+    "name": "Daily Use Descaler Liquid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 315,
+    "image": ""
+  },
+  {
+    "id": "45883373-e89a-4493-a6fd-2a7c603bed7e",
+    "name": "Unscented Tikka Masala Paste",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "f9b9ab9b-bc8d-4c80-9c34-56052e4d1f27",
+    "name": "Traditional Soan Papdi",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 210,
+    "image": ""
+  },
+  {
+    "id": "d824b03e-e65d-4567-8492-0e05463efdfc",
+    "name": "Daily Use Burger Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 400,
+    "image": ""
+  },
+  {
+    "id": "9a07d51f-7e7c-4a79-9c86-51612bd8338a",
+    "name": "Daily Use Washing Machine Cleaner",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "11a8d153-160d-4cbd-a6ad-948aba9fb905",
+    "name": "Daily Use Contour Stick",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 450,
+    "image": ""
+  },
+  {
+    "id": "a4cc4c28-e2c9-408b-8d07-21993311320d",
+    "name": "Traditional Flax Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 300,
+    "image": ""
+  },
+  {
+    "id": "eab2fc49-f750-4322-94c7-8a181aa32761",
+    "name": "Unscented Vindaloo Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "9841556c-466a-4abc-9eb1-0abb292511ab",
+    "name": "Traditional Gajak Sesame Brittle",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 195,
+    "image": ""
+  },
+  {
+    "id": "eca28c79-b252-49b3-966b-db01689d1bd7",
+    "name": "Daily Use Honey Mustard Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 255,
+    "image": ""
+  },
+  {
+    "id": "a7496a86-71a8-4ca5-b265-68318b65dfc5",
+    "name": "Daily Use Dishwasher Tablets",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 280,
+    "image": ""
+  },
+  {
+    "id": "68fd6d9f-9639-4714-be37-ae4d76e8be89",
+    "name": "Daily Use Highlighter Powder",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "42666f9d-66ca-4773-a6cf-9cfe09aeda49",
+    "name": "Traditional Chia Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 145,
+    "image": ""
+  },
+  {
+    "id": "4b085be5-b96f-43a7-b5ca-7d0cc27dede3",
+    "name": "Unscented Korma Masala",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 150,
+    "image": ""
+  },
+  {
+    "id": "cfaa2481-6939-4371-ba73-11301a88a89d",
+    "name": "Traditional Til Laddu",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 175,
+    "image": ""
+  },
+  {
+    "id": "e707c59b-07a0-41e9-ab6e-07892041bc59",
+    "name": "Daily Use Ranch Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 115,
+    "image": ""
+  },
+  {
+    "id": "fdcf5f62-2a61-4742-8f94-a8581f3f21aa",
+    "name": "Daily Use Dishwasher Rinse Aid",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 20,
+    "image": ""
+  },
+  {
+    "id": "f4d2595b-afb8-43c2-89c3-53a6ffd6b0d4",
+    "name": "Daily Use Body Scrub",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 340,
+    "image": ""
+  },
+  {
+    "id": "e6994645-345a-4c62-a4e1-b39070a7e914",
+    "name": "Traditional Pumpkin Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 370,
+    "image": ""
+  },
+  {
+    "id": "7842fe39-a748-4fb1-ae9a-81896f4d1fcd",
+    "name": "Flavoured White Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "319650ba-dd09-46af-8cc7-29b168a53c49",
+    "name": "Traditional Fruit Jelly Cups",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 160,
+    "image": ""
+  },
+  {
+    "id": "25c40b3b-b2fe-4a74-9dff-f2ae9f97b442",
+    "name": "Daily Use Thousand Island Dressing",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 335,
+    "image": ""
+  },
+  {
+    "id": "6baa7853-95dc-49e8-a70f-4b52c6c516a4",
+    "name": "Daily Use Shoe Polish",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 240,
+    "image": ""
+  },
+  {
+    "id": "4ca717c3-4564-4424-8d1c-69964908be7d",
+    "name": "Daily Use Foot Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 565,
+    "image": ""
+  },
+  {
+    "id": "c669316e-ebb5-43ae-b05c-2ab7271c4ea7",
+    "name": "Traditional Sunflower Seeds",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 215,
+    "image": ""
+  },
+  {
+    "id": "4928be5c-b50d-4bb3-9240-fdb31ba68f3a",
+    "name": "Flavoured Black Sesame Seeds",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 55,
+    "image": ""
+  },
+  {
+    "id": "1607b879-eb02-4e36-ac30-d680b0e09122",
+    "name": "Traditional Pudding Mix",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 140,
+    "image": ""
+  },
+  {
+    "id": "2f99d5fc-2fdb-4210-9609-c27ade5195f3",
+    "name": "Daily Use Hummus Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 190,
+    "image": ""
+  },
+  {
+    "id": "46e2f977-8daf-4aa5-a055-cc99ad12662c",
+    "name": "Daily Use Shoe Cleaner Foam",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 465,
+    "image": ""
+  },
+  {
+    "id": "c67aa630-bb16-4f93-9969-7ff16f20a4b1",
+    "name": "Daily Use Hand Cream",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 235,
+    "image": ""
+  },
+  {
+    "id": "6ddae2f1-2b74-46c6-861b-eebf90132e77",
+    "name": "Traditional Dried Cranberries",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 65,
+    "image": ""
+  },
+  {
+    "id": "5598ae57-7987-4835-bc70-f980585cf9ab",
+    "name": "Flavoured Green Chilli Flakes",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 95,
+    "image": ""
+  },
+  {
+    "id": "99f045e0-2b50-48b6-ab0f-baff34558124",
+    "name": "Traditional Protein Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 120,
+    "image": ""
+  },
+  {
+    "id": "e9243da7-e1e2-47df-abdf-a8c77d08ce03",
+    "name": "Daily Use Guacamole Dip",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 50,
+    "image": ""
+  },
+  {
+    "id": "09842c1c-3846-4a36-80d1-78c6f0888533",
+    "name": "Daily Use Insect Spray",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 205,
+    "image": ""
+  },
+  {
+    "id": "95fd00e4-3a11-4f3e-b0af-11e530b61eb2",
+    "name": "Daily Use Cuticle Oil",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 455,
+    "image": ""
+  },
+  {
+    "id": "e089160d-4c4b-4e52-80f4-539f2b8a308d",
+    "name": "Traditional Raisins",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 285,
+    "image": ""
+  },
+  {
+    "id": "0be985f2-af53-42cc-99ac-d2d91282ace4",
+    "name": "Flavoured Smoked Paprika",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 135,
+    "image": ""
+  },
+  {
+    "id": "d2e453f7-6192-4fcc-9f1b-b179f5dc9852",
+    "name": "Traditional Granola Bar",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 105,
+    "image": ""
+  },
+  {
+    "id": "f995f4cb-caf9-4a0f-ae7b-7b95119af335",
+    "name": "Daily Use Pesto Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 270,
+    "image": ""
+  },
+  {
+    "id": "f95f0236-b1ce-4b8d-8128-c1809c0834ab",
+    "name": "Daily Use Ant Repellent Gel",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 430,
+    "image": ""
+  },
+  {
+    "id": "c8b80d34-27f8-41dd-8972-678f4ed2a720",
+    "name": "Daily Use Acne Spot Gel",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "74265bc0-cd8d-4884-9f93-e3e96f097296",
+    "name": "Traditional Dates",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "88950bd1-10fb-4a33-b572-a5dc9500c0cd",
+    "name": "Flavoured Cayenne Pepper",
+    "category": "Masalas & Spices",
+    "unit": "1 pack",
+    "price": 180,
+    "image": ""
+  },
+  {
+    "id": "ef135f84-4823-4f53-8cce-2c2fc1e31214",
+    "name": "Traditional Oatmeal Cookies",
+    "category": "Snacks & Beverages",
+    "unit": "1 pack",
+    "price": 85,
+    "image": ""
+  },
+  {
+    "id": "86baa103-b779-473a-8549-fb06e4ec237c",
+    "name": "Daily Use Arrabbiata Sauce",
+    "category": "Fast Food & Ready-to-Eat",
+    "unit": "1 pack",
+    "price": 130,
+    "image": ""
+  },
+  {
+    "id": "8eb26311-1edf-4b0a-84c2-a11f09706b33",
+    "name": "Daily Use Rat Glue Trap",
+    "category": "Personal Care & Home",
+    "unit": "1 pack",
+    "price": 170,
+    "image": ""
+  },
+  {
+    "id": "84a955c7-85e1-48de-b737-c369a485f7b6",
+    "name": "Daily Use Pimple Patches",
+    "category": "Cosmetics & Beauty",
+    "unit": "1 pack",
+    "price": 350,
+    "image": ""
+  },
+  {
+    "id": "b8ca63f7-2aa7-4cf2-8432-0ebb9d5fe6a5",
+    "name": "Traditional Dried Figs",
+    "category": "Groceries & Staples",
+    "unit": "1 pack",
+    "price": 355,
+    "image": ""
+  }
+]
