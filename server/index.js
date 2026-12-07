@@ -13,6 +13,7 @@ import jwt from 'jsonwebtoken';
 
 import crypto from 'node:crypto';
 import multer from 'multer';
+import XLSX from 'xlsx';
 
 
 import { createAuthRouter } from './auth-routes.js';
@@ -554,14 +555,81 @@ app.post('/api/orders', needUser, limit(10, 10), async (req, res) => {
 
 app.get('/api/orders', needCustomerOrAdmin, async (req, res) => {
   try {
-    let query = supabase.from('orders').select('*').order('id', { ascending: false }).limit(500);
-    if (req.user.role !== 'admin') query = query.eq('phone', cleanPhone(req.user.phone));
-    const { data, error } = await query;
+    if (req.user.role === 'admin') {
+      const allOrders = [];
+      for (let offset = 0; ; offset += 1000) {
+        const { data, error } = await supabase.from('orders').select('*')
+          .order('id', { ascending: false }).range(offset, offset + 999);
+        if (error) throw error;
+        allOrders.push(...(data || []));
+        if (!data || data.length < 1000) break;
+      }
+      return res.json(allOrders.map(row => ({ ...row, items: safeItems(row.items) })));
+    }
+    const { data, error } = await supabase.from('orders').select('*')
+      .eq('phone', cleanPhone(req.user.phone)).order('id', { ascending: false }).limit(500);
     if (error) throw error;
     return res.json((data || []).map(row => ({ ...row, items: safeItems(row.items) })));
   } catch (error) {
     console.error('List orders failed:', error?.message || error);
     return res.status(503).json({ error: 'Orders load nahi ho paaye.' });
+  }
+});
+
+app.get('/api/admin/orders/export', needAdmin, async (_req, res) => {
+  try {
+    const allOrders = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await supabase.from('orders').select('*')
+        .order('id', { ascending: false }).range(offset, offset + 999);
+      if (error) throw error;
+      allOrders.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    const rows = allOrders.map(order => ({
+      'Order ID': order.id,
+      'Created': order.created ? new Date(Number(order.created)).toISOString() : '',
+      'Customer': order.name || '',
+      'Phone': order.phone || '',
+      'Address': order.address || '',
+      'Items': safeItems(order.items).map(item => `${item.name || 'Item'} x ${item.qty || 1}`).join('; '),
+      'Subtotal': Number(order.subtotal || 0),
+      'Delivery Fee': Number(order.fee || 0),
+      'Total': Number(order.total || 0),
+      'Payment': order.payment || '',
+      'Payment Status': order.payment_status || '',
+      'Order Status': order.status || '',
+      'Rider ID': order.rider_id || '',
+      'Cancellation Reason': order.cancellation_reason || ''
+    }));
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows), 'Orders');
+    const file = XLSX.write(workbook, { bookType: 'xlsx', type: 'buffer' });
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', 'attachment; filename="ShopEasy-Orders.xlsx"');
+    return res.send(file);
+  } catch (error) {
+    console.error('Export orders failed:', error?.message || error);
+    return res.status(503).json({ error: 'Excel file export nahi ho saki.' });
+  }
+});
+
+app.patch('/api/admin/orders/:id/status', needAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  const status = String(req.body?.status || '').toLowerCase();
+  const allowed = ['placed', 'assigned', 'picked_up', 'delivered', 'cancelled', 'closed'];
+  if (!Number.isSafeInteger(id) || id < 1 || !allowed.includes(status)) {
+    return res.status(400).json({ error: 'Order ID ya status valid nahi hai.' });
+  }
+  try {
+    const { data, error } = await supabase.from('orders')
+      .update({ status, updated: Date.now() }).eq('id', id).select('*').maybeSingle();
+    if (error) throw error;
+    if (!data) return res.status(404).json({ error: 'Order nahi mila.' });
+    return res.json({ ...data, items: safeItems(data.items) });
+  } catch (error) {
+    console.error('Update order status failed:', error?.message || error);
+    return res.status(503).json({ error: 'Order status update nahi ho saka.' });
   }
 });
 
