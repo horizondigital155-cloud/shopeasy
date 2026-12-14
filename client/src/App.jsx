@@ -1,6 +1,54 @@
+﻿<<<<<<< HEAD
 ﻿import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 const AdminDashboardCharts=lazy(()=>import('./AdminDashboardCharts.jsx'));
 import { CATEGORY_NAMES } from './categories.js';
+=======
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { CATEGORY_NAMES } from './categories.js';
+const safeStorageGet = (key, fallback = '') => {
+  try {
+    return window.localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const safeStorageSet = (key, value) => {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+};
+export const getApiBaseUrl = () => {
+  if (typeof window !== 'undefined') {
+    if (
+      window.Capacitor?.isNativePlatform() ||
+      window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1'
+    ) {
+      return 'http://localhost:4000';
+    }
+  }
+
+  return (
+    safeStorageGet('shopeasy_api_server') ||
+    (import.meta.env.VITE_API_BASE_URL ||
+      'https://shopeasy-backend-31no.onrender.com')
+  ).replace(/\/+$/, '');
+};
+
+export const resolveImageUrl = (url) => {
+  if (!url) return '';
+  if (url.startsWith('/uploads/') || url.startsWith('/img/')) {
+    return getApiBaseUrl() + url;
+  }
+  return url;
+};
+
+>>>>>>> 60099bc57a2b3ed27f24affee54d6fe1d01fc106
 const api = async (url, method='GET', body) => {
   const isForm = body instanceof FormData;
   const r=await fetch('/api'+url,{method,credentials:'same-origin',headers:body&&!isForm?{'Content-Type':'application/json'}:{},body:body&&(isForm?body:JSON.stringify(body))});
@@ -264,8 +312,13 @@ function Orders({user,riders=[],reload}){
  return <div className="orders">{err&&<p className="error">{err}</p>}{rows.map(o=><article className="order" key={o.id}>
  <header><b>Order #{o.id}</b><span>{new Date(o.created).toLocaleString('en-IN')}</span></header>
  {user.role==='admin'&&<p className="meta">{o.name||o.account_name} - {o.phone}<br/>{o.address}</p>}
+<<<<<<< HEAD
  <ul>{o.items.map((i,index)=><li key={`${i.id}-${index}`}><span>{i.name}{i.unit||i.product?.unit ? ` · ${i.unit||i.product?.unit}` : ""} · Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
  {user.role==='customer'&&<p className="meta">{String(o.status).toLowerCase()==='placed'?'Items are placed. Please wait for a delivery partner to accept the order.':String(o.status).toLowerCase()==='assigned'?'Delivery partner accepted your order. Please wait for the delivery partner to call.':String(o.status).toLowerCase()==='picked_up'?'Your order is on the way. Please keep your phone available.':String(o.status).toLowerCase()==='delivered'?'Order delivered successfully. Thank you for shopping with ShopEasy!':String(o.status).toLowerCase()==='cancelled'?`Order cancelled. Reason: ${o.cancellation_reason||'Not specified'}`:'Order status: '+o.status}</p>}
+=======
+ <ul>{o.items.map((i,index)=><li key={`${i.id}-${index}`}><span>{i.name}{i.unit||i.product?.unit ? ` Ãƒâ€šÃ‚Â· ${i.unit||i.product?.unit}` : ""} . Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
+ {user.role==='customer'&&<p className="meta">{String(o.status).toLowerCase()==='placed'?'Items are placed. Your order has been placed. Please wait for confirmation.':String(o.status).toLowerCase()==='assigned'?'Your order is confirmed. Please keep your phone available.':String(o.status).toLowerCase()==='picked_up'?'Your order is on the way. Please keep your phone available.':String(o.status).toLowerCase()==='delivered'?'Order delivered successfully. Thank you for shopping with ShopEasy!':String(o.status).toLowerCase()==='cancelled'?`Order cancelled. Reason: ${o.cancellation_reason||'Not specified'}`:'Order status: '+o.status}</p>}
+>>>>>>> 60099bc57a2b3ed27f24affee54d6fe1d01fc106
  <footer><span>{o.payment} - {o.payment_status} - {o.status}</span><b>{rupee(o.total)}</b>
  {user.role==='customer'&&['placed','assigned'].includes(String(o.status).toLowerCase())&&<button className="link danger" onClick={()=>cancelOrder(o)}>Cancel Order</button>}
  {String(o.status).toLowerCase()==='cancelled'&&<span className="meta">Cancelled {o.cancelled_at?new Date(o.cancelled_at).toLocaleString('en-IN'):''}</span>}
@@ -578,6 +631,60 @@ function MobileApp(P){
 
 function ShopEasyMertaNotice() {
   const [open, setOpen] = useState(true);
+
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [installed, setInstalled] = useState(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true)
+  );
+  const [helpText, setHelpText] = useState('');
+
+  useEffect(() => {
+    const onBeforeInstall = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+      setOpen(false);
+      setHelpText('');
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  const startInstall = async () => {
+    if (installed) return;
+    if (installPrompt) {
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          setOpen(false);
+          setInstallPrompt(null);
+        }
+      } catch {
+        setOpen(true);
+        setHelpText('Browser menu se "Install app" ya "Add to Home screen" select karein.');
+      }
+      return;
+    }
+    setOpen(true);
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isAndroid = /android/i.test(navigator.userAgent);
+    setHelpText(
+      isIOS
+        ? 'Safari ke Share button par tap karein, phir "Add to Home Screen" chunein.'
+        : isAndroid
+          ? 'Chrome ke ÃƒÂ¢Ã¢â‚¬Â¹Ã‚Â® menu mein "Install app" ya "Add to Home screen" chunein.'
+          : 'Browser ke address bar ke install icon ya browser menu mein "Install ShopEasy" chunein.'
+    );
+  };
 
   return (
     <>
@@ -1092,6 +1199,7 @@ export default function App(){
 </div>;</>
 }
 
+<<<<<<< HEAD
 
 
 
@@ -1100,3 +1208,5 @@ export default function App(){
 
 
 
+=======
+>>>>>>> 60099bc57a2b3ed27f24affee54d6fe1d01fc106
