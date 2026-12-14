@@ -2192,6 +2192,50 @@ body.m-body{padding-bottom:0;min-width:0;background:#fff}
   min-height: 260px !important;
 }
 
+.admin-dashboard .dashboard-recharts {
+  width: 100%;
+  height: 250px;
+  min-width: 0;
+}
+
+.admin-dashboard .dashboard-status-chart {
+  min-width: 0;
+}
+
+.admin-dashboard .dashboard-pie {
+  width: 100%;
+  height: 210px;
+  min-width: 0;
+}
+
+.admin-dashboard .dashboard-status-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-dashboard .dashboard-status-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.admin-dashboard .dashboard-status-legend li span {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.admin-dashboard .dashboard-status-legend li b {
+  margin-left: auto;
+}
+
 .admin-dashboard .dashboard-bars {
   display: flex !important;
   align-items: end !important;

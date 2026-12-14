@@ -1,64 +1,13 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+const AdminDashboardCharts=lazy(()=>import('./AdminDashboardCharts.jsx'));
 import { CATEGORY_NAMES } from './categories.js';
-const safeStorageGet = (key, fallback = '') => {
-  try {
-    return window.localStorage.getItem(key) ?? fallback;
-  } catch {
-    return fallback;
-  }
-};
-
-const safeStorageSet = (key, value) => {
-  try {
-    window.localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
-};
-export const getApiBaseUrl = () => {
-  if (typeof window !== 'undefined') {
-    if (
-      window.Capacitor?.isNativePlatform() ||
-      window.location.protocol === 'file:' ||
-      window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1'
-    ) {
-      return 'http://localhost:4000';
-    }
-  }
-
-  return (
-    safeStorageGet('shopeasy_api_server') ||
-    (import.meta.env.VITE_API_BASE_URL ||
-      'https://shopeasy-backend-31no.onrender.com')
-  ).replace(/\/+$/, '');
-};
-
-export const resolveImageUrl = (url) => {
-  if (!url) return '';
-  if (url.startsWith('/uploads/') || url.startsWith('/img/')) {
-    return getApiBaseUrl() + url;
-  }
-  return url;
-};
-
 const api = async (url, method='GET', body) => {
   const isForm = body instanceof FormData;
-  const baseUrl = getApiBaseUrl();
-  let r;
-  try {
-    r=await fetch(baseUrl+'/api'+url,{method,credentials:'include',cache:'no-store',headers:body&&!isForm?{'Content-Type':'application/json'}:{},body:body&&(isForm?body:JSON.stringify(body))});
-  } catch (error) {
-    if (error instanceof TypeError) throw new Error('Server se connection nahi ho pa raha. Internet ya API URL check karein.');
-    throw error;
-  }
-  const d=await r.json().catch(()=>null);
-  if(!r.ok)throw new Error(d?.error||`Request failed (${r.status})`);
-  if(d===null)throw new Error('Server ka response samajh nahi aaya. Dobara try karein.');
-  return d;
+  const r=await fetch('/api'+url,{method,credentials:'same-origin',headers:body&&!isForm?{'Content-Type':'application/json'}:{},body:body&&(isForm?body:JSON.stringify(body))});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Request fail hua');return d;
 };
-const rupee = n => String.fromCharCode(8377) + Number(n || 0).toLocaleString('en-IN');
+const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const lc=s=>String(s||'').trim().toLowerCase();
 
 /* ---------- Icons (SVG, no emoji) ---------- */
@@ -84,6 +33,7 @@ const IC={
  yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',
  x:'<path d="M4 4l16 16M20 4L4 20"/>',
  in:'<path d="M6 9v10M6 5v.5M11 19v-10M11 13a4 4 0 0 1 8 0v6"/>',
+ rider:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-7h3l1 7M9 10h3"/>',
  bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2 0-4-1-4-3a2 2 0 0 1 4 0 2 2 0 0 1 4 0c0 2-2 3-4 3z"/>',
  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -145,11 +95,11 @@ function Pic({f,k,x,className='',icon='bag',s=22}){
 
 /* Sidebar / category strip. [name, image slug, backend categories, pastel] -> /img/cat-<slug>.jpg */
 const NAV=[
- ['Fast Food','fast-food',['Pizza','Burgers','Sandwiches','Momos','Noodles','Pasta','Fries','Rolls & Wraps','Fried Chicken','Garlic Bread','Fast Food Combos','Fast Food & Ready-to-Eat'],'#ffe1d6'],
+ ['Fast Food','fast-food',['Pizza','Burgers','Sandwiches','Momos','Noodles','Pasta','Fries','Rolls & Wraps','Fried Chicken','Garlic Bread','Fast Food Combos'],'#ffe1d6'],
  ['Fruits & Vegetables','fruits-veg',['Fruits','Vegetables'],'#e6f4dc'],
  ['Dairy & Bakery','dairy-bakery',['Dairy & Eggs','Bakery','Frozen Foods'],'#f6eadb'],
  ['Atta, Rice & Dals','atta-rice-dals',['Staples'],'#f7ecd6'],
- ['Masala & Spices','masala-spices',['Spices','Masalas & Spices'],'#f6dfd8'],
+ ['Masala & Spices','masala-spices',['Spices'],'#f6dfd8'],
  ['Cooking Essentials','cooking-essentials',['Oils'],'#fdf0c9'],
  ['Snacks & Beverages','snacks-beverages',['Snacks','Beverages'],'#fde0e0'],
  ['Personal Care','personal-care',['Personal Care'],'#dff3e4'],
@@ -159,16 +109,11 @@ const NAV=[
  ['Stationery & Office','stationery',[],'#e9ecf4'],
  ['Electronics & Accessories','electronics',[],'#e8e8ee'],
  ['Kitchen & Dining','kitchen-dining',[],'#ececec'],
- ['Beauty & Cosmetics','beauty-cosmetics',['Beauty & Care','Cosmetics & Beauty','Beauty & Cosmetics'],'#fbe0e6'],
+ ['Beauty & Cosmetics','beauty-cosmetics',['Beauty & Care'],'#fbe0e6'],
  ['Festive & Gifts','gifts',[],'#fde5d6'],
- ['Groceries & Staples','atta-rice-dals',['Groceries & Staples'],'#f7ecd6'],
-  ['Personal Care & Home','personal-care',['Personal Care & Home'],'#dff3e4'],
-  ['Fashion & Accessories','fashion',[],'#dde6f3'],
- ['Home & Kitchen','home-kitchen',['Home & Kitchen'],'#ececec'],
- ['Travel','travel',['Travel'],'#e8e8ee'],
- ['Automotive','automotive',['Automotive'],'#dde6f3'],
+ ['Fashion & Accessories','fashion',[],'#dde6f3'],
 ];
-const SHORT={'Fast Food':'Fast Food','Fruits & Vegetables':'Fruits & Vegetables','Dairy & Bakery':'Dairy & Bakery','Atta, Rice & Dals':'Atta, Rice & Dals','Masala & Spices':'Masala & Spices','Cooking Essentials':'Cooking Essentials','Snacks & Beverages':'Snacks & Beverages','Personal Care':'Personal Care','Home Care & Cleaning':'Home Care','Baby Care':'Baby Care','Health & Wellness':'Health & Wellness','Stationery & Office':'Stationery','Electronics & Accessories':'Electronics','Kitchen & Dining':'Kitchen & Dining','Beauty & Cosmetics':'Beauty & Cosmetics','Festive & Gifts':'Gifts','Fashion & Accessories':'Fashion','Groceries & Staples':'Groceries','Personal Care & Home':'Personal Care & Home','Home & Kitchen':'Home & Kitchen','Travel':'Travel','Automotive':'Automotive',};
+const SHORT={'Fast Food':'Fast Food','Fruits & Vegetables':'Fruits & Vegetables','Dairy & Bakery':'Dairy & Bakery','Atta, Rice & Dals':'Atta, Rice & Dals','Masala & Spices':'Masala & Spices','Cooking Essentials':'Cooking Essentials','Snacks & Beverages':'Snacks & Beverages','Personal Care':'Personal Care','Home Care & Cleaning':'Home Care','Baby Care':'Baby Care','Health & Wellness':'Health & Wellness','Stationery & Office':'Stationery','Electronics & Accessories':'Electronics','Kitchen & Dining':'Kitchen & Dining','Beauty & Cosmetics':'Beauty & Cosmetics','Festive & Gifts':'Gifts','Fashion & Accessories':'Fashion',};
 /* [name, subtitle, gradient, image slug -> /img/hl-<slug>.jpg, button colour] */
 const HIGHLIGHTS=[
  ['Fast Food','Quick bites','linear-gradient(135deg,#ffe0d4,#fff1e9)','fast-food','#d9541e'],
@@ -186,8 +131,6 @@ const HIGHLIGHTS=[
    g = shop now dabane par kaun si category khule. Slide mein us category ke asli products + unke price dikhte hain.
    f = apni image /public/img/<f>.jpg ; k = backup online photo (PHOTO ki key). */
 const SLIDES=[
- {cls:'sl-service-cylinder',eyebrow:'Gas Cylinder Delivery',title:'Cylinder Ghar Tak',off:'Book Home Delivery',sub:'Gas Cylinder Service',serviceKind:'gas',image:'/img/shopeasy-cylinder-poster.png'},
- {cls:'sl-service-train',eyebrow:'Train Delivery',title:'Train Food & Parcel',off:'Book Train Delivery',sub:'Food aur Parcel seedhe aapki seat par',serviceKind:'train-food',image:'/img/shopeasy-train-poster.png'},
  {cls:'sl-diwali',eyebrow:'Diwali Special',title:'Diwali Dhamaka Sale',off:'Up to 40% OFF',sub:'Dry Fruits | Sweets | Gifts',g:'Health & Wellness',f:'diwali-1',k:'dryfruits'},
  {cls:'sl-sweet',eyebrow:'Diwali Special',title:'Mithai, Bakery & Snacks',off:'Up to 35% OFF',sub:'Festive treats for every celebration',g:'Dairy & Bakery',f:'diwali-2',k:'dairy-bakery'},
  {cls:'sl-pooja',eyebrow:'Diwali Special',title:'Pooja & Kitchen Essentials',off:'Up to 30% OFF',sub:'Ghee, Oils, Masala & more',g:'Cooking Essentials',f:'diwali-3',k:'cooking-essentials'},
@@ -202,161 +145,97 @@ const SIDE_B=[
  {t:'Diwali Pooja Needs',sub:'Ghee, Oils & Masala',off:'Up to 30% OFF',g:'Cooking Essentials',f:'hero-pooja',k:'cooking-essentials'}
 ];
 
-const inGroup=(p,g)=>{
- const n=NAV.find(x=>x[0]===g);
- if(!n)return false;
- const norm=s=>lc(String(s||'')).replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
- const c=norm(p.category);
- const aliases={
-  'Fast Food':['Fast Food','Fast Food Combos','Fast Food & Ready-to-Eat','Pizza','Burgers','Sandwiches','Momos','Noodles','Pasta','Fries','Rolls & Wraps','Fried Chicken','Garlic Bread'],
-  'Fruits & Vegetables':['Fruits','Vegetables','Fruits & Vegetables'],
-  'Dairy & Bakery':['Dairy & Eggs','Bakery','Frozen Foods','Dairy & Bakery'],
-  'Atta, Rice & Dals':['Staples','Atta, Rice & Dal','Atta, Rice & Dals'],
-  'Masala & Spices':['Spices','Masala & Spices','Masalas & Spices'],
-  'Cooking Essentials':['Oils','Masala & Oil','Cooking Essentials'],
-  'Snacks & Beverages':['Snacks','Beverages','Snacks & Beverages'],
-  'Personal Care':['Personal Care','Hair Care','Skincare'],
-  'Home Care & Cleaning':['Household','Home Care & Cleaning'],
-  'Health & Wellness':['Dry Fruits','Health & Wellness'],
-  'Beauty & Cosmetics':['Cosmetics & Beauty','Beauty & Cosmetics'],
-  'Groceries & Staples':['Groceries & Staples'],
-  'Personal Care & Home':['Personal Care & Home'],
-  'Home & Kitchen':['Home & Kitchen'],
-  'Travel':['Travel'],
-  'Automotive':['Automotive']
- };
- const groupNames=[g,...(n[2]||[]),...(aliases[g]||[])];
- return groupNames.some(x=>norm(x)===c);
-};
+const inGroup=(p,g)=>{const n=NAV.find(x=>x[0]===g);if(!n)return false;const norm=s=>lc(s).replace(/&/g,'and').replace(/[^a-z0-9]/g,'');const c=norm(p.category);if(norm(g)===c||n[2].some(x=>norm(x)===c))return true;if(g==='Fast Food'){return ['pizza','burger','burgers','sandwich','sandwiches','momos','noodles','pasta','fries','rolls','wraps','rollsandwraps','friedchicken','garlicbread','fastfoodcombos'].includes(c)}return false};
 const offPct=p=>p.mrp&&Number(p.mrp)>Number(p.price)?Math.round((1-p.price/p.mrp)*100):0;
 
 function Logo(){return <svg className="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16834a"/><path d="M7 10h4l3 14h14l3-10H13" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/><path d="M15 15h14M16 19h12" stroke="#ffc857" strokeWidth="2" strokeLinecap="round"/><circle cx="17" cy="30" r="2.2" fill="#fff"/><circle cx="27" cy="30" r="2.2" fill="#fff"/></svg>}
+const OTP_DRAFT_KEY='shopeasy-otp-draft';
+const readOtpDraft=()=>{
+ try{
+  const draft=JSON.parse(window.sessionStorage.getItem(OTP_DRAFT_KEY)||'null');
+  return draft&&['login','register'].includes(draft.mode)&&draft.sent?draft:null;
+ }catch{return null}
+};
+const clearOtpDraft=()=>{try{window.sessionStorage.removeItem(OTP_DRAFT_KEY)}catch{}};
 function Auth({onDone,onClose}){
- const [mode,setMode]=useState('login');
- const [f,setF]=useState({email:'',phone:'',name:'',otp:'',password:'',confirm:''});
- const [sent,setSent]=useState(false),[err,setErr]=useState(''),[info,setInfo]=useState(''),[busy,setBusy]=useState(false);
- const lock=useRef(false);
+ const [savedDraft]=useState(readOtpDraft);
+ const [expiresAt,setExpiresAt]=useState(()=>Number(savedDraft?.expiresAt||0));
+ const [remainingSeconds,setRemainingSeconds]=useState(()=>Math.max(0,Math.ceil((Number(savedDraft?.expiresAt||0)-Date.now())/1000)));
+ const [mode,setMode]=useState(savedDraft?.mode||'login');
+ const [f,setF]=useState(()=>({email:savedDraft?.email||'',phone:savedDraft?.phone||'',name:savedDraft?.name||'',otp:'',password:''}));
+ const [err,setErr]=useState('');
+ const [info,setInfo]=useState(()=>savedDraft?'OTP form wapas khul gaya.':'');
+ const [busy,setBusy]=useState(false);
+ const [sent,setSent]=useState(Boolean(savedDraft));
+ useEffect(()=>{
+  try{
+  if(sent&&mode!=='rider')window.sessionStorage.setItem(OTP_DRAFT_KEY,JSON.stringify({mode,email:f.email,phone:f.phone,name:f.name,sent:true,expiresAt}));
+   else clearOtpDraft();
+  }catch{}
+ },[mode,f.email,f.phone,f.name,sent,expiresAt]);
+ useEffect(()=>{
+  if(!sent||!expiresAt)return;
+  const update=()=>setRemainingSeconds(Math.max(0,Math.ceil((expiresAt-Date.now())/1000)));
+  update();const id=setInterval(update,1000);return()=>clearInterval(id);
+ },[sent,expiresAt]);
  const set=k=>e=>setF(old=>({...old,[k]:e.target.value}));
- const run=fn=>async e=>{e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);setErr('');setInfo('');try{await fn()}catch(x){setErr(x.message||'Request failed')}finally{lock.current=false;setBusy(false)}};
- const changeMode=m=>{setMode(m);setSent(false);setErr('');setInfo('');setF({email:'',phone:'',name:'',otp:'',password:'',confirm:''})};
+ const run=fn=>async e=>{e.preventDefault();setErr('');setInfo('');setBusy(true);try{await fn()}catch(x){setErr(x.message)}finally{setBusy(false)}};
+ const changeMode=m=>{setMode(m);setErr('');setInfo('');setSent(false);setExpiresAt(0);setF(old=>({...old,otp:'',password:''}))};
  const sendOtp=run(async()=>{
-  if(mode==='register'&&f.password!==f.confirm)throw new Error('Password aur confirm password match nahi karte.');
-  if(mode!=='register'&&mode!=='forgot')return;
-  const payload=mode==='register'?{purpose:'register',name:f.name,phone:f.phone,email:f.email}:{purpose:'reset',phone:f.phone};
-  const result=await api('/auth/send-otp','POST',payload);setSent(true);setInfo(result.message||'OTP bhej diya gaya hai.');
+   const payload={email:f.email,purpose:mode==='register'?'register':'login'};
+   if(mode==='register'){payload.name=f.name;payload.phone=f.phone}
+   const result=await api('/auth/send-otp','POST',payload);
+  const deadline=Number(result.expiresAt)||Date.now()+30000;
+  setExpiresAt(deadline);setRemainingSeconds(Math.max(0,Math.ceil((deadline-Date.now())/1000)));setSent(true);setInfo(result.message||'OTP bhej diya gaya hai.');
  });
- const submitOtp=run(async()=>{
-  if(f.password!==f.confirm)throw new Error('Password aur confirm password match nahi karte.');
-  const result=await api('/auth/verify-otp','POST',{purpose:mode==='register'?'register':'reset',email:f.email,phone:f.phone,otp:f.otp,password:f.password});
-  if(mode==='register'){
-   const session=await api('/me');if(session?.role!=='customer')throw new Error('Account bana, lekin login session verify nahi hui. Dobara login karein.');
-   await onDone(session);
-  }else{setInfo(result.message||'Password update ho gaya. Ab login karein.');setMode('login');setSent(false);setF(old=>({...old,password:'',confirm:'',otp:''}));}
+ const verifyOtp=run(async()=>{
+   const result=await api('/auth/verify-otp','POST',{email:f.email,otp:f.otp,purpose:mode==='register'?'register':'login'});
+   clearOtpDraft();
+   await onDone(result);
  });
- const login=run(async()=>{
-  const result=await api('/auth/login','POST',{phone:f.phone,password:f.password});
-  if(result?.role!=='customer')throw new Error('Customer login response invalid hai.');
-  const session=await api('/me');if(session?.role!=='customer')throw new Error('Customer session confirm nahi hui.');
-  await onDone(session);
+ const riderLogin=run(async()=>{
+   const result=await api('/rider/login','POST',{phone:f.phone,password:f.password});
+   await onDone(result);
  });
- return <div className="overlay" onClick={onClose}><div className="sheet" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Customer account">
-  <div className="tabs"><button type="button" className={mode==='login'?'on':''} onClick={()=>changeMode('login')}>Login</button><button type="button" className={mode==='register'?'on':''} onClick={()=>changeMode('register')}>Sign up</button><button type="button" className={mode==='forgot'?'on':''} onClick={()=>changeMode('forgot')}>Forgot Password</button></div>
-  {mode==='login'?<form onSubmit={login}>
-   <label>Mobile number<input inputMode="numeric" maxLength={10} value={f.phone} onChange={set('phone')} required autoComplete="tel" pattern="[6-9][0-9]{9}" title="10 digit Indian mobile number"/></label>
-   <label>Password<input type="password" value={f.password} onChange={set('password')} required minLength={8} maxLength={72} autoComplete="current-password"/></label>
-   {info&&<p className="hint">{info}</p>}{err&&<p className="err">{err}</p>}
-   <button className="btn" disabled={busy}>{busy?'Please wait...':'Login'}</button>
-   <button type="button" className="link" onClick={()=>changeMode('forgot')}>Forgot Password?</button>
-  </form>:<form onSubmit={sent?submitOtp:sendOtp}>
-   {mode==='register'&&<><label>Full name<input value={f.name} onChange={set('name')} required maxLength={60} autoComplete="name" disabled={sent}/></label><label>Mobile number<input inputMode="numeric" maxLength={10} value={f.phone} onChange={set('phone')} required autoComplete="tel" pattern="[6-9][0-9]{9}" title="10 digit Indian mobile number" disabled={sent}/></label><label>Email address<input type="email" value={f.email} onChange={set('email')} required autoComplete="email" maxLength={254} disabled={sent}/></label></>}
-   {mode==='forgot'&&<label>Registered mobile number<input inputMode="numeric" maxLength={10} value={f.phone} onChange={set('phone')} required autoComplete="tel" pattern="[6-9][0-9]{9}" title="10 digit Indian mobile number" disabled={sent}/></label>}
-   {sent&&<><label>6-digit Email OTP<input inputMode="numeric" value={f.otp} onChange={set('otp')} required pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code"/></label><label>{mode==='register'?'Create password':'New password'}<input type="password" value={f.password} onChange={set('password')} required minLength={8} maxLength={72} autoComplete="new-password"/></label><label>Confirm password<input type="password" value={f.confirm} onChange={set('confirm')} required minLength={8} maxLength={72} autoComplete="new-password"/></label></>}
-   {info&&<p className="hint">{info}</p>}{err&&<p className="err">{err}</p>}
-   <button className="btn" disabled={busy}>{busy?'Please wait...':sent?(mode==='register'?'Verify OTP & Create Account':'Verify OTP & Update Password'):'Send Email OTP'}</button>
-   {sent&&<button type="button" className="link" onClick={()=>{setSent(false);setInfo('');setF(old=>({...old,otp:''}))}}>Change details / resend OTP</button>}
-   <p className="hint">{mode==='register'?'Email OTP sirf pehli signup verification ke liye hai. Password set karne ke baad mobile number se login karein.':'OTP registered email par aayega aur 5 minutes tak valid rahega.'}</p>
-  </form>}
+ const close=()=>{clearOtpDraft();onClose()};
+ return <div className="overlay" onClick={close}><div className="sheet" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Account login">
+  <div className="tabs">
+   <button type="button" className={mode==='login'?'on':''} onClick={()=>changeMode('login')}>Email Login</button>
+   <button type="button" className={mode==='register'?'on':''} onClick={()=>changeMode('register')}>Sign up</button>
+   <button type="button" className={mode==='rider'?'on':''} onClick={()=>changeMode('rider')}>Rider</button>
+  </div>
+  {mode==='rider'?<form onSubmit={riderLogin}>
+    <label>Rider mobile number<input inputMode="numeric" maxLength={10} value={f.phone} onChange={set('phone')} required autoComplete="tel" pattern="[6-9][0-9]{9}" title="10 digit Indian mobile number"/></label>
+    <label>Password<input type="password" value={f.password} onChange={set('password')} required autoComplete="current-password"/></label>
+    {err&&<p className="err">{err}</p>}<button className="btn" disabled={busy}>{busy?'Please wait...':'Rider login'}</button>
+  </form>:<form onSubmit={sent&&remainingSeconds>0?verifyOtp:sendOtp}>
+    {mode==='register'&&<><label>Full name<input value={f.name} onChange={set('name')} required maxLength={60} autoComplete="name" disabled={sent}/></label><label>Mobile number<input inputMode="numeric" maxLength={10} value={f.phone} onChange={set('phone')} required autoComplete="tel" pattern="[6-9][0-9]{9}" title="10 digit Indian mobile number" disabled={sent}/></label></>}
+    <label>Email address<input type="email" value={f.email} onChange={set('email')} required autoComplete="email" maxLength={254} placeholder="you@example.com" disabled={sent}/></label>
+    {sent&&<label>6-digit OTP<input inputMode="numeric" value={f.otp} onChange={set('otp')} required pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" placeholder="Enter OTP"/></label>}
+    {info&&<p className="hint">{info}</p>}{err&&<p className="err">{err}</p>}
+    {sent&&remainingSeconds>0&&<p className="hint">OTP {remainingSeconds} seconds mein expire hoga.</p>}
+    {sent&&remainingSeconds===0&&<p className="hint">OTP expire ho gaya. Naya OTP bhejein.</p>}
+    <button className="btn" disabled={busy}>{busy?'Please wait...':sent&&remainingSeconds>0?'Verify OTP':'Send new OTP'}</button>
+    {sent&&<button type="button" className="link" onClick={()=>{setSent(false);setExpiresAt(0);setInfo('');setF(old=>({...old,otp:''}))}}>Change email / try again</button>}
+    <p className="hint">{mode==='register'?'Email verify hone ke baad account create hoga.':'Email par OTP bhejkar login karein.'} OTP 30 seconds tak valid hai.</p>
+   </form>}
  </div></div>;
 }
-function normalizeProductImageUrl(value){
- const raw=String(value||'').trim();
- if(!raw)return '';
- try{
-  const url=new URL(raw);
-  if(!['http:','https:'].includes(url.protocol))return '';
-  if(url.hostname.toLowerCase()==='drive.google.com'){
-   let id=url.searchParams.get('id')||'';
-   if(!id){
-    const match=url.pathname.match(/\/file\/d\/([^/]+)/);
-    if(match)id=match[1];
-   }
-   if(id)return 'https://drive.google.com/uc?export=view&id='+encodeURIComponent(id);
-  }
-  return url.href;
- }catch{return ''}
-}
-
 function ProductForm({initial,onSave,onCancel,busy}){
  const [f,setF]=useState(initial||{name:'',category:'',unit:'',price:'',image:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85'});
- const [imageError,setImageError]=useState(false);
- const preview=normalizeProductImageUrl(f.image);
-
- useEffect(()=>{setImageError(false)},[preview]);
-
- return <form className="admin-form" onSubmit={e=>{
-  e.preventDefault();
-  const image=normalizeProductImageUrl(f.image);
-  if(!image){setImageError(true);return;}
-  onSave({...f,image,price:Number(f.price)});
- }}>
+ return <form className="admin-form" onSubmit={e=>{e.preventDefault();onSave({...f,price:Number(f.price)})}}>
  <label>Product name<input value={f.name} onChange={e=>setF({...f,name:e.target.value})} required maxLength={120}/></label>
  <label>Category<input list="categories" value={f.category} onChange={e=>setF({...f,category:e.target.value})} required maxLength={80}/><datalist id="categories">{CATEGORY_NAMES.map(c=><option key={c} value={c}/>)}</datalist></label>
  <label>Unit / size<input value={f.unit||''} onChange={e=>setF({...f,unit:e.target.value})} placeholder="1 kg, 500 ml"/></label>
- <label>Price (&#8377;)<input type="number" min="1" step="1" value={f.price} onChange={e=>setF({...f,price:e.target.value})} required/></label>
- <label>Direct image URL
-  <input type="url" value={f.image||''} onChange={e=>setF({...f,image:e.target.value})} placeholder="https://example.com/product.jpg" required/>
-  <small className="hint">Direct image URL paste karein. Google Drive share link bhi supported hai, agar image public access mein hai.</small>
- </label>
- <div style={{margin:'10px 0 16px',padding:12,border:'1px solid #dce6df',borderRadius:12,maxWidth:260}}>
-  <b style={{display:'block',marginBottom:8}}>Live image preview</b>
-  {preview&&!imageError
-   ? <img key={preview} src={preview} alt="Product preview" loading="eager" referrerPolicy="no-referrer" onError={()=>setImageError(true)} style={{display:'block',width:'100%',height:170,objectFit:'contain',background:'#f5f5f5',borderRadius:8}}/>
-   : <div style={{height:110,display:'grid',placeItems:'center',background:'#f5f5f5',borderRadius:8,color:'#777',fontSize:13,textAlign:'center',padding:8}}>
-      {imageError?'Image load nahi hui. Direct image URL aur public access check karein.':'Image URL paste karein.'}
-     </div>
-  }
- </div>
+ <label>Price (₹)<input type="number" min="1" step="1" value={f.price} onChange={e=>setF({...f,price:e.target.value})} required/></label>
+ <label>Original image URL<input type="url" value={f.image} onChange={e=>setF({...f,image:e.target.value})} placeholder="https://..." required/><small className="hint">Product save karne ke baad Photo button se apni HD photo upload kar sakte hain.</small></label>
  <div className="form-actions"><button className="btn" disabled={busy}>{busy?'Saving...':'Save product'}</button><button type="button" className="link" onClick={onCancel}>Cancel</button></div>
  </form>;
 }
-function ProductPhoto({product,className='',loading='lazy',style}){
- const src=resolveImageUrl(product?.image||product?.originalImage);
- const [failed,setFailed]=useState(!src);
- useEffect(()=>setFailed(!src),[src]);
- if(!src||failed){
-  const group=NAV.find(([name])=>inGroup(product,name));
-  return <div className={`product-photo-fallback ${className}`} style={style} role="img" aria-label={`${product?.name||'Product'} image`}>
-   <Pic k={group?.[1]||'basket'} icon="bag" s={32}/>
-  </div>;
- }
- return <img className={className} src={src} alt={product?.name||'Product'} loading={loading} decoding="async" fetchPriority={loading==='eager'?'high':'auto'} onError={()=>setFailed(true)} style={style}/>;
-}
-function Orders({user,reload,adminRows,adminLoading=false}){
- const [customerRows,setCustomerRows]=useState(null),[err,setErr]=useState(''),[customerLoading,setCustomerLoading]=useState(true);
- const isAdmin=user.role==='admin';
- const rows=isAdmin?adminRows:customerRows;
- const loading=isAdmin?adminLoading:customerLoading;
- const load=async()=>{
-  if(isAdmin){await reload?.();return;}
-  setCustomerLoading(true);
-  setErr('');
-  try{
-   const data=await api('/orders');
-   setCustomerRows(Array.isArray(data)?data:[]);
-  }catch(e){setErr(e.message||'Orders load nahi ho paaye.');}
-  finally{setCustomerLoading(false);}
- };
- useEffect(()=>{if(!isAdmin)load()},[isAdmin]);
+function Orders({user,riders=[],reload}){
+ const [rows,setRows]=useState(null),[err,setErr]=useState('');
+ const load=()=>api('/orders').then(setRows).catch(e=>setErr(e.message));
+ useEffect(()=>{load()},[]);
  const cancelOrder=async o=>{
   const choice=window.prompt('Cancellation reason select karein:\n1 = Ordered by mistake\n2 = Want to change the order\n3 = Other reason','1');
   if(choice===null)return;
@@ -367,63 +246,128 @@ function Orders({user,reload,adminRows,adminLoading=false}){
   try{
    const result=await api(`/orders/${o.id}/cancel`,'POST',{reason});
    await load();
-   const phone='8005711525';
+   const phone=String(result.riderPhone||o.rider_phone||'8005711525').replace(/\D/g,'');
    const message=[
     'SHOPEASY - ORDER CANCELLATION',
     `Order Number: #${o.id}`,
     `Customer: ${user?.name||user?.phone||'Customer'}`,
     `Reason: ${reason}`,
     'This order cancellation is recorded in the ShopEasy app.',
-    'Please note that this order has been cancelled.'
+    'Please confirm and do not deliver this order.'
    ].join('\n');
    toast(result.message||'Cancellation recorded. WhatsApp khul raha hai.');
-   window.location.href='https://wa.me/'+(phone.startsWith('91')?phone:'91'+phone)+ '?text='+encodeURIComponent(message);
+   window.location.href='whatsapp://send?phone='+(phone.startsWith('91')?phone:'91'+phone)+'&text='+encodeURIComponent(message);
   }catch(e){setErr(e.message||'Order cancel nahi hua.');}
  };
- const deleteOrder=async order=>{
-  if(!window.confirm(`Order #${order.id} delete karein?`))return;
-  setErr('');
-  try{
-   await api(`/orders/${order.id}`,'DELETE');
-   if(isAdmin)await reload?.();
-   else await load();
-  }catch(e){setErr(e.message||'Order delete nahi ho saka.');}
- };
- if(loading&&rows===null)return <p className="empty">Orders load ho rahe hain...</p>;
- if(rows===null)return <div className="orders"><p className="error" role="alert">{err}</p><button className="btn" onClick={load}>Retry</button></div>;
- if(!rows.length)return <div className="orders">{err&&<p className="error" role="alert">{err}</p>}{!err&&<p className="empty">Abhi koi order nahi hai.</p>}</div>;
- return <div className="orders">{err&&<p className="error" role="alert">{err}</p>}{rows.map(o=><article className="order" key={o.id}>
+ if(!rows)return <p className="empty">{err||'Loading orders...'}</p>;
+ if(!rows.length)return <p className="empty">Abhi koi order nahi hai.</p>;
+ return <div className="orders">{err&&<p className="error">{err}</p>}{rows.map(o=><article className="order" key={o.id}>
  <header><b>Order #{o.id}</b><span>{new Date(o.created).toLocaleString('en-IN')}</span></header>
  {user.role==='admin'&&<p className="meta">{o.name||o.account_name} - {o.phone}<br/>{o.address}</p>}
- <ul>{(Array.isArray(o.items)?o.items:[]).map((i,index)=><li key={`${i.id||i.name||'item'}-${index}`}><span>{i.name||i.product?.name||'Product'}{i.unit||i.product?.unit ? ` · ${i.unit||i.product?.unit}` : ''} - Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
- {user.role==='customer'&&<p className="meta">{String(o.status).toLowerCase()==='placed'?'Items are placed. Your order has been placed. Please wait for confirmation.':String(o.status).toLowerCase()==='assigned'?'Your order is confirmed. Please keep your phone available.':String(o.status).toLowerCase()==='picked_up'?'Your order is on the way. Please keep your phone available.':String(o.status).toLowerCase()==='delivered'?'Order delivered successfully. Thank you for shopping with ShopEasy!':String(o.status).toLowerCase()==='cancelled'?`Order cancelled. Reason: ${o.cancellation_reason||'Not specified'}`:'Order status: '+o.status}</p>}
- <footer><span>{o.payment||'COD'} - {o.payment_status||'pending'} - <strong className={`order-status status-${String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}`}>{String(o.status||'placed').replace(/_/g,' ')}</strong></span><b>{rupee(o.total)}</b>
+ <ul>{o.items.map((i,index)=><li key={`${i.id}-${index}`}><span>{i.name}{i.unit||i.product?.unit ? ` · ${i.unit||i.product?.unit}` : ""} · Qty: {i.qty??1}</span><span>{rupee(Number(i.price??i.product?.price??0)*Number(i.qty??1))}</span></li>)}</ul>
+ {user.role==='customer'&&<p className="meta">{String(o.status).toLowerCase()==='placed'?'Items are placed. Please wait for a delivery partner to accept the order.':String(o.status).toLowerCase()==='assigned'?'Delivery partner accepted your order. Please wait for the delivery partner to call.':String(o.status).toLowerCase()==='picked_up'?'Your order is on the way. Please keep your phone available.':String(o.status).toLowerCase()==='delivered'?'Order delivered successfully. Thank you for shopping with ShopEasy!':String(o.status).toLowerCase()==='cancelled'?`Order cancelled. Reason: ${o.cancellation_reason||'Not specified'}`:'Order status: '+o.status}</p>}
+ <footer><span>{o.payment} - {o.payment_status} - {o.status}</span><b>{rupee(o.total)}</b>
  {user.role==='customer'&&['placed','assigned'].includes(String(o.status).toLowerCase())&&<button className="link danger" onClick={()=>cancelOrder(o)}>Cancel Order</button>}
  {String(o.status).toLowerCase()==='cancelled'&&<span className="meta">Cancelled {o.cancelled_at?new Date(o.cancelled_at).toLocaleString('en-IN'):''}</span>}
- {user.role==='admin'&&<button className="link danger" onClick={()=>deleteOrder(o)}>Delete</button>}
+ {user.role==='admin'&&<><select aria-label={`Update order #${o.id} status`} value={o.status||'placed'} onChange={async e=>{try{await api(`/admin/orders/${o.id}/status`,'PATCH',{status:e.target.value});await load();reload?.()}catch(x){setErr(x.message)}}}><option value="placed">Placed</option><option value="assigned">Assigned</option><option value="picked_up">Picked up</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option><option value="closed">Closed</option></select><select aria-label="Assign rider" defaultValue={o.rider_id||''} onChange={async e=>{if(e.target.value){try{await api(`/admin/orders/${o.id}/assign`,'POST',{riderId:Number(e.target.value)});load()}catch(x){setErr(x.message)}}}}><option value="">Assign rider</option>{riders.filter(r=>r.active).map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select><button className="link danger" onClick={async()=>{if(confirm('Order delete karein?')){await api('/orders/'+o.id,'DELETE');load();reload?.()}}}>Delete</button></>}
  </footer></article>)}</div>;
 }
-
-function Admin({products,onRefresh}){
+function Admin({products,onRefresh,riders,setRiders}){
  const [edit,setEdit]=useState(null),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[photoBusy,setPhotoBusy]=useState('');
+ const [rider,setRider]=useState({name:'',phone:'',password:'',photo:''});
  const [tab,setTab]=useState('dashboard');
  const [orders,setOrders]=useState([]);
  const [ordersBusy,setOrdersBusy]=useState(false);
+ const [alertOrders,setAlertOrders]=useState([]),[alertsEnabled,setAlertsEnabled]=useState(()=>localStorage.getItem('shopeasy-admin-alerts-enabled')==='true');
+ const alertsEnabledRef=useRef(alertsEnabled);
+ alertsEnabledRef.current=alertsEnabled;
+ const seenOrderIds=useRef(null),audioContext=useRef(null);
  const [expense,setExpense]=useState('');
- const [expenses,setExpenses]=useState(()=>{try{return JSON.parse(safeStorageGet('shopeasy-admin-expenses')||'[]')}catch{return[]}});
- const [upiId,setUpiId]=useState(()=>safeStorageGet('shopeasy-upi-id')||'');
- const [upiName,setUpiName]=useState(()=>safeStorageGet('shopeasy-upi-name')||'ShopEasy');
+ const [expenses,setExpenses]=useState(()=>{try{return JSON.parse(localStorage.getItem('shopeasy-admin-expenses')||'[]')}catch{return[]}});
+ const [upiId,setUpiId]=useState(()=>localStorage.getItem('shopeasy-upi-id')||'');
+ const [upiName,setUpiName]=useState(()=>localStorage.getItem('shopeasy-upi-name')||'ShopEasy');
  const [upiAmount,setUpiAmount]=useState('');
  const [upiSaved,setUpiSaved]=useState(false);
 
- const loadOrders=async()=>{setOrdersBusy(true);try{const data=await api('/orders');setOrders(Array.isArray(data)?data:[])}catch(e){setErr(e.message)}finally{setOrdersBusy(false)}};
- useEffect(()=>{loadOrders()},[]);
+ const downloadReceipt=async order=>{
+  const doc=new (await import('jspdf')).jsPDF();
+  let y=18;
+  doc.setFontSize(20);doc.text('ShopEasy',14,y);y+=10;
+  doc.setFontSize(15);doc.text('ORDER RECEIPT',14,y);y+=10;
+  doc.setFontSize(10);
+  const details=[
+   `Order ID: ${order.id}`,
+   `Date: ${new Date(Number(order.created)||Date.now()).toLocaleString('en-IN')}`,
+   `Customer: ${String(order.name||'Customer')}`,
+   `Phone: ${String(order.phone||'-')}`,
+   `Address: ${String(order.address||'-')}`,
+   `Status: ${String(order.status||'placed')}`
+  ];
+  details.forEach(line=>{const wrapped=doc.splitTextToSize(line,180);if(y+wrapped.length*5>278){doc.addPage();y=18}doc.text(wrapped,14,y);y+=wrapped.length*5+2});
+  y+=3;doc.text('Items',14,y);y+=7;
+  for(const item of Array.isArray(order.items)?order.items:[]){
+   const qty=Number(item.qty||1),price=Number(item.price||0);
+   const wrapped=doc.splitTextToSize(`${item.name||'Item'} x ${qty} - Rs. ${(price*qty).toFixed(2)}`,180);
+   if(y+wrapped.length*5>278){doc.addPage();y=18}
+   doc.text(wrapped,14,y);y+=wrapped.length*5+2;
+  }
+  y+=5;
+  for(const line of [`Subtotal: Rs. ${Number(order.subtotal||0).toFixed(2)}`,`Delivery fee: Rs. ${Number(order.fee||0).toFixed(2)}`,`Total: Rs. ${Number(order.total||0).toFixed(2)}`]){
+   if(y>278){doc.addPage();y=18}doc.text(line,14,y);y+=7;
+  }
+  doc.save(`ShopEasy-Order-${order.id}.pdf`);
+ };
+ const notifyNewOrder=order=>{
+  if(!alertsEnabledRef.current)return;
+  if('Notification' in window&&Notification.permission==='granted'){
+   new Notification(`New ShopEasy order #${order.id}`,{body:`${order.name||'Customer'} · ${rupee(order.total)} · ${order.status||'placed'}`});
+  }
+  const context=audioContext.current;
+  if(context?.state==='running'){
+   const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime;
+   oscillator.frequency.value=880;gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.12,now+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.32);
+   oscillator.connect(gain);gain.connect(context.destination);oscillator.start(now);oscillator.stop(now+0.34);
+  }
+ };
+ const loadOrders=async({silent=false}={})=>{
+  if(!silent)setOrdersBusy(true);
+  try{
+   const result=await api('/orders'),data=Array.isArray(result)?result:[];
+   setOrders(data);
+   setAlertOrders(data.filter(order=>!['picked_up','delivered','cancelled','closed'].includes(String(order.status||'').toLowerCase())));
+   if(seenOrderIds.current===null)seenOrderIds.current=new Set(data.map(order=>String(order.id)));
+   else data.forEach(order=>{
+    const id=String(order.id);
+    if(!seenOrderIds.current.has(id)){seenOrderIds.current.add(id);notifyNewOrder(order)}
+   });
+  }catch(e){if(!silent)setErr(e.message)}finally{if(!silent)setOrdersBusy(false)}
+ };
+ useEffect(()=>{loadOrders();const interval=setInterval(()=>loadOrders({silent:true}),8000);return()=>clearInterval(interval)},[]);
+ const enableAlerts=async()=>{
+  if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(AudioContextClass){
+   if(!audioContext.current)audioContext.current=new AudioContextClass();
+   await audioContext.current.resume();
+  }
+  localStorage.setItem('shopeasy-admin-alerts-enabled','true');setAlertsEnabled(true);
+ };
+ const downloadExcel=async()=>{
+  setErr('');
+  try{
+   const response=await fetch('/api/admin/orders/export',{credentials:'same-origin'});
+   if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(body.error||'Excel export fail hua')}
+   const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');
+   link.href=url;link.download='ShopEasy-Orders.xlsx';link.click();URL.revokeObjectURL(url);
+  }catch(e){setErr(e.message)}
+ };
  const save=async f=>{setBusy(true);setErr('');try{if(edit?.id)await api('/admin/products/'+edit.id,'PUT',f);else await api('/admin/products','POST',f);setEdit(null);await onRefresh()}catch(e){setErr(e.message)}finally{setBusy(false)}};
  const photo=async(p,file)=>{if(!file)return;setPhotoBusy(p.id);setErr('');try{const blob=await downscaleJpeg(file);if(blob.size>700*1024)throw new Error('Image compress nahi hui. Chhoti image select karein.');const fd=new FormData();fd.append('photo',blob,'product.jpg');await api(`/admin/products/${p.id}/photo`,'POST',fd);await onRefresh()}catch(e){setErr(e.message)}finally{setPhotoBusy('')}};
  const resetPhoto=async p=>{try{await api(`/admin/products/${p.id}/photo`,'DELETE');await onRefresh()}catch(e){setErr(e.message)}};
- const addExpense=e=>{e.preventDefault();const amount=Number(expense);if(!Number.isFinite(amount)||amount<=0)return;const next=[{id:Date.now(),amount,created:Date.now()} ,...expenses];setExpenses(next);safeStorageSet('shopeasy-admin-expenses',JSON.stringify(next));setExpense('')};
- const removeExpense=id=>{const next=expenses.filter(x=>x.id!==id);setExpenses(next);safeStorageSet('shopeasy-admin-expenses',JSON.stringify(next))};
- const saveUpi=e=>{e.preventDefault();safeStorageSet('shopeasy-upi-id',upiId.trim());safeStorageSet('shopeasy-upi-name',upiName.trim()||'ShopEasy');setUpiSaved(true);setTimeout(()=>setUpiSaved(false),2500)};
+ const addRider=async e=>{e.preventDefault();setErr('');try{await api('/admin/riders','POST',rider);setRider({name:'',phone:'',password:'',photo:''});setRiders(await api('/admin/riders'))}catch(x){setErr(x.message)}};
+ const addExpense=e=>{e.preventDefault();const amount=Number(expense);if(!Number.isFinite(amount)||amount<=0)return;const next=[{id:Date.now(),amount,created:Date.now()} ,...expenses];setExpenses(next);localStorage.setItem('shopeasy-admin-expenses',JSON.stringify(next));setExpense('')};
+ const removeExpense=id=>{const next=expenses.filter(x=>x.id!==id);setExpenses(next);localStorage.setItem('shopeasy-admin-expenses',JSON.stringify(next))};
+ const saveUpi=e=>{e.preventDefault();localStorage.setItem('shopeasy-upi-id',upiId.trim());localStorage.setItem('shopeasy-upi-name',upiName.trim()||'ShopEasy');setUpiSaved(true);setTimeout(()=>setUpiSaved(false),2500)};
  const paidOrders=orders.filter(o=>String(o.status||'').toLowerCase()==='delivered');
  const totalOrderValue=orders.reduce((sum,o)=>sum+Number(o.total||0),0);
  const deliveredValue=paidOrders.reduce((sum,o)=>sum+Number(o.total||0),0);
@@ -431,14 +375,21 @@ function Admin({products,onRefresh}){
  const profit=deliveredValue-totalExpenses;
  const bestSellers=useMemo(()=>{const map={};orders.forEach(o=>(Array.isArray(o.items)?o.items:[]).forEach(item=>{const key=String(item.id ?? item.name ?? "unknown");if(!map[key])map[key]={name:item.name||'Product',qty:0,revenue:0};map[key].qty+=Number(item.qty||0);map[key].revenue+=Number(item.price||0)*Number(item.qty||0)}));return Object.values(map).sort((a,b)=>b.qty-a.qty).slice(0,6)},[orders]);
  const lastSeven=useMemo(()=>Array.from({length:7},(_,idx)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-idx));const next=new Date(d);next.setDate(next.getDate()+1);const list=orders.filter(o=>{const t=Number(o.created||0);return t>=d.getTime()&&t<next.getTime()});return {label:d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),orders:list.length,sales:list.reduce((sum,o)=>sum+Number(o.total||0),0)}}),[orders]);
- const maxSales=Math.max(1,...lastSeven.map(d=>d.sales));
+ const orderStatusData=useMemo(()=>{
+  const labels={placed:'Placed',assigned:'Assigned',picked_up:'Picked up',delivered:'Delivered',cancelled:'Cancelled',closed:'Closed'};
+  const counts=new Map();
+  orders.forEach(order=>{const status=String(order.status||'placed').toLowerCase();const label=labels[status]||status;counts.set(label,(counts.get(label)||0)+1)});
+  return Array.from(counts,([name,value])=>({name,value}));
+ },[orders]);
  const qrValue=upiId.trim()?`upi://pay?pa=${encodeURIComponent(upiId.trim())}&pn=${encodeURIComponent(upiName.trim()||'ShopEasy')}${upiAmount&&Number(upiAmount)>0?`&am=${encodeURIComponent(Number(upiAmount).toFixed(2))}`:''}&cu=INR`:'';
  return <section className="admin-panel">
-  <div className="admin-dashboard-head"><div><p className="admin-eyebrow">SHOPEASY CONTROL CENTER</p><h1>Admin Dashboard</h1><p className="admin-subtitle">Store performance, products aur orders ek jagah.</p></div><button type="button" className="btn" onClick={()=>{onRefresh();loadOrders()}} disabled={ordersBusy}>{ordersBusy?'Refreshing...':'Refresh data'}</button></div>
+  <div className="admin-dashboard-head"><div><p className="admin-eyebrow">SHOPEASY CONTROL CENTER</p><h1>Admin Dashboard</h1><p className="admin-subtitle">Store performance, orders aur delivery operations ek jagah.</p></div><button type="button" className="btn" onClick={()=>{onRefresh();loadOrders()}} disabled={ordersBusy}>{ordersBusy?'RefreshingÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Â¢Ã¢â‚¬Å¡Ã‚Â¬Ã‚Â¦':'ÃƒÂ¢Ã¢â‚¬Ã‚Â Ã‚Â»  Refresh data'}</button></div>
+  {alertOrders.length>0&&<section className="dashboard-card" role="alert" style={{borderColor:'#d97706'}}><div className="dashboard-card-head"><div><h3>Pickup pending: {alertOrders.length}</h3><p>{alertOrders.slice(0,5).map(order=>`#${order.id} (${order.status})`).join(' · ')}</p></div><button type="button" className="btn" onClick={enableAlerts}>{alertsEnabled?'Sound on':'Enable sound & notifications'}</button></div></section>}
   <div className="tabs admin-tabs">
    <button className={tab==='dashboard'?'on':''} onClick={()=>setTab('dashboard')}>Dashboard</button>
    <button className={tab==='products'?'on':''} onClick={()=>setTab('products')}>Products ({products.length})</button>
    <button className={tab==='orders'?'on':''} onClick={()=>{setTab('orders');loadOrders()}}>Orders ({orders.length})</button>
+   <button className={tab==='riders'?'on':''} onClick={()=>setTab('riders')}>Delivery partners ({riders.length})</button>
    <button className={tab==='finance'?'on':''} onClick={()=>setTab('finance')}>Income & Expense</button>
    <button className={tab==='upi'?'on':''} onClick={()=>setTab('upi')}>UPI QR Settings</button>
   </div>
@@ -450,41 +401,41 @@ function Admin({products,onRefresh}){
     <article className="dashboard-stat stat-green"><span>Total order value</span><strong>{rupee(totalOrderValue)}</strong><small>{orders.length} total orders</small></article>
     <article className="dashboard-stat stat-blue"><span>Delivered sales</span><strong>{rupee(deliveredValue)}</strong><small>{paidOrders.length} delivered orders</small></article>
     <article className="dashboard-stat stat-orange"><span>Products</span><strong>{products.length}</strong><small>In your catalogue</small></article>
+    <article className="dashboard-stat stat-purple"><span>Delivery partners</span><strong>{riders.length}</strong><small>{riders.filter(r=>r.active).length} active partners</small></article>
    </div>
    <div className="dashboard-grid">
-    <section className="dashboard-card dashboard-chart"><div className="dashboard-card-head"><div><h3>Sales & Orders</h3><p>Last 7 days - based on order creation date</p></div><button className="link" onClick={()=>{setTab('orders');loadOrders()}}>View orders &rarr;</button></div>
-     <div className="dashboard-bars">{lastSeven.map(d=><div className="dashboard-bar-col" key={d.label} title={`${d.label}: ${rupee(d.sales)} - ${d.orders} orders`}><span className="dashboard-bar-value">{rupee(d.sales)}</span><div className="dashboard-bar-track"><div className="dashboard-bar" style={{height:`${Math.max(d.sales?5:0,(d.sales/maxSales)*100)}%`}}/></div><b>{d.label}</b><small>{d.orders} orders</small></div>)}</div>
-    </section>
+    <Suspense fallback={<section className="dashboard-card dashboard-chart">Charts load ho rahe hain...</section>}><AdminDashboardCharts lastSeven={lastSeven} orderStatusData={orderStatusData} onViewOrders={()=>{setTab('orders');loadOrders()}}/></Suspense>
     <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Best-selling products</h3><p>Ranked by units in recorded orders</p></div></div>
      {bestSellers.length?<div className="dashboard-best-list">{bestSellers.map((p,i)=><div className="dashboard-best-item" key={p.name+'-'+i}><span className="dashboard-rank">{i+1}</span><div><b>{p.name}</b><small>{p.qty} units sold</small></div><strong>{rupee(p.revenue)}</strong></div>)}</div>:<p className="dashboard-empty">Orders aane ke baad best-selling products yahan dikhenge.</p>}
     </section>
    </div>
    <div className="dashboard-grid dashboard-grid-bottom">
-    <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Recent orders</h3><p>Latest orders from your store</p></div><button className="link" onClick={()=>{setTab('orders');loadOrders()}}>All orders &rarr;</button></div>
-     {orders.length?<div className="dashboard-recent">{[...orders].sort((a,b)=>Number(b.created||0)-Number(a.created||0)).slice(0,5).map(o=><div className="dashboard-recent-row" key={o.id}><div><b>Order #{o.id}</b><small>{o.name||o.phone||'Customer'} - {o.created?new Date(Number(o.created)).toLocaleDateString('en-IN'):'Date unavailable'}</small></div><span className={'dashboard-status status-'+String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}>{String(o.status||'placed').replace(/_/g,' ')}</span><strong>{rupee(o.total)}</strong></div>)}</div>:<p className="dashboard-empty">{ordersBusy?'Orders are loading...':'Abhi koi order nahi hai.'}</p>}
+    <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Recent orders</h3><p>Latest orders from your store</p></div><button className="link" onClick={()=>{setTab('orders');loadOrders()}}>All orders</button></div>
+     {orders.length?<div className="dashboard-recent">{[...orders].sort((a,b)=>Number(b.created||0)-Number(a.created||0)).slice(0,5).map(o=><div className="dashboard-recent-row" key={o.id}><div><b>Order #{o.id}</b><small>{o.name||o.phone||'Customer'} - {o.created?new Date(Number(o.created)).toLocaleDateString('en-IN'):'Date unavailable'}</small></div><span className={'dashboard-status status-'+String(o.status||'placed').toLowerCase().replace(/[^a-z0-9_-]/g,'')}>{o.status||'placed'}</span><strong>{rupee(o.total)}</strong></div>)}</div>:<p className="dashboard-empty">{ordersBusy?'Orders load ho rahe hainÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Â¢Ã¢â‚¬Å¡Ã‚Â¬Ã‚Â¦':'Abhi koi order nahi hai.'}</p>}
     </section>
     <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Quick actions</h3><p>Common store management tasks</p></div></div>
-     <div className="dashboard-quick-actions"><button onClick={()=>{setEdit({});setTab('products')}}><span>+</span><div><b>Add product</b><small>Catalogue mein naya product add karein</small></div></button><button onClick={()=>setTab('finance')}><span>&#8377;</span><div><b>Record expense</b><small>Store expense aur profit dekhein</small></div></button><button onClick={()=>setTab('upi')}><span>QR</span><div><b>UPI QR settings</b><small>Payment QR generate karein</small></div></button></div>
+    <div className="dashboard-quick-actions"><button onClick={()=>{setEdit({});setTab('products')}}><span><Ic n="plus" s={18}/></span><div><b>Add product</b><small>Catalogue mein naya product add karein</small></div></button><button onClick={()=>setTab('riders')}><span><Ic n="rider" s={18}/></span><div><b>Manage riders</b><small>Delivery partner add ya remove karein</small></div></button><button onClick={()=>setTab('finance')}><span>₹</span><div><b>Record expense</b><small>Store expense aur profit dekhein</small></div></button><button onClick={()=>setTab('upi')}><span><Ic n="grid" s={18}/></span><div><b>UPI QR settings</b><small>Payment QR generate karein</small></div></button></div>
     </section>
    </div>
    <p className="dashboard-disclaimer">Note: Delivered sales yahan delivered orders ke total se calculate hoti hain. Expenses browser ke is device par save hote hain. Yeh dashboard abhi accounting software ya bank reconciliation ka replacement nahi hai.</p>
   </div>}
 
   {tab==='products'&&<><div className="sechead"><h2>Manage products</h2><button className="btn" onClick={()=>setEdit({})}>+ Add product</button></div>{edit&&<ProductForm initial={edit.id?edit:null} onSave={save} onCancel={()=>setEdit(null)} busy={busy}/>}
-   <div className="admin-products">{products.map(p=><article className="admin-product" key={p.id}><ProductPhoto product={p} className="admin-product-photo"/><div className="admin-product-info"><b>{p.name}</b><span>{p.category} - {rupee(p.price)}</span><div className="admin-actions"><button className="link" onClick={()=>setEdit({...p,image:p.originalImage||p.image})}>Edit</button><label className="link upload-label">Photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>photo(p,e.target.files?.[0])} hidden/></label>{p.hasCustomImage&&<button className="link" onClick={()=>resetPhoto(p)}>Original</button>}<button className="link danger" onClick={async()=>{if(confirm(`Delete ${p.name}?`)){try{await api('/admin/products/'+p.id,'DELETE');await onRefresh()}catch(e){setErr(e.message)}}}}>Delete</button></div>{photoBusy===p.id&&<small>Uploading photo...</small>}</div></article>)}</div>
+   <div className="admin-products">{products.map(p=><article className="admin-product" key={p.id}><img src={p.image||p.originalImage} alt={p.name}/><div className="admin-product-info"><b>{p.name}</b><span>{p.category} - {rupee(p.price)}</span><div className="admin-actions"><button className="link" onClick={()=>setEdit({...p,image:p.originalImage||p.image})}>Edit</button><label className="link upload-label">Photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>photo(p,e.target.files?.[0])} hidden/></label>{p.hasCustomImage&&<button className="link" onClick={()=>resetPhoto(p)}>Original</button>}<button className="link danger" onClick={async()=>{if(confirm(`Delete ${p.name}?`)){try{await api('/admin/products/'+p.id,'DELETE');await onRefresh()}catch(e){setErr(e.message)}}}}>Delete</button></div>{photoBusy===p.id&&<small>Uploading photoÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Â¢Ã¢â‚¬Å¡Ã‚Â¬Ã‚Â¦</small>}</div></article>)}</div>
   </>}
 
-  {tab==='orders'&&<><div className="sechead"><h2>Order management</h2><button className="btn" onClick={loadOrders} disabled={ordersBusy}>{ordersBusy?'Loading...':'Refresh orders'}</button></div>{ordersBusy&&!orders.length?<p className="empty">Orders are loading...</p>:<Orders user={{role:'admin'}} adminRows={orders} adminLoading={ordersBusy} reload={loadOrders}/>}</>}
+  {tab==='orders'&&<><div className="sechead"><h2>Order management</h2><div><button className="btn" onClick={downloadExcel}>Download Excel</button><button className="btn" onClick={loadOrders} disabled={ordersBusy}>{ordersBusy?'Loading...':'Refresh orders'}</button></div></div>{ordersBusy&&!orders.length?<p className="empty">Orders load ho rahe hain...</p>:<Orders user={{role:'admin'}} riders={riders} reload={()=>{onRefresh();loadOrders()}}/>}</>}
 
+  {tab==='riders'&&<><h2>Add delivery partner</h2><form className="admin-form" onSubmit={addRider}><label>Name<input value={rider.name} onChange={e=>setRider({...rider,name:e.target.value})} required/></label><label>Phone<input inputMode="numeric" maxLength={10} value={rider.phone} onChange={e=>setRider({...rider,phone:e.target.value})} required/></label><label>Initial password (8+ chars)<input type="password" minLength={8} value={rider.password} onChange={e=>setRider({...rider,password:e.target.value})} required/></label><label>Photo URL (optional)<input type="url" value={rider.photo} onChange={e=>setRider({...rider,photo:e.target.value})}/></label><button className="btn">Add rider</button></form><div className="admin-products">{riders.map(r=><article className="admin-product" key={r.id}>{r.photo?<img src={r.photo} alt={r.name}/>:<span className="rider-ph"><Ic n="rider" s={34}/></span>}<div className="admin-product-info"><b>{r.name}</b><span>{r.phone} - {r.active?'Active':'Inactive'}</span><button className="link danger" onClick={async()=>{if(confirm('Rider remove karein?')){try{await api('/admin/riders/'+r.id,'DELETE');setRiders(await api('/admin/riders'))}catch(e){setErr(e.message)}}}}>Remove rider</button></div></article>)}</div></>}
 
   {tab==='finance'&&<div className="admin-finance"><div className="sechead"><div><h2>Income & Expense</h2><p className="admin-subtitle">Delivered order value minus manually recorded expenses.</p></div></div>
    <div className="dashboard-cards finance-cards"><article className="dashboard-stat stat-green"><span>Delivered sales</span><strong>{rupee(deliveredValue)}</strong><small>{paidOrders.length} delivered orders</small></article><article className="dashboard-stat stat-orange"><span>Total expenses</span><strong>{rupee(totalExpenses)}</strong><small>{expenses.length} entries saved on this device</small></article><article className={'dashboard-stat '+(profit>=0?'stat-blue':'stat-red')}><span>Estimated balance</span><strong>{rupee(profit)}</strong><small>Sales minus listed expenses</small></article></div>
-   <section className="dashboard-card finance-entry"><h3>Add expense</h3><form className="admin-expense-form" onSubmit={addExpense}><label>Expense amount (?)<input type="number" min="1" step="0.01" value={expense} onChange={e=>setExpense(e.target.value)} placeholder="e.g. 500" required/></label><button className="btn">Save expense</button></form><p className="hint">Expense entries local browser storage mein save hoti hain, server ya doosre devices par sync nahi hoti.</p></section>
+   <section className="dashboard-card finance-entry"><h3>Add expense</h3><form className="admin-expense-form" onSubmit={addExpense}><label>Expense amount (₹)<input type="number" min="1" step="0.01" value={expense} onChange={e=>setExpense(e.target.value)} placeholder="e.g. 500" required/></label><button className="btn">Save expense</button></form><p className="hint">Expense entries local browser storage mein save hoti hain, server ya doosre devices par sync nahi hoti.</p></section>
    <section className="dashboard-card"><div className="dashboard-card-head"><div><h3>Expense history</h3><p>Newest entries first</p></div></div>{expenses.length?<div className="dashboard-recent">{expenses.map(x=><div className="dashboard-recent-row" key={x.id}><div><b>Store expense</b><small>{new Date(x.created).toLocaleString('en-IN')}</small></div><strong>{rupee(x.amount)}</strong><button className="link danger" onClick={()=>removeExpense(x.id)}>Remove</button></div>)}</div>:<p className="dashboard-empty">Abhi koi expense record nahi hai.</p>}</section>
   </div>}
 
   {tab==='upi'&&<div className="admin-upi"><div className="sechead"><div><h2>UPI QR Settings</h2><p className="admin-subtitle">Customer payment ke liye UPI QR banayein.</p></div></div>
-   <div className="dashboard-grid"><section className="dashboard-card"><h3>Payment details</h3><form className="admin-form" onSubmit={saveUpi}><label>UPI ID / VPA<input value={upiId} onChange={e=>setUpiId(e.target.value)} placeholder="yourname@bank" required pattern="[A-Za-z0-9._-]+@[A-Za-z0-9.-]+" title="Valid UPI ID daalein, jaise name@bank"/></label><label>Payee name<input value={upiName} onChange={e=>setUpiName(e.target.value)} placeholder="ShopEasy" maxLength={60} required/></label><label>Optional payment amount (?)<input type="number" min="1" step="0.01" value={upiAmount} onChange={e=>setUpiAmount(e.target.value)} placeholder="Blank = customer enters amount"/></label><button className="btn">Save UPI settings</button>{upiSaved&&<p className="success">UPI settings is browser mein save ho gayi.</p>}</form><p className="hint">Settings isi browser ke local storage mein save hoti hain. Isse backend payment gateway ya checkout automatically configure nahi hota.</p></section>
+   <div className="dashboard-grid"><section className="dashboard-card"><h3>Payment details</h3><form className="admin-form" onSubmit={saveUpi}><label>UPI ID / VPA<input value={upiId} onChange={e=>setUpiId(e.target.value)} placeholder="yourname@bank" required pattern="[A-Za-z0-9._-]+@[A-Za-z0-9.-]+" title="Valid UPI ID daalein, jaise name@bank"/></label><label>Payee name<input value={upiName} onChange={e=>setUpiName(e.target.value)} placeholder="ShopEasy" maxLength={60} required/></label><label>Optional payment amount (₹)<input type="number" min="1" step="0.01" value={upiAmount} onChange={e=>setUpiAmount(e.target.value)} placeholder="Blank = customer enters amount"/></label><button className="btn">Save UPI settings</button>{upiSaved&&<p className="success">UPI settings is browser mein save ho gayi.</p>}</form><p className="hint">Settings isi browser ke local storage mein save hoti hain. Isse backend payment gateway ya checkout automatically configure nahi hota.</p></section>
     <section className="dashboard-card upi-preview"><h3>QR preview</h3>{qrValue?<><div className="upi-qr-wrap"><img alt="UPI payment QR code" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(qrValue)}`}/></div><b>{upiName||'ShopEasy'}</b><p>{upiId}</p>{upiAmount&&Number(upiAmount)>0&&<strong>{rupee(upiAmount)}</strong>}<button className="btn" type="button" onClick={()=>window.open(`https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=${encodeURIComponent(qrValue)}`,'_blank','noopener,noreferrer')}>Open high-resolution QR</button></>:<p className="dashboard-empty">QR dekhne ke liye valid UPI ID enter karein.</p>}</section>
    </div>
   </div>}
@@ -516,10 +467,10 @@ const MGROUPS=[
  ['Fashion & More',['Fashion & Accessories','Automotive & Hardware','Toys & Games','Books & More']]
 ];
 const BAN_BG=['linear-gradient(120deg,#4a0d1e,#a3202f 55%,#d9661c)','linear-gradient(120deg,#5a1a05,#b4440c 55%,#eb9a2e)','linear-gradient(120deg,#3d1a52,#7a2e7e 55%,#d0562f)','linear-gradient(120deg,#0a4626,#0e6a38 55%,#34a063)','linear-gradient(120deg,#7a3a06,#c8710e 60%,#f0b23c)','linear-gradient(120deg,#0b3d6b,#1c6bb5 60%,#4aa3e0)'];
-const BANNERS=[...SLIDES.map(s=>({t:s.title,e:s.eyebrow,off:s.off,g:s.g,f:s.f,k:s.k,serviceKind:s.serviceKind,image:s.image})),...SIDE_A.map(s=>({t:s.t,e:s.sub,off:s.off,g:s.g,f:s.f,k:s.k})),...SIDE_B.map(s=>({t:s.t,e:s.sub,off:s.off,g:s.g,f:s.f,k:s.k}))];
+const BANNERS=[...SLIDES.map(s=>({t:s.title,e:s.eyebrow,off:s.off,g:s.g,f:s.f,k:s.k})),...SIDE_A.map(s=>({t:s.t,e:s.sub,off:s.off,g:s.g,f:s.f,k:s.k})),...SIDE_B.map(s=>({t:s.t,e:s.sub,off:s.off,g:s.g,f:s.f,k:s.k}))];
 
 function MobileApp(P){
- const {products,loading,q,onSearch,setQ,cart,add,lines,subtotal,count,user,view,setView,special,logout,setAuth,cartOpen,setCartOpen,dark,setDark,best,gi,searchResults,overlays}=P;
+ const {products,loading,q,onSearch,setQ,cart,add,lines,subtotal,count,user,view,setView,special,logout,setAuth,cartOpen,setCartOpen,dark,setDark,best,gi,overlays}=P;
  const [tab,setTab]=useState('home'),[mcat,setMcat]=useState(null),[dealCat,setDealCat]=useState('All'),[sOpen,setSOpen]=useState(false),[acct,setAcct]=useState(false),[bi,setBi]=useState(0);
  const ban=useRef(null),sref=useRef(null);
  useEffect(()=>{document.body.classList.add('m-body');return()=>document.body.classList.remove('m-body')},[]);
@@ -531,10 +482,10 @@ function MobileApp(P){
  const toTab=t=>{setView('shop');setQ('');setSOpen(false);setTab(t);if(t!=='cats')setMcat(null);top()};
  const openCat=n=>{setView('shop');setQ('');setSOpen(false);setTab('cats');setMcat(n);top()};
  const closeSearch=()=>{setSOpen(false);setQ('')};
- const dealsAll=useMemo(()=>products.filter(p=>offPct(p)>0),[products]);
+ const dealsAll=useMemo(()=>{const d=products.filter(p=>offPct(p)>0);return d.length?d:products},[products]);
 
  const card=p=>{const off=offPct(p),n=cart[p.id]||0;return <article className="mpc" key={p.id}>
-  <div className="mpc-img"><ProductPhoto product={p} className="mobile-product-photo"/>
+  <div className="mpc-img"><img src={p.image||p.originalImage} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>
    {n?<div className="mstep"><button aria-label="Decrease" onClick={()=>add(p.id,-1)}>-</button><span>{n}</span><button aria-label="Increase" onClick={()=>add(p.id,1)}>+</button></div>
    :<button className="madd" aria-label={'Add '+p.name} onClick={()=>add(p.id,1)}><Ic n="plus" s={18}/></button>}
   </div>
@@ -554,24 +505,23 @@ function MobileApp(P){
 
  /* ----- header + body ----- */
  let head,body;
- const titles={orders:'My orders',admin:'Admin',services:'Special Services',serviceAdmin:'Service Requests'};
+ const titles={orders:'My orders',admin:'Admin',rider:'Delivery partner'};
  if(special){
   head=<header className="mh"><button aria-label="Back" onClick={()=>setView('shop')}><Ic n="chevL" s={22}/></button><div className="mh-t"><b>{titles[view]||'ShopEasy'}</b></div></header>;
   body=<main className="plain m-plain">{special}</main>;
  }else if(sOpen){
-  const res=searchResults;
+  const res=q.trim()?products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q.trim().toLowerCase())):null;
   head=<header className="mh"><button aria-label="Back" onClick={closeSearch}><Ic n="chevL" s={22}/></button><input ref={sref} className="msearch" type="search" value={q} onChange={onSearch} placeholder="Search for products, brands and more" aria-label="Search products" autoComplete="off"/></header>;
   body=<main className="msr">{!res?<p className="mhint">Product ya brand ka naam likhein</p>:res.length?<div className="mgrid">{res.map(card)}</div>:<p className="mhint">Koi product nahi mila.</p>}</main>;
  }else{
-  const right=<div className="mh-r" style={{display:"flex",alignItems:"center",justifyContent:"flex-end",gap:"10px",flexShrink:0,minWidth:"fit-content"}}><button aria-label="Search" style={{flex:"0 0 38px",width:"38px",minWidth:"38px",display:"flex",alignItems:"center",justifyContent:"center"}} onClick={()=>setSOpen(true)}><Ic n="search" s={22}/></button>{!user && tab==='home'
-  ? <button type="button" aria-label="Login" onClick={()=>setAuth(true)} style={{flex:'0 0 68px',width:'68px',minWidth:'68px',maxWidth:'68px',boxSizing:'border-box',padding:'9px 8px',display:'inline-flex',alignItems:'center',justifyContent:'center',borderRadius:'20px',border:'none',background:'#16a34a',color:'#fff',fontWeight:700,fontSize:'14px',whiteSpace:'nowrap',overflow:'visible',cursor:'pointer'}}>Login</button>
-  : <button aria-label="Account" onClick={()=>setAcct(true)}><Ic n="user" s={22}/></button>}</div>;
+  const right=<div className="mh-r"><button aria-label="Search" onClick={()=>setSOpen(true)}><Ic n="search" s={22}/></button><button aria-label="Account" onClick={()=>setAcct(true)}><Ic n="user" s={22}/></button></div>;
   if(tab==='home'){
-   head=<header className="mh"><div className="mh-t"><div style={{display:"flex",alignItems:"center",gap:"7px"}}><img src="/shopeasy-logo.png" alt="ShopEasy Logo" style={{width:"47px",height:"47px",objectFit:"contain",flexShrink:0}}/><div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"center",gap:"2px"}}><b>ShopEasy</b><small style={{display:"flex",alignItems:"center",gap:"4px",margin:0,fontSize:"10px",lineHeight:"1.3",whiteSpace:"nowrap"}}><Ic n="bolt" s={11}/>10 MINS delivery - Merta Road</small></div></div></div>{right}</header>;
+   head=<header className="mh"><div className="mh-t"><b>ShopEasy</b><small><Ic n="bolt" s={11}/>10 MINS delivery - Merta Road</small></div>{right}</header>;
    body=<main>
     {!!products.length&&<><div className="mban" ref={ban} onScroll={e=>{const el=e.currentTarget,w=el.firstChild?el.firstChild.offsetWidth+10:1;setBi(Math.round(el.scrollLeft/w))}}>
-     {BANNERS.map((b,i)=><button key={b.t} className={'mb'+(b.serviceKind?' mb-service':'')} style={{background:BAN_BG[i%BAN_BG.length]}} onClick={()=>b.serviceKind?P.openService(b.serviceKind):openCat(b.g)}>
-      {b.image?<img className="mb-service-img" src={b.image} alt={b.t} style={{display:"block",width:"100%",height:"100%",minHeight:150,objectFit:"cover"}}/>:<><span className="mb-t"><em>{b.e}</em><b>{b.t}</b><strong>{b.off}</strong><i>Shop Now</i></span><span className="mb-i"><Pic f={b.f} k={b.k} x={gi(b.g)}/></span></>}</button>)}
+     {BANNERS.map((b,i)=><button key={b.t} className="mb" style={{background:BAN_BG[i%BAN_BG.length]}} onClick={()=>openCat(b.g)}>
+      <span className="mb-t"><em>{b.e}</em><b>{b.t}</b><strong>{b.off}</strong><i>Shop Now</i></span>
+      <span className="mb-i"><Pic f={b.f} k={b.k} x={gi(b.g)}/></span></button>)}
      </div><p className="mcount"><span>{Math.min(bi+1,BANNERS.length)}/{BANNERS.length}</span></p></>}
     <div className="mcs-row" aria-label="Categories">{NAV.map(([n,s,,bg])=><button key={n} className="mcs" onClick={()=>openCat(n)}><span style={{background:bg}}><Pic f={`cat-${s}`} k={s} x={gi(n)}/></span><b>{SHORT[n]}</b></button>)}</div>
     {loading?<p className="mhint">Products load ho rahe hain...</p>:!products.length?<p className="mhint">Product catalogue abhi khaali hai.</p>:<>
@@ -595,22 +545,14 @@ function MobileApp(P){
     @keyframes ffPulseMobile{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
   `}</style>
   <span className="ff-dot" aria-hidden="true"></span>
-  <div><strong>Fast Food ? preparation status</strong>
+  <div><strong>Fast Food â€” preparation status</strong>
   Fast food order prepare hone mein samay lag sakta hai. Delivery sirf item available hone aur order confirm hone ke baad hi possible hogi.</div>
 </div>}
 <p className="mcount-t">{items.length} items in {SHORT[mcat]}</p>{items.length?<div className="mgrid">{items.map(card)}</div>:<p className="mhint">Is category mein abhi products nahi hain.</p>}</main></div>;
   }else{
    const items=dealCat==='All'?dealsAll:dealsAll.filter(p=>inGroup(p,dealCat));
-const allItems=dealCat==='All'?products:products.filter(p=>inGroup(p,dealCat));
    head=<header className="mh"><div className="mh-t"><b>Top Deals</b><small className="sub">{dealsAll.length} items</small></div>{right}</header>;
-   body=<div className="mlist deals-list">{navSide(dealCat,setDealCat,true)}<main className="mmain"><p className="mcount-t">Showing {items.length} discounted deals and {allItems.length} products in {dealCat==='All'?'All Deals':SHORT[dealCat]}</p><section className="deals-group">
-<h3 style={{margin:"18px 0 12px"}}>Discounted Deals ({items.length})</h3>
-{items.length?<div className="mgrid">{items.map(card)}</div>:<p className="mhint">Is category mein abhi discounted deals nahi hain.</p>}
-</section>
-<section className="deals-group">
-<h3 style={{margin:"24px 0 12px"}}>All Products ({allItems.length})</h3>
-{allItems.length?<div className="mgrid">{allItems.map(card)}</div>:<p className="mhint">Is category mein abhi products nahi hain.</p>}
-</section></main></div>;
+   body=<div className="mlist">{navSide(dealCat,setDealCat,true)}<main className="mmain"><p className="mcount-t">{items.length} items in {dealCat==='All'?'All Deals':SHORT[dealCat]}</p>{items.length?<div className="mgrid">{items.map(card)}</div>:<p className="mhint">Is category mein abhi deals nahi hain.</p>}</main></div>;
   }
  }
 
@@ -624,8 +566,9 @@ const allItems=dealCat==='All'?products:products.filter(p=>inGroup(p,dealCat));
   {acct&&<div className="moverlay" onClick={()=>setAcct(false)}><div className="msheet" onClick={e=>e.stopPropagation()} role="dialog" aria-label="Account">
    <h3>{user?user.name||'My account':'Welcome to ShopEasy'}</h3>
    {!user&&<button className="mb-primary" onClick={()=>{setAcct(false);setAuth(true)}}>Login / Sign up</button>}
-   {user?.role==='customer'&&<><button onClick={()=>{setAcct(false);setView('orders')}}>My orders</button><button onClick={()=>{setAcct(false);setView('services')}}>Train / Gas Services</button></>}
-   {user?.role==='admin'&&<><button onClick={()=>{setAcct(false);setView('admin')}}>Admin dashboard</button><button onClick={()=>{setAcct(false);setView('serviceAdmin')}}>Special service requests</button></>}
+   {user?.role==='customer'&&<button onClick={()=>{setAcct(false);setView('orders')}}>My orders</button>}
+   {user?.role==='admin'&&<button onClick={()=>{setAcct(false);setView('admin')}}>Admin dashboard</button>}
+   {user?.role==='rider'&&<button onClick={()=>{setAcct(false);setView('rider')}}>Delivery orders</button>}
    <button onClick={()=>setDark(!dark)}>{dark?'Light mode':'Dark mode'}</button>
    {user&&<button className="mdanger" onClick={()=>{setAcct(false);logout()}}>Logout</button>}
   </div></div>}
@@ -633,278 +576,17 @@ const allItems=dealCat==='All'?products:products.filter(p=>inGroup(p,dealCat));
  </div>;
 }
 
-
-function ServiceCenter({ user, toast, initialKind='train-food', onLoginRequired }) {
- const [kind,setKind]=useState(initialKind);
- const [busy,setBusy]=useState(false),[error,setError]=useState('');
- const [mine,setMine]=useState([]);
- const [form,setForm]=useState({name:user?.name||'',phone:user?.phone||'',trainNo:'',trainName:'',departure:'',leadMinutes:'30',pnr:'',coach:'',seat:'',items:'',senderName:'',senderPhone:'',receiverName:'',receiverPhone:'',parcelType:'',parcelDescription:'',gasDay:'',gasLocation:'',gasAddress:'',gasService:'route'});
- const schedule=[
-  ['Monday','Holiday'],['Tuesday','100 Gate'],['Wednesday','Near Baiyansa Temple'],
-  ['Thursday','Senior Secondary School'],['Friday','Near Baiyansa Temple'],
-  ['Saturday','Senior Secondary School'],['Sunday','Badaliya Bera']
- ];
- const load=async()=>{try{const d=await api('/services/mine');setMine(Array.isArray(d)?d:[])}catch(e){setError(e.message)}};
- useEffect(()=>{if(user?.role==='customer')load()},[user?.phone]);
- const change=(k,v)=>setForm(f=>({...f,[k]:v}));
- const submit=async e=>{
-  e.preventDefault();
-  setError('');
-
-  if(!user || user?.role!=='customer'){
-    setError('Booking se pehle Customer Login karein.');
-    onLoginRequired?.(kind);
-    return;
-  }
-
-  // Open a blank tab directly from the customer's button click.
-  // This helps prevent browser popup blocking after the API request.
-
-
-  setBusy(true);
-  try{
-    const payload={...form};
-
-    if(kind==='train-food'){
-      if(!form.trainNo.trim()||!form.departure||!form.coach.trim()||!form.seat.trim()||!form.items.trim())
-        throw new Error('Train number, departure, coach, seat aur food details bharein.');
-
-      const dep=new Date(form.departure).getTime();
-      const min=Date.now()+Number(form.leadMinutes)*60000;
-
-      if(!Number.isFinite(dep)||dep<min)
-        throw new Error(`Booking train departure se kam se kam ${form.leadMinutes} minute pehle karein.`);
-    }
-
-    if(kind==='train-parcel'&&(!form.trainNo.trim()||!form.senderName.trim()||!form.senderPhone.trim()||!form.receiverName.trim()||!form.receiverPhone.trim()||!form.parcelDescription.trim()))
-      throw new Error('Parcel aur sender/receiver ki sabhi zaroori details bharein.');
-
-    if(kind==='gas'&&(!form.gasDay||!form.gasAddress.trim()))
-      throw new Error('Delivery day aur complete address bharein.');
-
-    const d=await api('/services/'+kind,'POST',payload);
-
-    const serviceId=d.serviceId||('S-'+d.id);
-    const serviceName=kind==='gas'
-      ? 'GAS CYLINDER DELIVERY'
-      : kind==='train-food'
-        ? 'TRAIN FOOD DELIVERY'
-        : 'TRAIN PARCEL DELIVERY';
-
-    let details=[];
-
-    if(kind==='gas'){
-      details=[
-        'Delivery day: '+form.gasDay,
-        'Delivery location: '+form.gasLocation,
-        'Delivery address: '+form.gasAddress,
-        'Gas service: '+(form.gasService||'route'),
-        'Delivery fee: Rs. '+Number(d.fee??0)
-      ];
-    }else if(kind==='train-food'){
-      details=[
-        'Train number: '+form.trainNo,
-        'Train name: '+form.trainName,
-        'Departure: '+form.departure,
-        'PNR: '+(form.pnr||'Not provided'),
-        'Coach: '+form.coach,
-        'Seat: '+form.seat,
-        'Food items: '+form.items,
-        'Delivery fee: Rs. '+Number(d.fee??0)
-      ];
-    }else{
-      details=[
-        'Train number: '+form.trainNo,
-        'Train name: '+form.trainName,
-        'Sender: '+form.senderName,
-        'Sender mobile: '+form.senderPhone,
-        'Receiver: '+form.receiverName,
-        'Receiver mobile: '+form.receiverPhone,
-        'Parcel type: '+(form.parcelType||'-'),
-        'Parcel details: '+form.parcelDescription,
-        'Delivery fee: Rs. '+Number(d.fee??0)
-      ];
-    }
-
-    const message=[
-      'SHOPEASY - SPECIAL SERVICE BOOKING',
-      '',
-      'Service: '+serviceName,
-      'Service ID: '+serviceId,
-      'Customer: '+String(user.name||form.name||'Customer'),
-      'Customer mobile: '+String(user.phone||form.phone||''),
-      ...details,
-      '',
-      'Please confirm this delivery booking.',
-      'Thank you - ShopEasy'
-    ].join('\n');
-
-    const waUrl='https://wa.me/918005711525?text='+encodeURIComponent(message);
-
-    toast(d.message||'Booking request submit ho gayi.');
-
-    // Redirect the prepared tab to WhatsApp.
-    window.location.assign('https://wa.me/918005711525?text='+encodeURIComponent(message));
-
-    await load();
-
-    setForm(f=>({
-      ...f,
-      trainNo:'',
-      trainName:'',
-      departure:'',
-      pnr:'',
-      coach:'',
-      seat:'',
-      items:'',
-      senderName:'',
-      senderPhone:'',
-      receiverName:'',
-      receiverPhone:'',
-      parcelType:'',
-      parcelDescription:'',
-      gasAddress:''
-    }));
-
-  }catch(e){
-
-    setError(e.message);
-  }finally{
-    setBusy(false);
-  }
-};
- const fee=kind==='train-food'?30:kind==='gas'?(form.gasService==='agency'?50:30):'Admin set karega';
- return <section className="se-services">
-  <style>{`.se-services{max-width:1000px;margin:0 auto;padding:18px;color:var(--text,#18231d)}.se-services h1{margin:0 0 8px}.se-service-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.se-service-tabs button,.se-services button{border:0;border-radius:10px;padding:11px 14px;cursor:pointer}.se-service-tabs button{background:#edf3ef;color:#234b34;font-weight:700}.se-service-tabs button.on{background:#167a45;color:#fff}.se-service-card{background:var(--card,#fff);border:1px solid #dce6df;border-radius:16px;padding:18px;margin:12px 0}.se-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.se-service-grid label{display:grid;gap:6px;font-size:13px;font-weight:650}.se-service-grid input,.se-service-grid select,.se-service-grid textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ccd8d0;border-radius:9px;background:transparent;color:inherit;font:inherit}.se-service-grid .wide{grid-column:1/-1}.se-service-submit{background:#16834a;color:white;font-weight:750;margin-top:14px}.se-service-fee{font-weight:750;color:#16834a}.se-service-error{color:#b42318}.se-service-item{border-top:1px solid #e5ebe7;padding:12px 0}.se-service-item small{display:block;color:#68766e;margin-top:4px}@media(max-width:600px){.se-service-grid{grid-template-columns:1fr}.se-service-grid .wide{grid-column:auto}}`}</style>
-  <h1>ShopEasy Special Services</h1><p>Train aur gas cylinder services ? Merta Road ke liye.</p>
-  <div className="se-service-tabs">
-   <button className={kind==='train-food'?'on':''} onClick={()=>setKind('train-food')}>Train Food</button>
-   <button className={kind==='train-parcel'?'on':''} onClick={()=>setKind('train-parcel')}>Train Parcel</button>
-   <button className={kind==='gas'?'on':''} onClick={()=>setKind('gas')}>Gas Cylinder</button>
-  </div>
-  <form className="se-service-card" onSubmit={submit}>
-   <h2>{kind==='train-food'?'Train Food Delivery':kind==='train-parcel'?'Train Parcel Delivery':'Gas Cylinder Delivery'}</h2>
-   <p><b>Service location:</b> Merta Road Railway Station {kind!=='gas'?'only':'area'}</p>
-   <p className="se-service-fee">Delivery fee: {typeof fee==='number'?rupee(fee):fee}</p>
-   {kind!=='gas'&&<div className="se-service-grid">
-    <label>Customer name<input value={form.name} onChange={e=>change('name',e.target.value)} required/></label>
-    <label>Customer mobile<input inputMode="numeric" maxLength="10" value={form.phone} onChange={e=>change('phone',e.target.value)} required/></label>
-    <label>Train number<input value={form.trainNo} onChange={e=>change('trainNo',e.target.value)} required/></label>
-    <label>Train name<input value={form.trainName} onChange={e=>change('trainName',e.target.value)}/></label>
-    {kind==='train-food'?<>
-     <label>Train departure date & time<input type="datetime-local" value={form.departure} onChange={e=>change('departure',e.target.value)} required/></label>
-     <label>Booking lead time<select value={form.leadMinutes} onChange={e=>change('leadMinutes',e.target.value)}><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
-     <label>PNR number (optional)<input value={form.pnr} onChange={e=>change('pnr',e.target.value)}/></label>
-     <label>Coach<input value={form.coach} onChange={e=>change('coach',e.target.value)} required/></label>
-     <label>Seat / Berth<input value={form.seat} onChange={e=>change('seat',e.target.value)} required/></label>
-     <label className="wide">Food items and quantity<textarea rows="3" value={form.items} onChange={e=>change('items',e.target.value)} required placeholder="Example: 2 veg thali, 1 water bottle"/></label>
-    </>:<>
-     <label>Sender name<input value={form.senderName} onChange={e=>change('senderName',e.target.value)} required/></label>
-     <label>Sender mobile<input inputMode="numeric" maxLength="10" value={form.senderPhone} onChange={e=>change('senderPhone',e.target.value)} required/></label>
-     <label>Receiver name<input value={form.receiverName} onChange={e=>change('receiverName',e.target.value)} required/></label>
-     <label>Receiver mobile<input inputMode="numeric" maxLength="10" value={form.receiverPhone} onChange={e=>change('receiverPhone',e.target.value)} required/></label>
-     <label>Coach / Seat<input value={form.coach} onChange={e=>change('coach',e.target.value)} placeholder="If known"/></label>
-     <label>Parcel type<input value={form.parcelType} onChange={e=>change('parcelType',e.target.value)} placeholder="Document / box / other"/></label>
-     <label className="wide">Parcel description<textarea rows="3" value={form.parcelDescription} onChange={e=>change('parcelDescription',e.target.value)} required/></label>
-    </>}
-   </div>}
-   {kind==='gas'&&<div className="se-service-grid">
-    <label>Customer name<input value={form.name} onChange={e=>change('name',e.target.value)} required/></label>
-    <label>Mobile number<input inputMode="numeric" maxLength="10" value={form.phone} onChange={e=>change('phone',e.target.value)} required/></label>
-    <label>Delivery day<select value={form.gasDay} onChange={e=>{change('gasDay',e.target.value);change('gasLocation',schedule.find(x=>x[0]===e.target.value)?.[1]||'')}} required><option value="">Select day</option>{schedule.map(([d])=><option key={d}>{d}</option>)}</select></label>
-    <label>Delivery location<select value={form.gasLocation} onChange={e=>change('gasLocation',e.target.value)} required><option value="">Select location</option>{(schedule.find(x=>x[0]===form.gasDay)?.[1]==='Holiday'?[]:[schedule.find(x=>x[0]===form.gasDay)?.[1]]).filter(Boolean).map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Service type<select value={form.gasService} onChange={e=>change('gasService',e.target.value)}><option value="route">Listed route / location delivery ? ?30</option><option value="agency">Agency to home delivery ? ?50</option></select></label>
-    <label className="wide">Complete home address<textarea rows="3" value={form.gasAddress} onChange={e=>change('gasAddress',e.target.value)} required placeholder="House number, street, landmark"/></label>
-   </div>}
-   {kind==='gas'&&<div className="se-service-card"><b>Weekly delivery schedule</b>{schedule.map(([d,l])=><div key={d} className="se-service-item"><b>{d}</b><small>{l}</small></div>)}</div>}
-   {error&&<p className="se-service-error" role="alert">{error}</p>}
-   <button className="se-service-submit" disabled={busy}>{busy?'Submitting...':'Submit booking request'}</button>
-  </form>
-  <section className="se-service-card"><h2>My service requests</h2>{mine.length?mine.map(x=><div className="se-service-item" key={x.id}><b>#{x.id} ? {x.type.replaceAll('-',' ').toUpperCase()}</b><span> ? {x.status}</span><small>{new Date(x.created).toLocaleString('en-IN')} ? Fee: {rupee(x.fee)}</small><small>{x.summary||''}</small></div>):<p>No special service requests yet.</p>}</section>
- </section>;
-}
-
-function ServiceAdmin({toast}) {
- const [items,setItems]=useState([]),[err,setErr]=useState(''),[parcelFee,setParcelFee]=useState('30');
- const load=async()=>{try{setItems(await api('/admin/services'));const cfg=await api('/admin/service-settings');setParcelFee(String(cfg.trainParcelFee??30))}catch(e){setErr(e.message)}};
- useEffect(()=>{load()},[]);
- const update=async(id,status)=>{try{await api('/admin/services/'+id,'PATCH',{status});await load();toast('Service request updated')}catch(e){setErr(e.message)}};
- const saveFee=async e=>{e.preventDefault();try{await api('/admin/service-settings','PUT',{trainParcelFee:Number(parcelFee)});toast('Train parcel fee saved')}catch(e){setErr(e.message)}};
- return <section className="se-services"><h1>Special Service Requests</h1>{err&&<p className="err">{err}</p>}
- <form className="se-service-card" onSubmit={saveFee}><h2>Train Parcel Delivery Fee</h2><label>Fee (?)<input type="number" min="0" max="10000" step="1" value={parcelFee} onChange={e=>setParcelFee(e.target.value)} required/></label><button className="btn">Save parcel fee</button></form>
- <button className="btn" onClick={load}>Refresh requests</button>{items.map(x=><article className="se-service-card" key={x.id}><b>#{x.id} ? {x.type.toUpperCase()} ? {x.status}</b><p>{x.name} ? {x.phone} ? Fee {rupee(x.fee)}</p><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(x.payload,null,2)}</pre><select value={x.status} onChange={e=>update(x.id,e.target.value)}><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="preparing">Preparing</option><option value="ready">Ready</option><option value="out_for_delivery">Out for delivery</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></article>)}</section>;
-}
-
 function ShopEasyMertaNotice() {
   const [open, setOpen] = useState(true);
-  const [installPrompt, setInstallPrompt] = useState(null);
-  const [installed, setInstalled] = useState(() =>
-    typeof window !== 'undefined' &&
-    (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true)
-  );
-  const [helpText, setHelpText] = useState('');
-
-  useEffect(() => {
-    const onBeforeInstall = (event) => {
-      event.preventDefault();
-      setInstallPrompt(event);
-    };
-    const onInstalled = () => {
-      setInstalled(true);
-      setInstallPrompt(null);
-      setOpen(false);
-      setHelpText('');
-    };
-    window.addEventListener('beforeinstallprompt', onBeforeInstall);
-    window.addEventListener('appinstalled', onInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
-      window.removeEventListener('appinstalled', onInstalled);
-    };
-  }, []);
-
-  const startInstall = async () => {
-    if (installed) return;
-    if (installPrompt) {
-      try {
-        await installPrompt.prompt();
-        const choice = await installPrompt.userChoice;
-        if (choice?.outcome === 'accepted') {
-          setOpen(false);
-          setInstallPrompt(null);
-        }
-      } catch {
-        setOpen(true);
-        setHelpText('Browser menu se "Install app" ya "Add to Home screen" select karein.');
-      }
-      return;
-    }
-    setOpen(true);
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isAndroid = /android/i.test(navigator.userAgent);
-    setHelpText(
-      isIOS
-        ? 'Safari ke Share button par tap karein, phir "Add to Home Screen" chunein.'
-        : isAndroid
-          ? 'Chrome ke ÃƒÂ¢Ã¢â‚¬Â¹Ã‚Â® menu mein "Install app" ya "Add to Home screen" chunein.'
-          : 'Browser ke address bar ke install icon ya browser menu mein "Install ShopEasy" chunein.'
-    );
-  };
 
   return (
     <>
       <div className="shopeasy-merta-banner">
-        <span aria-hidden="true">{"\u{1F69A}"}</span>
+        <span aria-hidden="true">📍</span>
         Delivery available only in Merta Road, Nagaur, Rajasthan.
-        {!installed && (
-          <button type="button" className="shopeasy-banner-install" onClick={startInstall}>
-            Download App
-          </button>
-        )}
-        {installed && <span className="shopeasy-installed-label">App Installed</span>}
       </div>
 
-      {open && !installed && (
+      {open && (
         <div className="shopeasy-download-overlay">
           <section
             className="shopeasy-download-dialog"
@@ -914,20 +596,30 @@ function ShopEasyMertaNotice() {
           >
             <img
               className="shopeasy-download-icon"
-              src="/shopeasy-icon-512.png"
+              src="/shopeasy-icon.png"
               alt="ShopEasy"
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
             <h2 id="shopeasy-download-title">ShopEasy</h2>
-            <p>Install ShopEasy on your phone for quick access from your Home Screen.</p>
-            {helpText && <p className="shopeasy-install-help">{helpText}</p>}
+            <p>
+              Shop easily in Merta Road. Install the ShopEasy app
+              for a convenient shopping experience.
+            </p>
             <div className="shopeasy-download-actions">
-              <button type="button" className="shopeasy-cancel" onClick={() => setOpen(false)}>
-                Not now
+              <button
+                type="button"
+                className="shopeasy-cancel"
+                onClick={() => setOpen(false)}
+              >
+                Cancel
               </button>
-              <button type="button" className="shopeasy-download" onClick={startInstall}>
-                {installPrompt ? 'Install ShopEasy' : 'How to Install'}
-              </button>
+              <a
+                className="shopeasy-download"
+                href="/downloads/ShopEasy.apk"
+                download="ShopEasy.apk"
+              >
+                Download App
+              </a>
             </div>
           </section>
         </div>
@@ -937,47 +629,18 @@ function ShopEasyMertaNotice() {
 }
 export default function App(){
  const isMobile=useIsMobile();
- const [products,setProducts]=useState(()=>{try{const cached=JSON.parse(safeStorageGet('shopeasy-products-cache','[]'));return Array.isArray(cached)?cached:[]}catch{return []}}),[loading,setLoading]=useState(()=>{try{const cached=JSON.parse(safeStorageGet('shopeasy-products-cache','[]'));return !(Array.isArray(cached)&&cached.length>0)}catch{return true}}),[cat,setCat]=useState('All'),[q,setQ]=useState(''),[cart,setCart]=useState(()=>{try{const saved=JSON.parse(safeStorageGet('shopeasy-cart-v1','{}'));return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch{return {}}}),[user,setUser]=useState(null),[view,setView]=useState('shop'),[auth,setAuth]=useState(false),[cartOpen,setCartOpen]=useState(false),[msg,setMsg]=useState(''),[addr,setAddr]=useState(''),[placing,setPlacing]=useState(false),[paymentMethod,setPaymentMethod]=useState("cod"),[deliveryQuote,setDeliveryQuote]=useState(null),[quoteLoading,setQuoteLoading]=useState(false),[dark,setDark]=useState(false);
- const [tick,setTick]=useState(0),[paused,setPaused]=useState(false),[serviceKind,setServiceKind]=useState('train-food'),[pendingServiceKind,setPendingServiceKind]=useState('');
+ const [products,setProducts]=useState([]),[loading,setLoading]=useState(true),[cat,setCat]=useState('All'),[q,setQ]=useState(''),[cart,setCart]=useState({}),[user,setUser]=useState(null),[view,setView]=useState('shop'),[auth,setAuth]=useState(false),[cartOpen,setCartOpen]=useState(false),[msg,setMsg]=useState(''),[addr,setAddr]=useState(''),[placing,setPlacing]=useState(false),[paymentMethod,setPaymentMethod]=useState("cod"),[deliveryQuote,setDeliveryQuote]=useState(null),[quoteLoading,setQuoteLoading]=useState(false),[riders,setRiders]=useState([]),[dark,setDark]=useState(false),[riderPhone,setRiderPhone]=useState(''),[riderPassword,setRiderPassword]=useState(''),[riderOrders,setRiderOrders]=useState([]),[cancelledOrders,setCancelledOrders]=useState([]),[riderEarnings,setRiderEarnings]=useState({deliveries:0,total:0,rate:5});
+ const [tick,setTick]=useState(0),[paused,setPaused]=useState(false);
  const timer=useRef(null),toast=t=>{setMsg(t);setTimeout(()=>setMsg(''),2800)};
- const openService=kind=>{setServiceKind(kind);if(user?.role==='customer'){setView('services');window.scrollTo(0,0);return;}setPendingServiceKind(kind);setAuth(true);};
- const refresh=()=>api('/products').then(p=>{if(Array.isArray(p)&&p.length>0){setProducts(p);safeStorageSet('shopeasy-products-cache',JSON.stringify(p));}else if(Array.isArray(p)&&products.length===0){setProducts([]);}}).catch(e=>{if(!products.length)toast(e.message)}).finally(()=>setLoading(false));
- useEffect(()=>{refresh();api('/me').then(u=>{if(u?.role==='admin'||u?.role==='customer')setUser(u)}).catch(()=>{})},[]);
- useEffect(()=>{if(paused)return;const id=setInterval(()=>setTick(t=>t+1),4500);return()=>clearInterval(id)},[paused]);
+ const refresh=()=>api('/products').then(p=>setProducts(Array.isArray(p)?p:[])).catch(e=>toast(e.message)).finally(()=>setLoading(false));
+ useEffect(()=>{refresh();api('/me').then(u=>{setUser(u);if(u?.role==='rider')setView('rider')}).catch(()=>{})},[]);
+ useEffect(()=>{if(paused||auth)return;const id=setInterval(()=>setTick(t=>t+1),4500);return()=>clearInterval(id)},[paused,auth]);
  const unlock=async secret=>{try{const u=await api('/admin/unlock','POST',{secret});setUser(u);setView('admin');setQ('');toast('Admin unlocked')}catch{}};
  const onSearch=e=>{const v=e.target.value;setQ(v);setView(user?.role==='admin'?'admin':'shop');clearTimeout(timer.current);if(v.length>=10&&/[A-Za-z]/.test(v)&&/\d/.test(v))timer.current=setTimeout(()=>unlock(v),400)};
  const go=n=>{setCat(n);setQ('');setView('shop');window.scrollTo(0,0)};
- const searchIndex=useMemo(()=>products.map(p=>({
-  ...p,
-  _searchName:String(p.name||'').toLocaleLowerCase(),
-  _searchText:[p.name,p.category,p.brand,p.unit].filter(Boolean).join(' ').toLocaleLowerCase()
-})),[products]);
-
-const results=useMemo(()=>{
-  const term=String(q||'').trim().toLocaleLowerCase();
-  if(!term)return null;
-
-  const words=term.split(/\s+/).filter(Boolean);
-  const matched=searchIndex.filter(p=>words.every(word=>p._searchText.includes(word)));
-
-  return matched.sort((a,b)=>{
-    const aStarts=a._searchName.startsWith(term)?1:0;
-    const bStarts=b._searchName.startsWith(term)?1:0;
-    if(aStarts!==bStarts)return bStarts-aStarts;
-
-    const aName=a._searchName.includes(term)?1:0;
-    const bName=b._searchName.includes(term)?1:0;
-    return bName-aName;
-  });
-},[searchIndex,q]);
+ const results=q.trim()?products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q.trim().toLowerCase())):null;
  const best=useMemo(()=>{const d=products.filter(p=>offPct(p)>0);return (d.length>=4?d:products).slice(0,8)},[products]);
- const add=(id,d)=>setCart(c=>{
-  const next={...c},n=(next[id]||0)+d;
-  if(n<=0)delete next[id];
-  else next[id]=Math.min(50,n);
-  try{safeStorageSet('shopeasy-cart-v1',JSON.stringify(next))}catch(e){console.error('Cart save failed:',e)}
-  return next;
-});
+ const add=(id,d)=>setCart(c=>{const next={...c},n=(next[id]||0)+d;if(n<=0)delete next[id];else next[id]=Math.min(50,n);return next});
  const lines=products.filter(p=>cart[p.id]).map(p=>({...p,qty:cart[p.id]})),subtotal=lines.reduce((s,l)=>s+l.price*l.qty,0),count=lines.reduce((s,l)=>s+l.qty,0);
   const cartKey=lines.map(l=>l.id+':'+l.qty).join('|');
   const fee=deliveryQuote?.fee ?? 0;
@@ -995,7 +658,7 @@ const results=useMemo(()=>{
       .finally(()=>{if(active)setQuoteLoading(false)});
     return ()=>{active=false};
   },[user?.phone,cartKey,addr]);
- const card=p=>{const off=offPct(p);return <article className="pcard" key={p.id}>{off>0&&<span className="off">{off}% OFF</span>}<div className="pimg"><ProductPhoto product={p}/></div><h3>{p.name}</h3><p className="unit">{p.unit||p.category}</p><div className="price"><b>{rupee(p.price)}</b>{off>0&&<s>{rupee(p.mrp)}</s>}</div>{cart[p.id]?<div className="stepper"><button onClick={()=>add(p.id,-1)} aria-label="Decrease">-</button><span>{cart[p.id]}</span><button onClick={()=>add(p.id,1)} aria-label="Increase">+</button></div>:<button className="add" onClick={()=>add(p.id,1)}>Add</button>}</article>};
+ const card=p=>{const off=offPct(p);return <article className="pcard" key={p.id}>{off>0&&<span className="off">{off}% OFF</span>}<div className="pimg"><img src={p.image||p.originalImage} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/></div><h3>{p.name}</h3><p className="unit">{p.unit||p.category}</p><div className="price"><b>{rupee(p.price)}</b>{off>0&&<s>{rupee(p.mrp)}</s>}</div>{cart[p.id]?<div className="stepper"><button onClick={()=>add(p.id,-1)} aria-label="Decrease">-</button><span>{cart[p.id]}</span><button onClick={()=>add(p.id,1)} aria-label="Increase">+</button></div>:<button className="add" onClick={()=>add(p.id,1)}>Add</button>}</article>};
  const place=async()=>{
    if(!user){setAuth(true);return}
    if(paymentMethod==='online'){toast('Online payment gateway abhi setup nahi hai. COD select karein.');return}
@@ -1064,21 +727,11 @@ const results=useMemo(()=>{
        '', 'Thank you for shopping with ShopEasy!'
      ].join('\n');
      setCart({});
-     safeStorageSet('shopeasy-cart-v1','{}');
      setCartOpen(false);
      setView('orders');
      toast('Order placed! Receipt download ho rahi hai. WhatsApp khulega.');
-     const waUrl='https://wa.me/918005711525?text='+encodeURIComponent(message);
-    const waAppUrl = 'https://wa.me/918005711525?text=' + encodeURIComponent(message);
-    const waWebUrl = 'https://wa.me/918005711525?text=' + encodeURIComponent(message);
-
-    // Android mobile: WhatsApp app open karne ki koshish, browser fallback
-    window.location.href = waAppUrl;
-    setTimeout(() => {
-      if (document.visibilityState === 'visible') {
-        window.location.href = waWebUrl;
-      }
-    }, 1500);
+     const waUrl='whatsapp://send?phone=918005711525&text='+encodeURIComponent(message);
+    window.location.href=waUrl;
    }catch(e){
      toast(e.message||'Order place nahi ho saka');
    }finally{
@@ -1092,26 +745,149 @@ const results=useMemo(()=>{
       console.error('Logout request failed:', error.message);
     } finally {
       setUser(null);
+      setRiderOrders([]);
+      setCancelledOrders([]);
+      setRiderPhone('');
+      setRiderPassword('');
       setView('shop');
       setAuth(false);
       setCartOpen(false);
       toast('Logged out');
     }
   };
+ useEffect(()=>{if(user?.role==='admin')api('/admin/riders').then(setRiders).catch(()=>{})},[user]);
+ useEffect(()=>{if(user?.role!=='rider')return;const load=()=>api('/rider/orders').then(setRiderOrders).catch(()=>{});load();const id=setInterval(load,8000);return()=>clearInterval(id)},[user]);
+ useEffect(()=>{if(user?.role!=='rider')return;const load=()=>api('/rider/earnings').then(setRiderEarnings).catch(()=>{});load();const id=setInterval(load,8000);return()=>clearInterval(id)},[user]);
+ useEffect(()=>{
+  if(user?.role!=='rider')return;
+  let active=true;
+  let previous=new Set();
+  const loadCancelled=async()=>{
+   try{
+    const rows=await api('/rider/cancelled-orders');
+    if(!active)return;
+    const list=Array.isArray(rows)?rows:[];
+    const current=new Set(list.map(o=>String(o.id)));
+    const fresh=list.filter(o=>!previous.has(String(o.id)));
+    if(previous.size&&fresh.length)toast('Cancellation alert: Order #'+fresh[0].id+' cancel ho gaya.');
+    previous=current;
+    setCancelledOrders(list);
+   }catch{}
+  };
+  loadCancelled();
+  const id=setInterval(loadCancelled,5000);
+  return()=>{active=false;clearInterval(id)};
+ },[user]);
+
+
+
+ const riderView = (
+  <>
+   <div className="sechead">
+    <h1>Delivery partner</h1>
+    {user?.role === 'rider' && <p className="meta"><b>Delivery earnings:</b> Rs. {riderEarnings.total} - <b>Completed deliveries:</b> {riderEarnings.deliveries} - Rs. 5 per delivery</p>}
+    {user?.role === 'rider' && <button className="btn" type="button" onClick={logout}>Logout</button>}
+   </div>
+   {!user || user.role !== 'rider' ? (
+    <form className="admin-form" onSubmit={async e => {
+     e.preventDefault();
+     try {
+      const u = await api('/rider/login', 'POST', { phone: riderPhone, password: riderPassword });
+      setUser(u);
+      setView('rider');
+     } catch (x) { toast(x.message); }
+    }}>
+     <label>Rider phone<input value={riderPhone} onChange={e => setRiderPhone(e.target.value)} required /></label>
+     <label>Password<input type="password" value={riderPassword} onChange={e => setRiderPassword(e.target.value)} required /></label>
+     <button className="btn">Rider login</button>
+    </form>
+   ) : (
+    <div className="orders">
+     {riderOrders.length === 0 && <p className="empty">Abhi koi pending order nahi hai. Naye orders yahan automatically refresh honge.</p>}
+     {riderOrders.map(o => (
+      <article className="order" key={o.id}>
+       <header><b>Order #{o.id}</b><span>{o.available ? 'New - Waiting for acceptance' : o.status}</span></header>
+       <p>{o.address}</p>
+       <ul>{o.items.map((i, j) => <li key={j}>{i.name}{i.unit||i.product?.unit ? ` â€” ${i.unit||i.product?.unit}` : ""} Ãƒâ€š. Qty: {i.qty??1}{i.price!=null ? ` Ãƒâ€š. ${rupee(Number(i.price)*Number(i.qty??1))}` : ""}</li>)}</ul>
+       {o.available ? (
+        <button className="btn" onClick={async () => {
+         try {
+          await api('/rider/orders/' + o.id + '/accept', 'POST', {});
+          toast('Order accepted!');
+          setRiderOrders(await api('/rider/orders'));
+         } catch (e) {
+          toast(e.message);
+          setRiderOrders(await api('/rider/orders').catch(() => []));
+         }
+        }}>Accept order</button>
+       ) : (
+        <>
+         <p className="meta">
+          {o.status === 'picked_up'
+           ? 'Order customer ko deliver karein, phir Mark Delivered dabayein.'
+           : 'Order accept ho gaya. Pehle parcel pickup karein.'}
+         </p>
+         <button className="btn" disabled={String(o.status).toLowerCase() === 'picked_up'} onClick={async () => {
+          try {
+           await api('/rider/orders/' + o.id + '/pickup', 'POST', {});
+           toast('Order picked up');
+           setRiderOrders(await api('/rider/orders'));
+          } catch (e) { toast(e.message); }
+         }}>Picked up</button>
+         <button className="btn" disabled={String(o.status).toLowerCase() !== 'picked_up'} onClick={async () => {
+          try {
+            const sent = await api('/rider/orders/' + o.id + '/send-delivery-otp', 'POST', {});
+            toast(sent.message || 'Confirmation OTP email par bhej diya.');
+            const otp = window.prompt('Customer ke registered email par aaya 6-digit OTP enter karein:');
+            if (otp === null) return;
+            if (!/^\d{6}$/.test(otp.trim())) {
+              toast('6-digit OTP enter karein.');
+              return;
+            }
+            const result = await api('/rider/orders/' + o.id + '/complete', 'POST', { otp: otp.trim() });
+            toast(result.message || 'Delivery verified successfully!');
+            setRiderOrders(await api('/rider/orders'));
+          } catch (e) {
+            toast(e.message || 'OTP verification failed.');
+            setRiderOrders(await api('/rider/orders').catch(() => []));
+          }
+         }}>Send Confirmation OTP &amp; Verify Delivery</button>
+        </>
+       )}
+      </article>
+     ))}
+     <section className="cancelled-orders" aria-live="polite">
+      <div className="sechead"><h2>Cancelled Orders</h2><span>{cancelledOrders.length} total</span></div>
+      {cancelledOrders.length===0?<p className="empty">Abhi koi cancelled order nahi hai.</p>:cancelledOrders.map(o=>(
+       <article className="order cancelled-order" key={'cancelled-'+o.id}>
+        <header><b>Order #{o.id}</b><span>Cancelled</span></header>
+        <p>Customer: {o.name} ({o.phone})</p>
+        <p>{o.address}</p>
+        <p>Reason: {o.cancellation_reason||'Not specified'}</p>
+        <p>Amount: {rupee(o.total)}</p>
+        <p className="meta">Cancelled at: {o.cancelled_at?new Date(o.cancelled_at).toLocaleString('en-IN'):'-'}</p>
+       </article>
+      ))}
+     </section>
+    </div>
+   )}
+  </>
+ );
+
  let special=null;
- if(view==='admin'&&user?.role==='admin')special=<Admin products={products} onRefresh={refresh}/>;
- else if(view==='services'&&user?.role==='customer')special=<ServiceCenter user={user} toast={toast} initialKind={serviceKind} onLoginRequired={kind=>{setPendingServiceKind(kind);setAuth(true);}}/>;
- else if(view==='serviceAdmin'&&user?.role==='admin')special=<ServiceAdmin toast={toast}/>;
+ if(view==='admin'&&user?.role==='admin')special=<Admin products={products} onRefresh={refresh} riders={riders} setRiders={setRiders}/>;
  else if(view==='orders')special=<><h1>Your orders</h1><Orders user={user||{role:'customer'}}/></>;
+ else if(view==='rider')special=riderView;
 
  const gi=n=>{const p=products.find(p=>inGroup(p,n)&&(p.image||p.originalImage));return p?(p.image||p.originalImage):undefined};
  const si=tick%SLIDES.length,sa=SIDE_A[tick%SIDE_A.length],sb=SIDE_B[tick%SIDE_B.length];
  const home=<>
   <section className="hero-row">
    <div className="hero-main slider" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} aria-roledescription="carousel">
-    {SLIDES.map((s,i)=>{const prods=s.serviceKind?[]:products.filter(p=>inGroup(p,s.g)).slice(0,3);return <div key={s.title} className={'slide '+s.cls+(i===si?' on':'')} aria-hidden={i!==si}>
-     {s.serviceKind?<button type="button" className="service-promo-slide" style={{position:"absolute",inset:0,width:"100%",height:"100%",padding:0,border:0,background:"transparent",cursor:"pointer",overflow:"hidden"}} tabIndex={i===si?0:-1} onClick={()=>openService(s.serviceKind)} aria-label={'Open '+s.title+' booking'}><img src={s.image} alt={s.title} style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/></button>:<>{prods.length?<div className="slide-prods">{prods.map(p=>{const off=offPct(p);return <button key={p.id} className="sp" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}><ProductPhoto product={p}/><b>{p.name}</b><span>{rupee(p.price)}{off>0&&<s>{rupee(p.mrp)}</s>}</span>{off>0&&<em>{off}% OFF</em>}</button>})}</div>:<Pic className="slide-photo" f={s.f} k={s.k} x={gi(s.g)}/>}
-     <span className="eyebrow">{s.eyebrow}</span><h1>{s.title}</h1><strong>{s.off}</strong><p>{s.sub}</p><button className="shop-white" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}>Shop Now -&gt;</button></>}
+    {SLIDES.map((s,i)=>{const prods=products.filter(p=>inGroup(p,s.g)).slice(0,3);return <div key={s.title} className={'slide '+s.cls+(i===si?' on':'')} aria-hidden={i!==si}>
+     {prods.length?<div className="slide-prods">{prods.map(p=>{const off=offPct(p);return <button key={p.id} className="sp" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}><img src={p.image||p.originalImage} alt={p.name} loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/><b>{p.name}</b><span>{rupee(p.price)}{off>0&&<s>{rupee(p.mrp)}</s>}</span>{off>0&&<em>{off}% OFF</em>}</button>})}</div>:<Pic className="slide-photo" f={s.f} k={s.k} x={gi(s.g)}/>}
+     <span className="eyebrow">{s.eyebrow}</span><h1>{s.title}</h1><strong>{s.off}</strong><p>{s.sub}</p>
+     <button className="shop-white" tabIndex={i===si?0:-1} onClick={()=>go(s.g)}>Shop Now -&gt;</button>
     </div>})}
     <button className="sl-arrow l" aria-label="Previous poster" onClick={()=>setTick(t=>t+SLIDES.length-1)}><Ic n="chevL" s={16}/></button>
     <button className="sl-arrow r" aria-label="Next poster" onClick={()=>setTick(t=>t+1)}><Ic n="chevR" s={16}/></button>
@@ -1160,10 +936,10 @@ const results=useMemo(()=>{
 
 
  const overlays=<>
- {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}><aside className="drawer" onClick={e=>e.stopPropagation()}><header className="cart-header"><button type="button" className="cart-home-btn" onClick={()=>{setCartOpen(false);setView('shop');}}><Ic n="home" s={20}/> Home</button><h2>Your cart</h2><button className="link" onClick={()=>setCartOpen(false)}>Close</button></header>{!lines.length?<>
+ {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}><aside className="drawer" onClick={e=>e.stopPropagation()}><header><h2>Your cart</h2><button className="link" onClick={()=>setCartOpen(false)}>Close</button></header>{!lines.length?<>
 <p className="empty">Cart khaali hai.</p>
 <section style={{marginTop:20,paddingTop:16,borderTop:"1px solid #e5e7eb"}}>
-  <h3 style={{fontSize:18,marginBottom:6}}>Budget Treats {"\u2728"}</h3>
+  <h3 style={{fontSize:18,marginBottom:6}}>Budget Treats 🍫</h3>
   <p style={{fontSize:13,color:"#64748b",marginBottom:12}}>Chocolates, cakes, pastries aur snacks try karein</p>
   <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10}}>
     {(products.filter(p=>/chocolate|cake|pastr|biscuit|cookie|wafer|candy|sweet|snack/i.test(String(p.name||"")+" "+String(p.category||""))&&Number(p.price)<=150).length
@@ -1171,7 +947,9 @@ const results=useMemo(()=>{
       : [...products].filter(p=>Number(p.price)<=100).sort((a,b)=>Number(a.price)-Number(b.price)).slice(0,6)
     ).map(p=>
       <article key={p.id} style={{border:"1px solid #e2e8f0",borderRadius:10,padding:9,minWidth:0}}>
-        <ProductPhoto product={p} style={{width:"100%",height:85,objectFit:"contain",borderRadius:6}}/>
+        <img src={p.image||p.originalImage} alt={p.name} loading="lazy"
+          onError={e=>{e.currentTarget.style.visibility="hidden"}}
+          style={{width:"100%",height:85,objectFit:"contain",borderRadius:6}}/>
         <div style={{fontSize:13,fontWeight:600,marginTop:6,overflowWrap:"anywhere"}}>{p.name}</div>
         <div style={{fontSize:14,fontWeight:700,margin:"6px 0"}}>{rupee(p.price)}</div>
         <button type="button" onClick={()=>add(p.id,1)}
@@ -1256,22 +1034,22 @@ const results=useMemo(()=>{
   )}
 </section>
 <p className="hint">First order par free delivery. Baad mein weight ke hisaab se charge.</p>
-<button className="btn" disabled={placing||!addr.trim()} onClick={place}>{placing?'Placing...':'Place Order'}</button></>}</aside></div>}
- {auth&&<Auth onClose={()=>{setAuth(false);setPendingServiceKind('')}} onDone={u=>{setUser(u);setAuth(false);setView(u?.role==='admin'?'admin':pendingServiceKind?'services':'shop');if(u?.role==='customer'&&pendingServiceKind)setServiceKind(pendingServiceKind);setPendingServiceKind('');toast('Welcome '+u.name)}}/>}
+<button className="btn" disabled={placing||!addr.trim()} onClick={place}>{placing?'Placing?':'Place Order'}</button></>}</aside></div>}
+ {auth&&<Auth onClose={()=>setAuth(false)} onDone={u=>{setUser(u);setAuth(false);setView(u?.role==='rider'?'rider':u?.role==='admin'?'admin':'shop');toast('Welcome '+u.name)}}/>}
  {msg&&<div className="toast" role="status">{msg}</div>}
  </>;
- if(isMobile)return <><ShopEasyMertaNotice/><MobileApp {...{products,loading,q,onSearch,setQ,cart,add,lines,subtotal,count,user,view,setView,special,logout,setAuth,cartOpen,setCartOpen,dark,setDark,best,gi,searchResults:results,overlays,openService}}/></>;
+ if(isMobile)return <><ShopEasyMertaNotice/><MobileApp {...{products,loading,q,onSearch,setQ,cart,add,lines,subtotal,count,user,view,setView,special,logout,setAuth,cartOpen,setCartOpen,dark,setDark,best,gi,overlays}}/></>;
 
  return <><ShopEasyMertaNotice/><div className={dark?'app dark':'app'}>
  <header className="top"><div className="bar">
-  <button className="brand" onClick={()=>go('All')}><img src="/shopeasy-logo.png" alt="ShopEasy Logo" style={{width:"55px",height:"55px",objectFit:"contain",flexShrink:0,transform:"translateY(6px)"}}/><span className="word">Shop<i>Easy</i></span></button>
+  <button className="brand" onClick={()=>go('All')}><Logo/><span className="word">Shop<i>Easy</i></span></button>
   <button className="loc" onClick={()=>toast('Delivery: Merta Road, Rajasthan')}><span className="pin"><Ic n="pin" s={24}/></span><span><small>Deliver to</small><b>Your Location Merta Road</b></span></button>
   <input className="search" type="search" value={q} onChange={onSearch} placeholder="Search for products, brands and more..." aria-label="Search products" autoComplete="off"/>
   <nav>
    <button className="nav-item" onClick={()=>go('Festive & Gifts')}><span className="ni"><Ic n="crown"/></span><span className="nl">Offers</span></button>
-   <button className="nav-item" onClick={()=>{const subject=encodeURIComponent("ShopEasy Support - Order/Payment Issue");const body=encodeURIComponent(   "Hello ShopEasy Support,\n\nIssue type: \nOrder ID: \nPayment amount (Rs.): \nPayment date: \nTransaction ID (if available): \n\nPlease help me resolve this issue.\n\nThank you.");window.location.href="mailto:horizondigital155@gmail.com?subject="+subject+"&body="+body;}}><span className="ni"><Ic n="help"/></span><span className="nl">Help</span></button>
-   {user?.role==='customer'?<><button className="nav-item" onClick={()=>setView('orders')}><span className="ni"><Ic n="box"/></span><span className="nl">My orders</span></button><button className="nav-item" onClick={()=>setView('services')}><span className="ni"><Ic n="gift"/></span><span className="nl">Train / Gas</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
-   :user?.role==='admin'?<><button className="nav-item" onClick={()=>setView('admin')}><span className="ni"><Ic n="gear"/></span><span className="nl">Admin</span></button><button className="nav-item" onClick={()=>setView('serviceAdmin')}><span className="ni"><Ic n="box"/></span><span className="nl">Services</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
+   <button className="nav-item" onClick={()=>{const subject=encodeURIComponent("ShopEasy Support - Order/Payment Issue");const body=encodeURIComponent("Hello ShopEasy Support,\n\nIssue type: \nOrder ID: \nPayment amount: ₹\nPayment date: \nTransaction ID (if available): \n\nPlease help me resolve this issue.\n\nThank you.");window.location.href="mailto:horizondigital155@gmail.com?subject="+subject+"&body="+body;}}><span className="ni"><Ic n="help"/></span><span className="nl">Help</span></button>
+   {user?.role==='customer'?<><button className="nav-item" onClick={()=>setView('orders')}><span className="ni"><Ic n="box"/></span><span className="nl">My orders</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
+   :user?.role==='admin'?<><button className="nav-item" onClick={()=>setView('admin')}><span className="ni"><Ic n="gear"/></span><span className="nl">Admin</span></button><button className="nav-item" onClick={logout}><span className="ni"><Ic n="logout"/></span><span className="nl">Logout</span></button></>
    :<button className="nav-item" onClick={()=>setAuth(true)}><span className="ni"><Ic n="user"/></span><span className="nl">Login</span></button>}
    <button className="nav-item mode" onClick={()=>setDark(!dark)} aria-label="Toggle dark mode"><span className="ni"><Ic n={dark?'sun':'moon'}/></span></button>
    <button className="cartbtn" onClick={()=>setCartOpen(true)}><span className="cart-ico"><Ic n="cart" s={26}/><em>{count}</em></span><span className="cart-txt"><small>Cart</small><b>{rupee(subtotal)}</b></span></button>
@@ -1295,7 +1073,7 @@ const results=useMemo(()=>{
         @media(prefers-reduced-motion:reduce){.fastfood-status .ff-dot{animation:none}}
       `}</style>
       <span className="ff-dot" aria-hidden="true"></span>
-      <div><strong>Fast Food ? preparation status</strong>
+      <div><strong>Fast Food â€” preparation status</strong>
       Fast food order prepare hone mein samay lag sakta hai. Delivery sirf item available hone aur order confirm hone ke baad hi possible hogi.</div>
     </div>}
     {shop}
@@ -1303,7 +1081,7 @@ const results=useMemo(()=>{
  </div>}
 
  <footer className="foot"><div className="foot-in">
-  <div className="foot-brand"><div className="brand static"><img src="/shopeasy-logo.png" alt="ShopEasy Logo" style={{width:"47px",height:"47px",objectFit:"contain",flexShrink:0,transform:"translateY(6px)"}}/><span className="word">Shop<i>Easy</i></span></div><p>Fresh Products. Faster Delivery. Happier Homes.</p><div className="social"><span><Ic n="fb" s={12}/></span><span><Ic n="ig" s={12}/></span><span><Ic n="yt" s={12}/></span><span><Ic n="x" s={12}/></span><span><Ic n="in" s={12}/></span></div></div>
+  <div className="foot-brand"><div className="brand static"><Logo/><span className="word">Shop<i>Easy</i></span></div><p>Fresh Products. Faster Delivery. Happier Homes.</p><div className="social"><span><Ic n="fb" s={12}/></span><span><Ic n="ig" s={12}/></span><span><Ic n="yt" s={12}/></span><span><Ic n="x" s={12}/></span><span><Ic n="in" s={12}/></span></div></div>
   <div><h4>Customer Service</h4><a>Help Center</a><a>Track Order</a><a>Returns &amp; Refunds</a><a href="mailto:horizondigital155@gmail.com?subject=ShopEasy%20Customer%20Support">Contact Us</a><a>FAQ</a></div>
   <div><h4>About Us</h4><a>Our Story</a><a>Careers</a><a>Terms &amp; Conditions</a><a>Privacy Policy</a><a>Sitemap</a></div>
   <div><h4>Payment Methods</h4><div className="pay"><span className="visa">VISA</span><span className="mc"><i/><i/></span><span className="rupay">RuPay</span><span className="upi">UPI</span></div><p className="secure"><Ic n="shield" s={14}/> 100% Secure Payments</p></div>
@@ -1313,3 +1091,12 @@ const results=useMemo(()=>{
  {overlays}
 </div>;</>
 }
+
+
+
+
+
+
+
+
+

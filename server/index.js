@@ -260,10 +260,34 @@ const needAdmin = (req, res, next) => req.user?.role === 'admin'
   ? next() : res.status(403).json({ error: 'Admin permission required.' });
 const needCustomerOrAdmin = (req, res, next) => ['customer', 'admin'].includes(req.user?.role)
   ? next() : res.status(401).json({ error: 'Pehle login karein.' });
+const cp1252Bytes = { '€': 0x80, '‚': 0x82, 'ƒ': 0x83, '„': 0x84, '…': 0x85, '†': 0x86, '‡': 0x87, 'ˆ': 0x88, '‰': 0x89, 'Š': 0x8a, '‹': 0x8b, 'Œ': 0x8c, 'Ž': 0x8e, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, '˜': 0x98, '™': 0x99, 'š': 0x9a, '›': 0x9b, 'œ': 0x9c, 'ž': 0x9e, 'Ÿ': 0x9f };
+const mojibakeScore = text => (text.match(/Ã|Â|â€/g) || []).length;
+const cleanOrderText = value => {
+  let text = String(value ?? '');
+  for (let attempt = 0; attempt < 3 && mojibakeScore(text) > 0; attempt++) {
+    const bytes = [];
+    for (const char of text) {
+      const code = cp1252Bytes[char] ?? char.codePointAt(0);
+      if (code > 0xff) return text;
+      bytes.push(code);
+    }
+    try {
+      const decoded = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bytes));
+      if (mojibakeScore(decoded) >= mojibakeScore(text)) break;
+      text = decoded;
+    } catch { break; }
+  }
+  return text;
+};
 const safeItems = value => {
-  if (Array.isArray(value)) return value;
-  try { const parsed = JSON.parse(value || '[]'); return Array.isArray(parsed) ? parsed : []; }
-  catch { return []; }
+  let items = value;
+  if (!Array.isArray(items)) {
+    try { items = JSON.parse(value || '[]'); }
+    catch { return []; }
+  }
+  return Array.isArray(items) ? items.map(item => item && typeof item === 'object'
+    ? { ...item, name: cleanOrderText(item.name), unit: cleanOrderText(item.unit) }
+    : item) : [];
 };
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'ShopEasy', database: 'supabase' }));

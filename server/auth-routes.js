@@ -56,17 +56,18 @@ export function createAuthRouter({
   // Send OTP only for first-time registration or password recovery.
   router.post('/api/auth/send-otp', limit(5, 15), async (req, res) => {
     const purpose = String(req.body?.purpose || '');
-    const phone = cleanPhone(req.body?.phone);
+    let phone = cleanPhone(req.body?.phone);
     const name = String(req.body?.name || '').trim();
     let email = normalizeEmail(req.body?.email);
 
-    if (!['register', 'reset'].includes(purpose)) {
-      return res.status(400).json({ error: 'OTP sirf signup ya forgot password ke liye available hai.' });
+    if (!['register', 'reset', 'login'].includes(purpose)) {
+      return res.status(400).json({ error: 'OTP purpose valid nahi hai.' });
     }
-    if (!validPhone(phone)) return res.status(400).json({ error: 'Valid 10-digit mobile number enter karein.' });
+    if (purpose !== 'login' && !validPhone(phone)) return res.status(400).json({ error: 'Valid 10-digit mobile number enter karein.' });
     if (purpose === 'register' && (!name || name.length > 60 || !validEmail(email))) {
       return res.status(400).json({ error: 'Signup ke liye naam aur valid email zaroori hai.' });
     }
+    if (purpose === 'login' && !validEmail(email)) return res.status(400).json({ error: 'Valid email address enter karein.' });
     if (!process.env.GMAIL_CLIENT_ID || !process.env.GMAIL_CLIENT_SECRET || !process.env.GMAIL_REFRESH_TOKEN || !process.env.GMAIL_SENDER) {
       return res.status(503).json({ error: 'Gmail API configure nahi hai. Render Environment check karein.' });
     }
@@ -81,6 +82,12 @@ export function createAuthRouter({
         if (emailError) throw emailError;
         if (byPhone) return res.status(409).json({ error: 'Is mobile number par account pehle se hai. Forgot Password use karein.' });
         if (byEmail) return res.status(409).json({ error: 'Is email par account pehle se hai.' });
+      } else if (purpose === 'login') {
+        const { data: existing, error } = await supabase.from('users')
+          .select('phone').eq('email', email).maybeSingle();
+        if (error) throw error;
+        if (!existing) return res.status(404).json({ error: 'Is email par account nahi mila.' });
+        phone = cleanPhone(existing.phone);
       } else {
         const { data: existing, error } = await supabase.from('users')
           .select('phone,email').eq('phone', phone).maybeSingle();
@@ -107,22 +114,22 @@ export function createAuthRouter({
       const { error: saveError } = await supabase.from('email_otps').upsert({
         email, otp_hash: otpHash(email, otp), purpose, phone,
         name: purpose === 'register' ? name : null,
-        expires: now + 5 * 60 * 1000, attempts: 0, last_sent: now
+        expires: now + 30 * 1000, attempts: 0, last_sent: now
       }, { onConflict: 'email' });
       if (saveError) throw saveError;
 
       try {
         await sendOtpEmail({
           to: email,
-          subject: purpose === 'register' ? 'ShopEasy signup verification code' : 'ShopEasy password reset code',
-          text: `Your ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'} code is ${otp}. It expires in 5 minutes. Do not share it.`,
-          html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px"><h2>ShopEasy ${purpose === 'register' ? 'signup verification' : 'password reset'}</h2><p>Your one-time code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;padding:16px;background:#f2f7f3;border-radius:8px">${otp}</div><p>This code expires in 5 minutes. Do not share it with anyone.</p></div>`
+          subject: purpose === 'register' ? 'ShopEasy signup verification code' : purpose === 'login' ? 'ShopEasy login code' : 'ShopEasy password reset code',
+          text: `Your ShopEasy ${purpose === 'register' ? 'signup verification' : purpose === 'login' ? 'login' : 'password reset'} code is ${otp}. It expires in 30 seconds. Do not share it.`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px"><h2>ShopEasy ${purpose === 'register' ? 'signup verification' : purpose === 'login' ? 'login' : 'password reset'}</h2><p>Your one-time code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;padding:16px;background:#f2f7f3;border-radius:8px">${otp}</div><p>This code expires in 30 seconds. Do not share it with anyone.</p></div>`
         });
       } catch (mailError) {
         await supabase.from('email_otps').delete().eq('email', email);
         throw mailError;
       }
-      return res.json({ ok: true, message: purpose === 'register'
+      return res.json({ ok: true, expiresAt: now + 30 * 1000, message: purpose === 'register'
         ? 'OTP aapke registered email par bhej diya gaya hai.'
         : 'Agar is number par account registered hai, to uske email par OTP bhej diya gaya hai.' });
     } catch (error) {
@@ -135,12 +142,13 @@ export function createAuthRouter({
   router.post('/api/auth/verify-otp', limit(10, 15), async (req, res) => {
     const purpose = String(req.body?.purpose || '');
     const otp = String(req.body?.otp || '').trim();
-    const phone = cleanPhone(req.body?.phone);
+    let phone = cleanPhone(req.body?.phone);
     const emailInput = normalizeEmail(req.body?.email);
     const password = String(req.body?.password || '');
-    if (!['register', 'reset'].includes(purpose) || !/^\d{6}$/.test(otp) || !validPhone(phone) ||
-        password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
-      return res.status(400).json({ error: 'Mobile number, 6-digit OTP aur 8-72 byte password sahi enter karein.' });
+    if (!['register', 'reset', 'login'].includes(purpose) || !/^\d{6}$/.test(otp) ||
+        (purpose === 'login' ? !validEmail(emailInput) : !validPhone(phone)) ||
+        (purpose !== 'login' && (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72))) {
+      return res.status(400).json({ error: 'Email ya mobile number, 6-digit OTP aur password sahi enter karein.' });
     }
     try {
       let email = emailInput;
@@ -153,7 +161,7 @@ export function createAuthRouter({
       if (!validEmail(email)) return res.status(400).json({ error: 'Valid email address required.' });
       const { data: record, error: readError } = await supabase.from('email_otps').select('*').eq('email', email).maybeSingle();
       if (readError) throw readError;
-      if (!record || record.purpose !== purpose || cleanPhone(record.phone) !== phone) {
+      if (!record || record.purpose !== purpose || (purpose !== 'login' && cleanPhone(record.phone) !== phone)) {
         return res.status(400).json({ error: 'OTP nahi mila ya request badal gayi. Naya OTP lein.' });
       }
       if (Date.now() > Number(record.expires)) {
@@ -170,6 +178,18 @@ export function createAuthRouter({
         const { error } = await supabase.from('email_otps').update({ attempts: Number(record.attempts) + 1 }).eq('email', email);
         if (error) throw error;
         return res.status(400).json({ error: 'OTP galat hai. Dobara check karein.' });
+      }
+
+      if (purpose === 'login') {
+        const { data: account, error } = await supabase.from('users')
+          .select('phone,name,email').eq('email', email).maybeSingle();
+        if (error) throw error;
+        if (!account) return res.status(404).json({ error: 'Is email par account nahi mila.' });
+        const user = { role: 'customer', phone: cleanPhone(account.phone), name: account.name, email: account.email || '' };
+        const { error: deleteError } = await supabase.from('email_otps').delete().eq('email', email);
+        if (deleteError) throw deleteError;
+        await setCustomerSession(req, res, user);
+        return res.json(user);
       }
 
       const hash = bcrypt.hashSync(password, 12);
